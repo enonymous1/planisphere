@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T04:08:59.645Z",
-  "commit": "268b281d1e6d9e2a65c6104cf22ac3c84962e5d5",
+  "generated": "2026-12-13T04:11:01.695Z",
+  "commit": "81f32d8d86541847b4efbd161058a6837aa2fc26",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
@@ -55,15 +55,22 @@
   ],
   "transition": {
     "samples": [
-      0.014,
-      0.128,
-      0.208,
-      0.291,
-      0.367,
+      0.021,
+      0.036,
+      0.049,
+      0.073,
+      0.13,
+      0.175,
+      0.294,
+      0.398,
+      0.987,
+      0.994,
+      0.998,
+      0.999,
       1,
       1
     ],
-    "intermediateCount": 4,
+    "intermediateCount": 8,
     "monotonic": true
   }
 }
