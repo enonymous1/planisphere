@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GlobeEngine } from "../src/engine/GlobeEngine";
 import { datasetById } from "../src/lib/datasets";
-import { createMorphProjection } from "../src/lib/projection";
+import { createMorphProjection, FLAT_HALF_WIDTH } from "../src/lib/projection";
 import type { Country, Stage } from "../src/lib/types";
 
 /**
@@ -11,7 +11,7 @@ import type { Country, Stage } from "../src/lib/types";
  * the moment anything remounts the canvas.
  */
 
-function stubCanvas() {
+function stubCanvas(width = 1200, height = 800) {
   const listeners = new Map<string, Set<unknown>>();
   const ctx = new Proxy(
     {},
@@ -26,8 +26,8 @@ function stubCanvas() {
   const canvas = {
     width: 0,
     height: 0,
-    clientWidth: 1200,
-    clientHeight: 800,
+    clientWidth: width,
+    clientHeight: height,
     style: {} as Record<string, string>,
     getContext: () => ctx,
     addEventListener: (type: string, fn: unknown) => {
@@ -37,7 +37,7 @@ function stubCanvas() {
     removeEventListener: (type: string, fn: unknown) => {
       listeners.get(type)?.delete(fn);
     },
-    getBoundingClientRect: () => ({ left: 0, top: 0, width: 1200, height: 800 }),
+    getBoundingClientRect: () => ({ left: 0, top: 0, width, height }),
     setPointerCapture: () => undefined,
   };
   return { canvas: canvas as unknown as HTMLCanvasElement, listeners };
@@ -64,8 +64,8 @@ describe("GlobeEngine lifecycle", () => {
     vi.unstubAllGlobals();
   });
 
-  function makeEngine(reducedMotion = true) {
-    const { canvas, listeners } = stubCanvas();
+  function makeEngine(reducedMotion = true, width = 1200, height = 800) {
+    const { canvas, listeners } = stubCanvas(width, height);
     const stages: Stage[] = [];
     const selects: (string | null)[] = [];
     const loadDetail = vi.fn(async () => []);
@@ -582,6 +582,203 @@ describe("GlobeEngine lifecycle", () => {
     dispatch("dblclick", {});
     expect(engine.getSnapshot().stage).toBe("flat");
     expect(engine.getSnapshot().rotation[0]).toBeCloseTo(-30, 6);
+    // Snap-complete the unroll morph: it lands homed on the clicked
+    // country (v0.2.3), centroid centered at zoomForArea zoom.
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    const snap = engine.getSnapshot();
+    expect(snap.morph).toBe(1);
+    const centered = projectAt(
+      1,
+      snap.scale,
+      [snap.rotation[0], 0, 0],
+      snap.translate,
+      [30, 40],
+    );
+    expect(centered[0]).toBeCloseTo(600, 4);
+    expect(centered[1]).toBeCloseTo(400, 4);
+    engine.destroy();
+  });
+
+  /**
+   * Unroll-with-selection homes flat (v0.2.3): a country selected
+   * before unrolling is the landing view, via every trigger.
+   * Without a selection the fit-world landing is unchanged.
+   */
+  it("unroll with a selection lands homed; without, lands fit", () => {
+    const homed = makeEngine();
+    homed.engine.mount();
+    homed.engine.setCountries([countryA(), countryB()]);
+    homed.engine.expand();
+    homed.engine.focusCountry("002");
+    homed.engine.unroll();
+    const snap = homed.engine.getSnapshot();
+    expect(snap.stage).toBe("flat");
+    expect(snap.morph).toBe(1);
+    const centered = projectAt(
+      1,
+      snap.scale,
+      [snap.rotation[0], 0, 0],
+      snap.translate,
+      [30, 40],
+    );
+    expect(centered[0]).toBeCloseTo(600, 4);
+    expect(centered[1]).toBeCloseTo(400, 4);
+    homed.engine.destroy();
+
+    const fit = makeEngine();
+    fit.engine.mount();
+    fit.engine.setCountries([countryA(), countryB()]);
+    fit.engine.expand();
+    fit.engine.unroll();
+    // Fit landing: translate is viewport center, scale is fit scale
+    // (homed scale above is zoomForArea 2.4x this).
+    expect(fit.engine.getSnapshot().translate).toEqual([600, 400]);
+    expect(snap.scale / fit.engine.getSnapshot().scale).toBeCloseTo(2.4, 6);
+    fit.engine.destroy();
+  });
+
+  it("wheel past the unroll threshold also lands homed", () => {
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    engine.setCountries([countryA(), countryB()]);
+    engine.expand();
+    engine.focusCountry("002");
+    dispatch("wheel", { deltaY: -300, preventDefault: () => undefined });
+    const snap = engine.getSnapshot();
+    expect(snap.stage).toBe("flat");
+    const centered = projectAt(
+      1,
+      snap.scale,
+      [snap.rotation[0], 0, 0],
+      snap.translate,
+      [30, 40],
+    );
+    expect(centered[0]).toBeCloseTo(600, 4);
+    expect(centered[1]).toBeCloseTo(400, 4);
+    engine.destroy();
+  });
+
+  /**
+   * Flat drag at fit scale (v0.2.3 bug): the map is smaller than
+   * the viewport vertically, so the old pan bounds inverted and
+   * the first drag move pinned the translate to one end — the map
+   * shot down and then wouldn't drag until zoomed. Now the first
+   * drag moves exactly by the drag delta, with margin give.
+   */
+  it("first flat drag at fit scale moves by the drag delta, no shoot", () => {
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    engine.setCountries([countryA(), countryB()]);
+    engine.expand();
+    engine.unroll();
+    expect(engine.getSnapshot().translate).toEqual([600, 400]);
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 640,
+      clientY: 430,
+      pointerType: "mouse",
+    });
+    expect(engine.getSnapshot().translate).toEqual([640, 430]);
+    // Dragging far stops at center + margin on both axes (fit map
+    // is smaller than the viewport on both at 1200x800).
+    dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 2000,
+      clientY: 2000,
+      pointerType: "mouse",
+    });
+    expect(engine.getSnapshot().translate).toEqual([680, 480]);
+    // And it drags back freely — not stuck at the bound.
+    dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 1900,
+      clientY: 1900,
+      pointerType: "mouse",
+    });
+    expect(engine.getSnapshot().translate).toEqual([580, 380]);
+    dispatch("pointerup", { pointerId: 1, clientX: 1900, clientY: 1900 });
+    engine.destroy();
+  });
+
+  it("first flat drag on a tall viewport does not shoot", () => {
+    const { engine, dispatch } = makeEngine(true, 800, 1400);
+    engine.mount();
+    engine.expand();
+    engine.unroll();
+    expect(engine.getSnapshot().translate).toEqual([400, 700]);
+    dispatch("pointerdown", { pointerId: 1, clientX: 400, clientY: 700 });
+    dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 430,
+      clientY: 730,
+      pointerType: "mouse",
+    });
+    expect(engine.getSnapshot().translate).toEqual([430, 730]);
+    dispatch("pointerup", { pointerId: 1, clientX: 430, clientY: 730 });
+    engine.destroy();
+  });
+
+  it("zoomed flat drag bounds match the pre-v0.2.3 formula", () => {
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    engine.expand();
+    engine.unroll();
+    // Zoom well in: map exceeds the viewport on both axes.
+    dispatch("wheel", { deltaY: -600, preventDefault: () => undefined });
+    const { scale } = engine.getSnapshot();
+    const halfW = FLAT_HALF_WIDTH * scale;
+    expect(halfW).toBeGreaterThan(600);
+    expect(scale).toBeGreaterThan(400);
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 5000,
+      clientY: 5000,
+      pointerType: "mouse",
+    });
+    const translate = engine.getSnapshot().translate;
+    expect(translate[0]).toBeCloseTo(halfW + 80, 6);
+    expect(translate[1]).toBeCloseTo(scale + 80, 6);
+    dispatch("pointerup", { pointerId: 1, clientX: 5000, clientY: 5000 });
+    engine.destroy();
+  });
+
+  /**
+   * Homing a northern country centers it outside the pan bounds
+   * deliberately; the first drag after must move smoothly from
+   * there, not snap back inside the bounds (anchor rule).
+   */
+  it("first drag after homing a northern country does not snap", () => {
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    engine.setCountries([boxCountry("003", [0, 65], 0.02)]);
+    engine.expand();
+    engine.unroll();
+    engine.focusCountry("003");
+    const homed = engine.getSnapshot().translate;
+    // Sanity: homed translate really is outside the y bound
+    // (center 400 + deviation), or this test proves nothing.
+    const { scale } = engine.getSnapshot();
+    expect(homed[1]).toBeGreaterThan(400 + (scale + 80 - 400));
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    // Dragging further out: no movement, and crucially no snap.
+    dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 600,
+      clientY: 430,
+      pointerType: "mouse",
+    });
+    expect(engine.getSnapshot().translate[1]).toBeCloseTo(homed[1], 6);
+    // Dragging back in: moves by exactly the drag delta.
+    dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 600,
+      clientY: 380,
+      pointerType: "mouse",
+    });
+    expect(engine.getSnapshot().translate[1]).toBeCloseTo(homed[1] - 50, 6);
+    dispatch("pointerup", { pointerId: 1, clientX: 600, clientY: 380 });
     engine.destroy();
   });
 });

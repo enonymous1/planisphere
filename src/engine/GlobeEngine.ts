@@ -330,11 +330,20 @@ export class GlobeEngine {
     // centered on it instead of wherever the slerp had reached.
     this.finishTween();
     this.setStage("flat");
-    this.flatZoom = 1;
+    // A country selected before unrolling (click-home, search, deep
+    // link) is where the map lands: morph straight into its flat
+    // home view instead of fit-world (v0.2.3, Justin's ask). No
+    // selection keeps the fit-world landing.
+    const selected = this.selectedId
+      ? (this.currentCountries().find((c) => c.id === this.selectedId) ??
+        this.countries50?.find((c) => c.id === this.selectedId))
+      : undefined;
+    if (!selected) this.flatZoom = 1;
+    const target = selected ? this.flatHomeView(selected) : this.stageView("flat");
     // Fetch the 50m tier when the morph lands, not when it starts:
     // parsing 756 KB of TopoJSON mid-transition would eat the first
     // frames. The map sharpens once settled — honest lazy loading.
-    this.animateTo(this.stageView("flat"), 1500, () => this.requestDetail());
+    this.animateTo(target, 1500, () => this.requestDetail());
   }
 
   rollUp(): void {
@@ -363,22 +372,7 @@ export class GlobeEngine {
     if (!country) return;
     this.selectedId = id;
     if (this.stage === "flat") {
-      const zoom = zoomForArea(country.area);
-      this.flatZoom = zoom;
-      const target = this.stageView("flat");
-      // Pan so the centroid lands at viewport center. Deliberately
-      // not clampPan-bounded: centering a northern country at
-      // zoomForArea zoom legitimately leaves empty space past the
-      // map's top edge, and search-focus has always centered exactly.
-      const projection = this.projectionFor({ ...target, translate: [0, 0] });
-      const projected = projection([country.centroid[0], country.centroid[1]]);
-      if (projected) {
-        target.translate = [
-          this.width / 2 - projected[0],
-          this.height / 2 - projected[1],
-        ];
-      }
-      this.animateTo(target, instant ? 0 : 900);
+      this.animateTo(this.flatHomeView(country), instant ? 0 : 900);
     } else {
       const wasGlobe = this.stage === "globe";
       if (this.stage === "idle") this.setStage("globe");
@@ -399,6 +393,31 @@ export class GlobeEngine {
     }
     this.dirty = true;
     this.startLoop();
+  }
+
+  /**
+   * Flat-stage home view for a country: zoomForArea zoom, centroid
+   * at viewport center. Shared by focusCountry (click/search/deep
+   * link) and unroll-with-selection (v0.2.3) so the landing math
+   * cannot diverge. Sets flatZoom as a side effect. Deliberately
+   * not clampPan-bounded: centering a northern country at
+   * zoomForArea zoom legitimately leaves empty space past the map's
+   * top edge, and search-focus has always centered exactly.
+   * clampTranslate's anchor rule keeps the first drag after homing
+   * from snapping back inside the bounds.
+   */
+  private flatHomeView(country: Country): ViewState {
+    this.flatZoom = zoomForArea(country.area);
+    const target = this.stageView("flat");
+    const projection = this.projectionFor({ ...target, translate: [0, 0] });
+    const projected = projection([country.centroid[0], country.centroid[1]]);
+    if (projected) {
+      target.translate = [
+        this.width / 2 - projected[0],
+        this.height / 2 - projected[1],
+      ];
+    }
+    return target;
   }
 
   // ---------------------------------------------------------- view geometry
@@ -980,8 +999,9 @@ export class GlobeEngine {
     if (!this.dragStart?.moved) return;
 
     if (this.stage === "flat") {
-      this.view.translate = [this.view.translate[0] + dx, this.view.translate[1] + dy];
-      this.clampPan();
+      const anchor: [number, number] = [...this.view.translate];
+      this.view.translate = [anchor[0] + dx, anchor[1] + dy];
+      this.clampPan(anchor);
     } else {
       // Versor rotation: rotate the sphere so the grabbed point follows
       // the pointer. This includes the idle globe: dragging rotates it
@@ -1113,8 +1133,9 @@ export class GlobeEngine {
           const pan = 60;
           const dx = event.key === "ArrowLeft" ? pan : event.key === "ArrowRight" ? -pan : 0;
           const dy = event.key === "ArrowUp" ? pan : event.key === "ArrowDown" ? -pan : 0;
-          this.view.translate = [this.view.translate[0] + dx, this.view.translate[1] + dy];
-          this.clampPan();
+          const anchor: [number, number] = [...this.view.translate];
+          this.view.translate = [anchor[0] + dx, anchor[1] + dy];
+          this.clampPan(anchor);
         } else {
           // Globe arrows match drag feel: the land moves the way the
           // arrow points. ArrowRight -> lambda up (center moves west),
@@ -1187,34 +1208,72 @@ export class GlobeEngine {
         return;
       }
       const center: [number, number] = [this.width / 2, this.height / 2];
+      const anchor: [number, number] = [...this.view.translate];
       const ratio = (this.flatFitScale() * this.flatZoom) / this.view.scale;
       this.view.translate = [
-        center[0] + (this.view.translate[0] - center[0]) * ratio,
-        center[1] + (this.view.translate[1] - center[1]) * ratio,
+        center[0] + (anchor[0] - center[0]) * ratio,
+        center[1] + (anchor[1] - center[1]) * ratio,
       ];
       this.view.scale = this.flatFitScale() * this.flatZoom;
-      this.clampPan();
+      this.clampPan(anchor);
     }
     this.dirty = true;
     this.startLoop();
   }
 
-  private clampPan(): void {
+  private clampPan(anchor: [number, number]): void {
     if (this.stage !== "flat") return;
-    this.view.translate = this.clampTranslate(this.view.translate, this.view.scale);
+    this.view.translate = this.clampTranslate(
+      this.view.translate,
+      this.view.scale,
+      anchor,
+    );
   }
 
-  /** Flat-map pan bounds for a translate at a given scale. */
+  /**
+   * Flat-map pan bounds for a translate at a given scale.
+   *
+   * Deviation-based (v0.2.3): per axis the translate may stray from
+   * viewport center by max(margin, half + margin - viewport/2).
+   * When the map exceeds the viewport this equals the old
+   * [viewport-half-margin, half+margin] bounds exactly; when the
+   * map is smaller than the viewport (fit scale on most screens,
+   * vertically) the old bounds inverted (min > max), so clamp()
+   * pinned the translate to one end on the first drag move — the
+   * map shot sideways/down and then couldn't drag at all until
+   * zoomed. Now a smaller-than-viewport axis gets margin-sized
+   * give around center instead.
+   *
+   * Anchor rule: `anchor` is the translate before this gesture
+   * step. Homing (flatHomeView) deliberately centers northern
+   * countries outside these bounds; if the anchor sits outside,
+   * the result may move back toward/inside the bounds but never
+   * farther out than the anchor, so the first drag after homing
+   * moves smoothly instead of snapping to the bound.
+   */
   private clampTranslate(
     translate: [number, number],
     scale: number,
+    anchor: [number, number],
   ): [number, number] {
-    const halfW = FLAT_HALF_WIDTH * scale;
-    const halfH = scale;
     const margin = 80;
+    const axis = (
+      value: number,
+      anchorValue: number,
+      viewport: number,
+      half: number,
+    ): number => {
+      const center = viewport / 2;
+      const deviation = Math.max(margin, half + margin - center);
+      const lo = center - deviation;
+      const hi = center + deviation;
+      if (anchorValue > hi) return clamp(value, lo, anchorValue);
+      if (anchorValue < lo) return clamp(value, anchorValue, hi);
+      return clamp(value, lo, hi);
+    };
     return [
-      clamp(translate[0], this.width - halfW - margin, halfW + margin),
-      clamp(translate[1], this.height - halfH - margin, halfH + margin),
+      axis(translate[0], anchor[0], this.width, FLAT_HALF_WIDTH * scale),
+      axis(translate[1], anchor[1], this.height, scale),
     ];
   }
 

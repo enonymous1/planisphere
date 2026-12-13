@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.2.3 — 2026-12-13
+
+- **Unroll homes to the selected country.** If a country is
+  selected before unrolling (click, search, deep link), the morph
+  now lands on its flat home view — centroid centered at
+  zoom-for-area zoom, via the same shared `flatHomeView` math as
+  click/search homing — instead of fit-world. Applies to every
+  unroll trigger (button, double-click, wheel past the threshold,
+  Enter). No selection keeps the fit-world landing; roll-up is
+  unchanged.
+- **Flat drag no longer shoots at fit scale.** The pan bounds
+  inverted when the map was smaller than the viewport (fit scale,
+  vertically, on most screens), so the first grab pinned the map
+  to one end and further dragging did nothing until zooming in.
+  Bounds are now deviation-based: identical to before when the map
+  exceeds the viewport, margin-sized give around center when it
+  doesn't. The first drag after homing a northern country (whose
+  centered view sits deliberately outside the bounds) also moves
+  smoothly instead of snapping back inside.
+
 ## v0.2.2 — 2026-12-12
 
 - **Click-to-home at every stage.** Clicking/tapping a country on
