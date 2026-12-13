@@ -29,6 +29,7 @@ const BUDGETS = {
   datasetGzip: 10 * 1024,
   regionGeometryGzip: 96 * 1024,
   regionDatasetGzip: 10 * 1024,
+  regionOverlayGzip: 32 * 1024,
 };
 
 if (!existsSync(DIST)) {
@@ -52,6 +53,7 @@ const regionGeometry = gzipSize(join(DIST, "data/regions/virginia-geometry.json"
 const regionSalesTax = gzipSize(join(DIST, "data/regions/virginia-sales-tax.json"));
 const regionMakeIt = gzipSize(join(DIST, "data/regions/virginia-make-it.json"));
 const regionWages = gzipSize(join(DIST, "data/regions/virginia-wages.json"));
+const regionInterstates = gzipSize(join(DIST, "data/regions/virginia-interstates.json"));
 
 const rows = [
   ["initial JS+CSS (gzip)", initial, BUDGETS.initialJsCssGzip],
@@ -63,6 +65,7 @@ const rows = [
   ["virginia-sales-tax.json (gzip, lazy)", regionSalesTax, BUDGETS.regionDatasetGzip],
   ["virginia-make-it.json (gzip, lazy)", regionMakeIt, BUDGETS.regionDatasetGzip],
   ["virginia-wages.json (gzip, lazy)", regionWages, BUDGETS.regionDatasetGzip],
+  ["virginia-interstates.json (gzip, lazy on drill-in)", regionInterstates, BUDGETS.regionOverlayGzip],
 ];
 
 let failed = false;
@@ -85,6 +88,7 @@ const allowed = [
   "https://www.tax.virginia.gov/",
   "https://www.epi.org/",
   "https://www.bls.gov/",
+  "https://www2.census.gov/",
   "https://enonymous1.github.io/virginia-",
   "https://react.dev/errors/",
 ];

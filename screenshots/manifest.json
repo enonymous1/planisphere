@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T06:19:57.585Z",
-  "commit": "65cca05e5c44574fabe6f4878f7ddee8b5815548",
+  "generated": "2026-12-13T08:12:13.187Z",
+  "commit": "ca29ae74c77b76c87256f430586df281452d32d9",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
@@ -15,7 +15,9 @@
       "labelCounts": {
         "continent": 4,
         "country": 0
-      }
+      },
+      "markerCount": 0,
+      "shieldCount": 0
     },
     {
       "file": "screenshots/desktop-light.png",
@@ -30,7 +32,9 @@
       "labelCounts": {
         "continent": 4,
         "country": 0
-      }
+      },
+      "markerCount": 0,
+      "shieldCount": 0
     },
     {
       "file": "screenshots/mobile-dark.png",
@@ -45,7 +49,9 @@
       "labelCounts": {
         "continent": 4,
         "country": 0
-      }
+      },
+      "markerCount": 0,
+      "shieldCount": 0
     },
     {
       "file": "screenshots/mobile-light.png",
@@ -60,7 +66,9 @@
       "labelCounts": {
         "continent": 4,
         "country": 0
-      }
+      },
+      "markerCount": 0,
+      "shieldCount": 0
     },
     {
       "file": "screenshots/desktop-globe-dark.png",
@@ -75,7 +83,9 @@
       "labelCounts": {
         "continent": 0,
         "country": 14
-      }
+      },
+      "markerCount": 0,
+      "shieldCount": 0
     },
     {
       "file": "screenshots/desktop-flat-dark.png",
@@ -90,7 +100,9 @@
       "labelCounts": {
         "continent": 0,
         "country": 60
-      }
+      },
+      "markerCount": 0,
+      "shieldCount": 0
     },
     {
       "file": "screenshots/desktop-flat-gdp-dark.png",
@@ -105,7 +117,9 @@
       "labelCounts": {
         "continent": 0,
         "country": 60
-      }
+      },
+      "markerCount": 0,
+      "shieldCount": 0
     },
     {
       "file": "screenshots/desktop-region-dark.png",
@@ -119,8 +133,27 @@
       "colorMix": 1,
       "labelCounts": {
         "continent": 0,
-        "country": 30
-      }
+        "country": 32
+      },
+      "markerCount": 1,
+      "shieldCount": 4
+    },
+    {
+      "file": "screenshots/desktop-region-light.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "sales-tax",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 29
+      },
+      "markerCount": 2,
+      "shieldCount": 8
     },
     {
       "file": "screenshots/mobile-region-dark.png",
@@ -135,7 +168,9 @@
       "labelCounts": {
         "continent": 0,
         "country": 4
-      }
+      },
+      "markerCount": 2,
+      "shieldCount": 0
     },
     {
       "file": "screenshots/transition-mid.png",
@@ -168,34 +203,40 @@
     {
       "label": "desktop-region-dark",
       "violations": []
+    },
+    {
+      "label": "desktop-region-light",
+      "violations": []
     }
   ],
   "transition": {
     "samples": [
-      0.001,
-      0.003,
-      0.014,
-      0.025,
-      0.035,
-      0.063,
-      0.092,
-      0.142,
-      0.173,
-      0.248,
-      0.316,
-      0.424,
-      0.899,
-      0.93,
-      0.953,
-      0.971,
+      0,
+      0.002,
+      0.005,
+      0.011,
+      0.021,
+      0.036,
+      0.056,
+      0.083,
+      0.116,
+      0.159,
+      0.229,
+      0.294,
+      0.37,
+      0.888,
+      0.921,
+      0.939,
+      0.96,
+      0.976,
       0.984,
-      0.99,
-      0.995,
+      0.992,
+      0.997,
       0.999,
       1,
       1
     ],
-    "intermediateCount": 13,
+    "intermediateCount": 14,
     "monotonic": true
   },
   "checks": {
@@ -206,6 +247,15 @@
       "scaleAfter": 180,
       "rotationChanged": true
     },
+    "resetView": {
+      "stage": "idle",
+      "rotation": [
+        20.9,
+        -18,
+        0
+      ],
+      "scale": 180
+    },
     "datasetSwitch": {
       "datasetId": "gdp",
       "stage": "globe",
@@ -213,6 +263,124 @@
       "legend": "GDP per capita (US$) (2023)",
       "url": "?data=gdp&view=globe",
       "subtitle": "GDP per capita, unrolled"
+    },
+    "drillCamera": {
+      "samples": [
+        {
+          "regionMix": 0,
+          "scale": 512,
+          "center": [
+            -103.6,
+            44.7
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 512,
+          "center": [
+            -103.6,
+            44.7
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 512,
+          "center": [
+            -103.6,
+            44.8
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 513,
+          "center": [
+            -103.6,
+            44.8
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 594,
+          "center": [
+            -102.4,
+            44.4
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 686,
+          "center": [
+            -101.2,
+            44.1
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 976,
+          "center": [
+            -98.3,
+            43.3
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 1715,
+          "center": [
+            -93.8,
+            42
+          ]
+        },
+        {
+          "regionMix": 0.03,
+          "scale": 2494,
+          "center": [
+            -90.7,
+            41.2
+          ]
+        },
+        {
+          "regionMix": 0.65,
+          "scale": 5727,
+          "center": [
+            -79.5,
+            38
+          ]
+        },
+        {
+          "regionMix": 0.91,
+          "scale": 8273,
+          "center": [
+            -79.5,
+            38
+          ]
+        },
+        {
+          "regionMix": 0.99,
+          "scale": 10355,
+          "center": [
+            -79.5,
+            38
+          ]
+        },
+        {
+          "regionMix": 1,
+          "scale": 11284,
+          "center": [
+            -79.5,
+            38
+          ]
+        },
+        {
+          "regionMix": 1,
+          "scale": 11298,
+          "center": [
+            -79.5,
+            38
+          ]
+        }
+      ],
+      "inCorridor": true,
+      "monotonicZoom": true
     },
     "drillDown": {
       "stage": "region",

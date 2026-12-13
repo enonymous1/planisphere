@@ -59,6 +59,41 @@ export interface RegionDatasetDescriptor {
   companion: { label: string; url: string };
 }
 
+/**
+ * Orientation star marker (v0.3.1): a pack capital and/or nearby
+ * context places a reader orients by. Markers are not data — they
+ * never enter search, the table, or picking. When localitySlug names
+ * a pack locality, the star sits on that locality's geometry centroid
+ * (lon/lat is the fallback); context markers use lon/lat directly and
+ * may sit outside the pack boundary.
+ */
+export interface RegionMarkerDescriptor {
+  name: string;
+  lon: number;
+  lat: number;
+  kind: "capital" | "context";
+  localitySlug?: string;
+}
+
+/**
+ * Orientation line overlay (v0.3.1), e.g. interstate routes: lazy
+ * lon/lat line geometry plus route shields, built from a committed
+ * extract by scripts/build-region-packs.mjs. Drawn above locality
+ * fills, below labels and stars; never picked, never a data layer.
+ */
+export interface RegionOverlayDescriptor {
+  id: string;
+  label: string;
+  /** Same-origin file under public/data/regions/. */
+  file: string;
+  style: "interstates";
+  source: {
+    name: string;
+    license: string;
+    url: string;
+  };
+}
+
 export interface RegionPackDescriptor {
   id: RegionPackId;
   label: string;
@@ -76,6 +111,8 @@ export interface RegionPackDescriptor {
     originLatitude: number;
     centralMeridian: number;
   };
+  markers?: readonly RegionMarkerDescriptor[];
+  overlays?: readonly RegionOverlayDescriptor[];
   datasets: readonly RegionDatasetDescriptor[];
   defaultDatasetId: RegionDatasetId;
 }
@@ -98,6 +135,31 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
       centralMeridian: -78.5,
     },
     defaultDatasetId: "sales-tax",
+    markers: [
+      {
+        name: "Richmond",
+        // Richmond City geometry centroid; the engine prefers the
+        // locality centroid when the pack geometry is loaded.
+        lon: -77.4755,
+        lat: 37.5295,
+        kind: "capital",
+        localitySlug: "richmond-city",
+      },
+      { name: "Washington, DC", lon: -77.0369, lat: 38.9072, kind: "context" },
+    ],
+    overlays: [
+      {
+        id: "interstates",
+        label: "Interstate routes",
+        file: "virginia-interstates.json",
+        style: "interstates",
+        source: {
+          name: "U.S. Census Bureau TIGER/Line 2025 primary roads",
+          license: "Public domain (Census Bureau); acknowledgment requested",
+          url: "https://www2.census.gov/geo/tiger/TIGER2025/PRIMARYROADS/tl_2025_us_primaryroads.zip",
+        },
+      },
+    ],
     datasets: [
       {
         id: "sales-tax",

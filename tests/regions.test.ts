@@ -1,14 +1,18 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, sep } from "node:path";
 import { describe, expect, it } from "vitest";
-import { joinRegions, validateRegionJoin } from "../src/lib/data";
+import { joinRegions, validateRegionJoin, validateRegionOverlay } from "../src/lib/data";
 import {
   REGION_PACKS,
   regionDatasetById,
   regionPackForCountry,
 } from "../src/lib/regions";
 import { binColorFor, valueBin } from "../src/lib/scale";
-import type { RegionDatasetFile, RegionGeometryFile } from "../src/lib/types";
+import type {
+  RegionDatasetFile,
+  RegionGeometryFile,
+  RegionOverlayFile,
+} from "../src/lib/types";
 
 const ROOT = join(__dirname, "..");
 
@@ -157,5 +161,87 @@ describe("region dataset specifics", () => {
     };
     const problems = validateRegionJoin(geometry, broken);
     expect(problems.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("region markers and interstate overlay", () => {
+  const pack = REGION_PACKS[0]!;
+
+  it("capital + context markers are descriptor data", () => {
+    expect(pack.markers?.map((m) => [m.name, m.kind])).toEqual([
+      ["Richmond", "capital"],
+      ["Washington, DC", "context"],
+    ]);
+    expect(pack.markers?.[0]?.localitySlug).toBe("richmond-city");
+  });
+
+  it("committed overlay validates: routes, shields, metadata", () => {
+    const overlayDescriptor = pack.overlays?.[0];
+    expect(overlayDescriptor?.id).toBe("interstates");
+    const overlay = JSON.parse(
+      readFileSync(join(ROOT, "public/data/regions", overlayDescriptor!.file), "utf8"),
+    ) as RegionOverlayFile;
+    expect(validateRegionOverlay(overlay)).toEqual([]);
+    expect(overlay.metadata.pack).toBe(pack.id);
+    expect(overlay.metadata.license).toContain("Public domain");
+    const routes = overlay.routes.map((r) => r.route);
+    for (const main of ["64", "66", "77", "81", "85", "95"]) {
+      expect(routes).toContain(main);
+      expect(overlay.shields.some((sh) => sh.route === main && sh.tier === 1)).toBe(true);
+    }
+    // Every shield sits on its route (builder snapped it): nearest
+    // route vertex within ~0.035 degrees (snap is to segments).
+    for (const shield of overlay.shields) {
+      const route = overlay.routes.find((r) => r.route === shield.route)!;
+      const nearest = Math.min(
+        ...route.lines.flatMap((line) =>
+          line.map(([lon, lat]) => Math.hypot(lon - shield.lon, lat - shield.lat)),
+        ),
+      );
+      expect(nearest).toBeLessThan(0.035);
+    }
+  });
+
+  it("builder overlay validation fails loud on drift", async () => {
+    // @ts-expect-error plain .mjs build script, no type declarations
+    const builder = await import("../scripts/build-region-packs.mjs");
+    const config = { id: "test-pack" };
+    const overlay = {
+      id: "interstates",
+      routeProperty: "route",
+      metadata: { title: "t", source: "s", sourceUrl: "u", license: "l", note: "n" },
+      shields: [{ route: "95", lon: -77.4, lat: 38.3, tier: 1 }],
+    };
+    const geojson = {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: { route: "95" },
+          geometry: { type: "LineString", coordinates: [[-77.5, 38.2], [-77.3, 38.4]] },
+        },
+      ],
+    };
+    const built = builder.buildOverlay(config, overlay, geojson);
+    expect(built.routes).toHaveLength(1);
+    expect(built.shields[0].route).toBe("95");
+    // Shield for a route with no geometry fails.
+    expect(() =>
+      builder.buildOverlay(
+        config,
+        { ...overlay, shields: [{ route: "64", lon: -78, lat: 38, tier: 1 }] },
+        geojson,
+      ),
+    ).toThrow();
+    // Anchor far from its route fails instead of floating.
+    expect(() =>
+      builder.buildOverlay(
+        config,
+        { ...overlay, shields: [{ route: "95", lon: -70, lat: 40, tier: 1 }] },
+        geojson,
+      ),
+    ).toThrow();
+    const snapped = builder.nearestOnLines([[[-77.5, 38.2], [-77.3, 38.4]]], [-77.4, 38.3]);
+    expect(snapped.distance).toBeLessThan(0.01);
   });
 });

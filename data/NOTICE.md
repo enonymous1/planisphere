@@ -47,7 +47,7 @@ features carry no ISO numeric id in world-atlas; they render as no-data.
 The build script uses the `world-countries` 5.1.0 package (dev-only,
 not shipped) to map World Bank ISO3 codes to ISO 3166-1 numeric ids.
 
-## Region packs — Virginia drill-down (v0.3.0)
+## Region packs — Virginia drill-down (v0.3.0, orientation layer v0.3.1)
 
 `data/regions/virginia/` holds the committed source extracts and
 `public/data/regions/virginia-*.json` the lazy runtime files built by
@@ -79,3 +79,15 @@ three metrics cover 133/133 localities with no no-data rows.
   citation requested. Mean wage for jobs located in the locality
   (place of work, not residence), covered employment only.
   <https://www.bls.gov/cew/>
+
+- **Interstate overlay** (`interstates.geojson` →
+  `public/data/regions/virginia-interstates.json`): U.S. Census
+  Bureau TIGER/Line 2025 primary roads
+  (`tl_2025_us_primaryroads`), public domain with acknowledgment.
+  Interstate routes only (RTTYP `I`, plain `I-<number>` names;
+  business/HOV variants excluded), clipped to Virginia plus a small
+  margin so corridors reach Washington, DC and cross state borders,
+  Douglas-Peucker simplified; 19 routes, 28 shield anchors snapped
+  to their routes at build time. Orientation only — no figure is
+  derived from roads.
+  <https://www2.census.gov/geo/tiger/TIGER2025/PRIMARYROADS/tl_2025_us_primaryroads.zip>

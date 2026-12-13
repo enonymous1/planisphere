@@ -41,5 +41,5 @@
     "data:regions": "node scripts/build-region-packs.mjs"
   },
   "type": "module",
-  "version": "0.3.0"
+  "version": "0.3.1"
 }

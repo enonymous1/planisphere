@@ -11,6 +11,10 @@
  * fail the build — and emits same-origin lazy files:
  *   public/data/regions/<pack>-geometry.json
  *   public/data/regions/<pack>-<dataset>.json
+ *   public/data/regions/<pack>-<overlay>.json  (optional line overlays:
+ *     GeoJSON LineString/MultiLineString features with a route property
+ *     plus curated shield anchors in pack.config.json, snapped onto
+ *     their route here, fail-loud past ~0.05 degrees)
  * Runtime never fetches the original sources. See docs/region-packs.md.
  *
  * Usage (single line, PowerShell-safe):
@@ -120,6 +124,101 @@ function roundCoords(value) {
   return value;
 }
 
+/**
+ * Nearest point on a set of lon/lat polylines to a target, in
+ * latitude-scaled degrees (longitude compressed by cos(lat)) so the
+ * snap distance reads like ground distance. Pure; unit-tested.
+ */
+export function nearestOnLines(lines, target) {
+  const cosLat = Math.cos((target[1] * Math.PI) / 180);
+  const scale = ([lon, lat]) => [lon * cosLat, lat];
+  const [tx, ty] = scale(target);
+  let best = null;
+  let bestDistance = Infinity;
+  for (const line of lines) {
+    for (let i = 0; i < line.length - 1; i += 1) {
+      const [ax, ay] = scale(line[i]);
+      const [bx, by] = scale(line[i + 1]);
+      const dx = bx - ax;
+      const dy = by - ay;
+      const lengthSq = dx * dx + dy * dy;
+      const t =
+        lengthSq === 0
+          ? 0
+          : Math.max(0, Math.min(1, ((tx - ax) * dx + (ty - ay) * dy) / lengthSq));
+      const point = [ax + dx * t, ay + dy * t];
+      const distance = Math.hypot(point[0] - tx, point[1] - ty);
+      if (distance < bestDistance) {
+        best = [point[0] / cosLat, point[1]];
+        bestDistance = distance;
+      }
+    }
+  }
+  return best ? { point: best, distance: bestDistance } : null;
+}
+
+/** Validate + normalize one overlay extract. Pure; unit-tested. */
+export function buildOverlay(config, overlay, geojson) {
+  if (!Array.isArray(geojson.features)) fail(`${config.id}/${overlay.id}: no features array`);
+  const routeProperty = overlay.routeProperty ?? "route";
+  const routes = [];
+  const seen = new Set();
+  for (const feature of geojson.features) {
+    const route = String(feature.properties?.[routeProperty] ?? "");
+    if (!route) fail(`${config.id}/${overlay.id}: feature missing ${routeProperty}`);
+    if (seen.has(route)) fail(`${config.id}/${overlay.id}: duplicate route ${route}`);
+    seen.add(route);
+    const geometry = feature.geometry ?? {};
+    const rawLines =
+      geometry.type === "LineString"
+        ? [geometry.coordinates]
+        : geometry.type === "MultiLineString"
+          ? geometry.coordinates
+          : null;
+    if (!rawLines) fail(`${config.id}/${overlay.id}: route ${route} is not a line geometry`);
+    const lines = rawLines.map((line) => {
+      const points = line.map(([lon, lat]) => {
+        if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) {
+          fail(`${config.id}/${overlay.id}: route ${route} coordinate out of range`);
+        }
+        return [Math.round(lon * 10000) / 10000, Math.round(lat * 10000) / 10000];
+      });
+      const dedup = points.filter((p, i) => i === 0 || p[0] !== points[i - 1][0] || p[1] !== points[i - 1][1]);
+      if (dedup.length < 2) fail(`${config.id}/${overlay.id}: route ${route} has a degenerate line`);
+      return dedup;
+    });
+    routes.push({ route, lines });
+  }
+  routes.sort((a, b) => Number(a.route) - Number(b.route) || a.route.localeCompare(b.route));
+  const byRoute = new Map(routes.map((r) => [r.route, r.lines]));
+  const shields = (overlay.shields ?? []).map((shield) => {
+    const lines = byRoute.get(String(shield.route));
+    if (!lines) fail(`${config.id}/${overlay.id}: shield route ${shield.route} has no geometry`);
+    if (![1, 2, 3].includes(shield.tier)) {
+      fail(`${config.id}/${overlay.id}: shield route ${shield.route} tier ${shield.tier} invalid`);
+    }
+    const snapped = nearestOnLines(lines, [shield.lon, shield.lat]);
+    if (!snapped || snapped.distance > 0.05) {
+      fail(
+        `${config.id}/${overlay.id}: shield route ${shield.route} anchor ` +
+          `(${shield.lon}, ${shield.lat}) snapped ${snapped?.distance.toFixed(3)}deg from the route; move the anchor`,
+      );
+    }
+    return {
+      route: String(shield.route),
+      lon: Math.round(snapped.point[0] * 10000) / 10000,
+      lat: Math.round(snapped.point[1] * 10000) / 10000,
+      tier: shield.tier,
+    };
+  });
+  shields.sort((a, b) => a.tier - b.tier || Number(a.route) - Number(b.route));
+  return {
+    metadata: { pack: config.id, overlay: overlay.id, ...overlay.metadata, routeCount: routes.length },
+    routes,
+    shields,
+  };
+}
+
 function buildPack(dirName) {
   const dir = join(PACKS_DIR, dirName);
   const config = JSON.parse(readFileSync(join(dir, "pack.config.json"), "utf8"));
@@ -225,6 +324,18 @@ function buildPack(dirName) {
     );
   }
   console.log(`OK ${config.id} geometry: ${features.length} regions`);
+
+  for (const overlay of config.overlays ?? []) {
+    const geojson = JSON.parse(readFileSync(join(dir, overlay.file), "utf8"));
+    const payload = buildOverlay(config, overlay, geojson);
+    writeFileSync(
+      join(OUT_DIR, `${config.id}-${overlay.id}.json`),
+      JSON.stringify(payload) + "\n",
+    );
+    console.log(
+      `OK ${config.id}/${overlay.id}: ${payload.routes.length} routes, ${payload.shields.length} shields`,
+    );
+  }
 }
 
 function main() {
@@ -237,4 +348,4 @@ function main() {
   for (const pack of packs) buildPack(pack);
 }
 
-main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();

@@ -10,6 +10,7 @@ import {
   CONTINENT_LABELS,
   globeLabelCandidates,
   placeLabels,
+  regionLabelCandidates,
   type LabelCandidate,
 } from "../lib/labels";
 import type { DatasetDescriptor, DatasetId } from "../lib/datasets";
@@ -20,13 +21,23 @@ import type {
   RegionPackId,
 } from "../lib/regions";
 import {
+  cameraPathPoint,
   createMorphProjection,
   easeInOutCubic,
+  fadeWindow,
   FLAT_HALF_WIDTH,
   interpolateLogScale,
 } from "../lib/projection";
 import { binColor, binColorFor, valueBin } from "../lib/scale";
-import type { Country, LonLat, Quaternion, Region, ResolvedTheme, Stage } from "../lib/types";
+import type {
+  Country,
+  LonLat,
+  Quaternion,
+  Region,
+  RegionOverlayFile,
+  ResolvedTheme,
+  Stage,
+} from "../lib/types";
 import {
   cartesian,
   conjugate,
@@ -83,6 +94,15 @@ interface ViewState {
   translate: [number, number];
   /** Drill-down mix: 0 = world view, 1 = region pack view. */
   regionMix: number;
+  /**
+   * Region layer camera, independent of the world camera above: the
+   * pack projection's unit space differs from Equal Earth, so one
+   * shared scale/translate cannot keep both layers centered on the
+   * pack during the drill crossfade (v0.3.1). Settled in the region
+   * stage these mirror scale/translate exactly.
+   */
+  regionScale: number;
+  regionTranslate: [number, number];
 }
 
 interface Tween {
@@ -91,6 +111,8 @@ interface Tween {
   start: number;
   duration: number;
   onDone?: (() => void) | undefined;
+  /** Custom per-frame interpolation (drill camera path); eased t. */
+  interpolate?: ((from: ViewState, to: ViewState, eased: number) => ViewState) | undefined;
 }
 
 interface Palette {
@@ -104,6 +126,12 @@ interface Palette {
   labelHalo: string;
   selected: string;
   hover: string;
+  road: string;
+  roadCasing: string;
+  shieldBg: string;
+  shieldBorder: string;
+  shieldText: string;
+  marker: string;
 }
 
 const PALETTES: Record<ResolvedTheme, Palette> = {
@@ -118,6 +146,12 @@ const PALETTES: Record<ResolvedTheme, Palette> = {
     labelHalo: "rgba(0,0,0,0.82)",
     selected: "#f5b544",
     hover: "rgba(255,255,255,0.85)",
+    road: "rgba(255,255,255,0.30)",
+    roadCasing: "rgba(0,0,0,0.38)",
+    shieldBg: "rgba(18,24,32,0.92)",
+    shieldBorder: "rgba(255,255,255,0.55)",
+    shieldText: "#ffffff",
+    marker: "#f5b544",
   },
   light: {
     background: "#ffffff",
@@ -130,6 +164,12 @@ const PALETTES: Record<ResolvedTheme, Palette> = {
     labelHalo: "rgba(255,255,255,0.88)",
     selected: "#b45309",
     hover: "rgba(0,0,0,0.8)",
+    road: "rgba(0,0,0,0.32)",
+    roadCasing: "rgba(255,255,255,0.55)",
+    shieldBg: "rgba(255,255,255,0.94)",
+    shieldBorder: "rgba(0,0,0,0.5)",
+    shieldText: "#111111",
+    marker: "#b45309",
   },
 };
 
@@ -140,6 +180,22 @@ const ROLLUP_ZOOM_THRESHOLD = 0.82;
 const AUTO_ROTATE_RESUME_MS = 3000;
 /** Dataset-switch color crossfade duration. */
 const COLOR_TRANSITION_MS = 600;
+/** Default idle-globe orientation [lambda, phi, gamma]; reset target. */
+export const DEFAULT_IDLE_ROTATION: [number, number, number] = [20, -18, 0];
+
+/** Pure reset-state check: is the idle view already at its default? */
+export function idleViewIsDefault(
+  rotation: readonly [number, number, number],
+  scale: number,
+  idleScale: number,
+): boolean {
+  return (
+    Math.abs(rotation[0] - DEFAULT_IDLE_ROTATION[0]) < 0.5 &&
+    Math.abs(rotation[1] - DEFAULT_IDLE_ROTATION[1]) < 0.5 &&
+    Math.abs(rotation[2] - DEFAULT_IDLE_ROTATION[2]) < 0.5 &&
+    Math.abs(scale - idleScale) < 0.5
+  );
+}
 
 export class GlobeEngine {
   private canvas: HTMLCanvasElement;
@@ -167,6 +223,7 @@ export class GlobeEngine {
   private regionPack: RegionPackDescriptor | null = null;
   private regions: Region[] = [];
   private regionDataset: RegionDatasetDescriptor | null = null;
+  private regionOverlays: RegionOverlayFile[] = [];
   private regionZoom = 1;
   private regionUnitBounds: [[number, number], [number, number]] | null = null;
   private selectedLocalitySlug: string | null = null;
@@ -178,6 +235,8 @@ export class GlobeEngine {
   private lastInteractionAt = -Infinity;
   private autoRotateTimer: ReturnType<typeof setTimeout> | null = null;
   private lastLabelCounts = { continent: 0, country: 0 };
+  private lastMarkerCount = 0;
+  private lastShieldCount = 0;
 
   private pointers = new Map<number, { x: number; y: number }>();
   private dragStart: { x: number; y: number; time: number; moved: boolean } | null = null;
@@ -203,10 +262,12 @@ export class GlobeEngine {
     this.view = {
       morph: options.initialStage === "flat" || options.initialStage === "region" ? 1 : 0,
       colorMix: options.initialStage === "idle" ? 0 : 1,
-      quaternion: quaternionFromRotation([20, -18, 0]),
+      quaternion: quaternionFromRotation(DEFAULT_IDLE_ROTATION),
       scale: 160,
       translate: [400, 300],
       regionMix: options.initialStage === "region" ? 1 : 0,
+      regionScale: 160,
+      regionTranslate: [400, 300],
     };
   }
 
@@ -273,6 +334,10 @@ export class GlobeEngine {
     regionMix: number;
     selectedLocalitySlug: string | null;
     regionCount: number;
+    markerCount: number;
+    shieldCount: number;
+    /** Geographic center of the current camera (region layer when drilled). */
+    viewCenter: [number, number] | null;
   } {
     const [lambda, phi, gamma] = rotationFromQuaternion(this.view.quaternion);
     return {
@@ -290,7 +355,20 @@ export class GlobeEngine {
       regionMix: this.view.regionMix,
       selectedLocalitySlug: this.selectedLocalitySlug,
       regionCount: this.regions.length,
+      markerCount: this.lastMarkerCount,
+      shieldCount: this.lastShieldCount,
+      viewCenter: this.viewCenter(),
     };
+  }
+
+  private viewCenter(): [number, number] | null {
+    const projection =
+      this.view.regionMix > 0.5 && this.regionPack
+        ? this.regionProjection(this.view)
+        : this.projectionFor(this.view);
+    const inverted = projection.invert?.([this.width / 2, this.height / 2]);
+    if (!inverted || !Number.isFinite(inverted[0]) || !Number.isFinite(inverted[1])) return null;
+    return [inverted[0], inverted[1]];
   }
 
   // ---------------------------------------------------------- inputs from React
@@ -396,6 +474,31 @@ export class GlobeEngine {
   }
 
   /**
+   * Reset the idle globe to its default orientation and scale
+   * (v0.3.1), then resume auto-rotation. Idle stage only — other
+   * stages already have explicit homes (collapse / roll up / back to
+   * world), and a second reset semantic there would clutter them.
+   * Gesture interrupts snap-complete via finishTween, exactly like
+   * every other tween; reduced motion is instant via animateTo.
+   */
+  resetView(): void {
+    if (this.stage !== "idle") return;
+    this.finishTween();
+    this.inertia = null;
+    const target: ViewState = {
+      ...this.stageView("idle"),
+      quaternion: quaternionFromRotation(DEFAULT_IDLE_ROTATION),
+    };
+    this.animateTo(target, 800, () => {
+      // Auto-rotation resumes promptly after the reset lands instead
+      // of waiting out the usual interaction pause.
+      this.lastInteractionAt = performance.now() - AUTO_ROTATE_RESUME_MS;
+      this.dirty = true;
+      this.startLoop();
+    });
+  }
+
+  /**
    * Home to a country: select it and animate the view so its centroid
    * centers. The one implementation behind search selection, table
    * selection, deep links, and (v0.2.2) clicking a country at globe
@@ -458,10 +561,47 @@ export class GlobeEngine {
   // ---------------------------------------------------------- region packs
 
   /**
-   * Enter a drill-down pack (v0.3.0): zoom/crossfade from the world
-   * view (globe or flat, centered on the pack's meridian) into the
-   * pack's Albers locality choropleth. Gesture interrupts snap-complete
-   * via finishTween, exactly like the unroll.
+   * Flat home view for a pack's parent country with the rotation
+   * centered on it (lambda = -centroid lon), so the drill camera path
+   * can pan center-longitude continuously from parent to pack.
+   */
+  private parentHomeView(country: Country): ViewState {
+    const target = this.flatHomeView(country);
+    target.quaternion = quaternionFromRotation([-country.centroid[0], 0, 0]);
+    const projection = this.projectionFor({ ...target, translate: [0, 0] });
+    const projected = projection([country.centroid[0], country.centroid[1]]);
+    if (projected) {
+      target.translate = [this.width / 2 - projected[0], this.height / 2 - projected[1]];
+    }
+    target.regionMix = 0;
+    return target;
+  }
+
+  /** World-layer translate that centers `center` at `scale` (flat). */
+  private worldTranslateFor(center: LonLat, scale: number): [number, number] {
+    const projection = createMorphProjection(1, 0.45);
+    projection.rotate([-center[0], 0, 0]);
+    projection.scale(scale);
+    projection.translate([0, 0]);
+    const projected = projection([center[0], center[1]]);
+    return projected
+      ? [this.width / 2 - projected[0], this.height / 2 - projected[1]]
+      : [this.width / 2, this.height / 2];
+  }
+
+  /**
+   * Enter a drill-down pack. Camera path (v0.3.1, Justin's report
+   * that v0.3.0 "zooms to another continent first"): the old single
+   * tween log-interpolated scale while linearly interpolating
+   * translate and slerping rotation, so the pack center drifted
+   * across the viewport and the world/region crossfade layers —
+   * sharing one translate across two projections — never aligned.
+   * Now: phase A (only when not already framed on the parent) homes
+   * centered on the parent country; phase B pans the geographic
+   * center parent -> pack while log-zooming, each layer's translate
+   * derived from the center at the current scale, region layer
+   * fading in over the back half. Gesture interrupts snap-complete
+   * via finishTween; reduced motion is instant via animateTo.
    */
   enterRegion(
     pack: RegionPackDescriptor,
@@ -469,38 +609,147 @@ export class GlobeEngine {
     descriptor: RegionDatasetDescriptor,
     localitySlug: string | null = null,
     instant = false,
+    overlays: RegionOverlayFile[] = [],
   ): void {
     this.finishTween();
+    const fromCenter = this.viewCenter();
+    const fromMorph = this.view.morph;
+    const fromScale = this.view.scale;
     this.regionPack = pack;
     this.regions = regions;
     this.regionDataset = descriptor;
+    this.regionOverlays = overlays;
     this.regionUnitBounds = this.computeRegionUnitBounds();
     this.selectedLocalitySlug = localitySlug;
     this.setStage("region");
     const target = localitySlug
       ? (this.regionHomeView(localitySlug) ?? this.regionFitView())
       : this.regionFitView();
-    this.animateTo(target, instant ? 0 : 1300);
+    const locality = localitySlug
+      ? regions.find((r) => r.slug === localitySlug)
+      : undefined;
+    const packCenter: LonLat = locality
+      ? locality.centroid
+      : [pack.projection.centralMeridian, pack.projection.originLatitude];
+    const parent =
+      this.countries110.find((c) => c.id === pack.parentCountryId) ??
+      this.countries50?.find((c) => c.id === pack.parentCountryId);
+    const parentHome = parent ? this.parentHomeView(parent) : null;
+    const parentCenter: LonLat = parent ? parent.centroid : packCenter;
+    const startScale = parentHome ? parentHome.scale : fromScale;
+    const regionUnitCenter: [number, number] = [
+      (this.width / 2 - target.regionTranslate[0]) / target.regionScale,
+      (this.height / 2 - target.regionTranslate[1]) / target.regionScale,
+    ];
+    const regionTranslateFor = (scale: number): [number, number] => [
+      this.width / 2 - regionUnitCenter[0] * scale,
+      this.height / 2 - regionUnitCenter[1] * scale,
+    ];
+    const alreadyFramed =
+      parentHome != null &&
+      fromMorph > 0.98 &&
+      fromCenter != null &&
+      angularDistance(fromCenter, parentCenter) < (12 * Math.PI) / 180 &&
+      fromScale > parentHome.scale * 0.6 &&
+      fromScale < parentHome.scale * 1.7;
+    const needPhaseA = parentHome != null && !alreadyFramed;
+    const interpolate: Tween["interpolate"] = (from, _to, eased) => {
+      if (needPhaseA && parentHome && eased < 0.38) {
+        const local = eased / 0.38;
+        return {
+          morph: from.morph + local * (1 - from.morph),
+          colorMix: from.colorMix + local * (1 - from.colorMix),
+          quaternion: slerp(from.quaternion, parentHome.quaternion, local),
+          scale: interpolateLogScale(from.scale, parentHome.scale, local),
+          translate: [
+            from.translate[0] + local * (parentHome.translate[0] - from.translate[0]),
+            from.translate[1] + local * (parentHome.translate[1] - from.translate[1]),
+          ],
+          regionMix: 0,
+          regionScale: parentHome.scale,
+          regionTranslate: regionTranslateFor(parentHome.scale),
+        };
+      }
+      const local = needPhaseA ? (eased - 0.38) / 0.62 : eased;
+      const cam = cameraPathPoint(
+        { center: parentCenter, scale: startScale },
+        { center: packCenter, scale: target.scale },
+        local,
+      );
+      return {
+        morph: 1,
+        colorMix: 1,
+        quaternion: quaternionFromRotation([-cam.center[0], 0, 0]),
+        scale: cam.scale,
+        translate: this.worldTranslateFor(cam.center, cam.scale),
+        regionMix: fadeWindow(local, 0.45, 1),
+        regionScale: cam.scale,
+        regionTranslate: regionTranslateFor(cam.scale),
+      };
+    };
+    this.animateTo(target, instant ? 0 : needPhaseA ? 1600 : 1150, undefined, interpolate);
     this.dirty = true;
     this.startLoop();
   }
 
-  /** Leave the pack: zoom/crossfade back to the flat world, parent selected. */
+  /**
+   * Leave the pack along the reverse camera path (v0.3.1): zoom out
+   * centered on the pack, pan the center back to the parent country,
+   * land on the flat world with the parent selected. The region
+   * layer fades out over the first half.
+   */
   exitRegion(instant = false): void {
     if (this.stage !== "region") return;
     this.finishTween();
+    const pack = this.regionPack;
+    const fromCenter =
+      this.viewCenter() ??
+      (pack
+        ? ([pack.projection.centralMeridian, pack.projection.originLatitude] as LonLat)
+        : ([0, 0] as LonLat));
+    const fromRegionScale = this.view.regionScale;
+    const regionUnitCenter: [number, number] = [
+      (this.width / 2 - this.view.regionTranslate[0]) / Math.max(1e-9, fromRegionScale),
+      (this.height / 2 - this.view.regionTranslate[1]) / Math.max(1e-9, fromRegionScale),
+    ];
     this.setStage("flat");
     this.hoverLocalitySlug = null;
-    const parent = this.regionPack
-      ? this.currentCountries().find((c) => c.id === this.regionPack!.parentCountryId)
+    const parent = pack
+      ? this.currentCountries().find((c) => c.id === pack.parentCountryId)
       : undefined;
     if (parent) {
       this.selectedId = parent.id;
       this.callbacks.onSelect(parent.id);
     }
-    const target = parent ? this.flatHomeView(parent) : this.stageView("flat");
+    const target = parent ? this.parentHomeView(parent) : this.stageView("flat");
     target.regionMix = 0;
-    this.animateTo(target, instant ? 0 : 1100);
+    target.regionScale = target.scale;
+    target.regionTranslate = [
+      this.width / 2 - regionUnitCenter[0] * target.scale,
+      this.height / 2 - regionUnitCenter[1] * target.scale,
+    ];
+    const parentCenter: LonLat = parent ? parent.centroid : fromCenter;
+    const interpolate: Tween["interpolate"] = (_from, _to, eased) => {
+      const cam = cameraPathPoint(
+        { center: fromCenter, scale: fromRegionScale },
+        { center: parentCenter, scale: target.scale },
+        eased,
+      );
+      return {
+        morph: 1,
+        colorMix: 1,
+        quaternion: quaternionFromRotation([-cam.center[0], 0, 0]),
+        scale: cam.scale,
+        translate: this.worldTranslateFor(cam.center, cam.scale),
+        regionMix: 1 - fadeWindow(eased, 0, 0.55),
+        regionScale: cam.scale,
+        regionTranslate: [
+          this.width / 2 - regionUnitCenter[0] * cam.scale,
+          this.height / 2 - regionUnitCenter[1] * cam.scale,
+        ],
+      };
+    };
+    this.animateTo(target, instant ? 0 : 1150, undefined, interpolate);
     this.dirty = true;
     this.startLoop();
   }
@@ -553,8 +802,8 @@ export class GlobeEngine {
         .center([0, pack.projection.originLatitude]);
     }
     projection.precision(this.tween != null || this.pointers.size > 0 ? 1.4 : 0.45);
-    projection.scale(view.scale);
-    projection.translate(view.translate);
+    projection.scale(view.regionScale);
+    projection.translate(view.regionTranslate);
     return projection;
   }
 
@@ -565,6 +814,8 @@ export class GlobeEngine {
       scale: 1,
       translate: [0, 0],
       regionMix: 1,
+      regionScale: 1,
+      regionTranslate: [0, 0],
     });
     const path = geoPath(projection);
     let bounds: [[number, number], [number, number]] | null = null;
@@ -606,6 +857,8 @@ export class GlobeEngine {
       scale,
       translate: [this.width / 2 - centerX * scale, this.height / 2 - centerY * scale],
       regionMix: 1,
+      regionScale: scale,
+      regionTranslate: [this.width / 2 - centerX * scale, this.height / 2 - centerY * scale],
     };
   }
 
@@ -613,7 +866,13 @@ export class GlobeEngine {
     const region = this.regions.find((r) => r.slug === slug);
     if (!region || !this.regionUnitBounds) return null;
     const fit = this.regionFitView();
-    const unit = this.regionProjection({ ...fit, scale: 1, translate: [0, 0] });
+    const unit = this.regionProjection({
+      ...fit,
+      scale: 1,
+      translate: [0, 0],
+      regionScale: 1,
+      regionTranslate: [0, 0],
+    });
     const bounds = geoPath(unit).bounds(region.feature);
     const unitWidth = Math.max(1e-9, bounds[1][0] - bounds[0][0]);
     const unitHeight = Math.max(1e-9, bounds[1][1] - bounds[0][1]);
@@ -624,13 +883,10 @@ export class GlobeEngine {
     const scale = Math.max(fit.scale, Math.min(fit.scale * 6, framingScale));
     this.regionZoom = scale / fit.scale;
     const projected = unit([region.centroid[0], region.centroid[1]]);
-    return {
-      ...fit,
-      scale,
-      translate: projected
-        ? [this.width / 2 - projected[0] * scale, this.height / 2 - projected[1] * scale]
-        : fit.translate,
-    };
+    const translate: [number, number] = projected
+      ? [this.width / 2 - projected[0] * scale, this.height / 2 - projected[1] * scale]
+      : fit.translate;
+    return { ...fit, scale, translate, regionScale: scale, regionTranslate: translate };
   }
 
   // ---------------------------------------------------------- view geometry
@@ -659,6 +915,8 @@ export class GlobeEngine {
         scale: this.idleScale(),
         translate: center,
         regionMix: 0,
+        regionScale: this.view.regionScale,
+        regionTranslate: this.view.regionTranslate,
       };
     }
     if (stage === "globe") {
@@ -669,6 +927,8 @@ export class GlobeEngine {
         scale: this.globeScale(),
         translate: center,
         regionMix: 0,
+        regionScale: this.view.regionScale,
+        regionTranslate: this.view.regionTranslate,
       };
     }
     if (stage === "region" && this.regionPack) return this.regionFitView();
@@ -681,6 +941,8 @@ export class GlobeEngine {
       scale: this.flatFitScale() * this.flatZoom,
       translate: center,
       regionMix: 0,
+      regionScale: this.view.regionScale,
+      regionTranslate: this.view.regionTranslate,
     };
   }
 
@@ -702,7 +964,12 @@ export class GlobeEngine {
     this.callbacks.onStageChange(stage);
   }
 
-  private animateTo(to: ViewState, duration: number, onDone?: () => void): void {
+  private animateTo(
+    to: ViewState,
+    duration: number,
+    onDone?: () => void,
+    interpolate?: Tween["interpolate"],
+  ): void {
     if (this.options.reducedMotion || duration <= 0) {
       this.view = { ...to };
       this.tween = null;
@@ -712,11 +979,16 @@ export class GlobeEngine {
       return;
     }
     this.tween = {
-      from: { ...this.view, translate: [...this.view.translate] },
+      from: {
+        ...this.view,
+        translate: [...this.view.translate],
+        regionTranslate: [...this.view.regionTranslate],
+      },
       to,
       start: performance.now(),
       duration,
       onDone,
+      interpolate,
     };
     this.inertia = null;
     this.startLoop();
@@ -734,7 +1006,7 @@ export class GlobeEngine {
     if (!this.tween) return;
     const { to, onDone } = this.tween;
     this.tween = null;
-    this.view = { ...to, translate: [...to.translate] };
+    this.view = { ...to, translate: [...to.translate], regionTranslate: [...to.regionTranslate] };
     this.dirty = true;
     onDone?.();
     this.startLoop();
@@ -794,17 +1066,29 @@ export class GlobeEngine {
       const t = Math.min(1, (now - this.tween.start) / this.tween.duration);
       const eased = easeInOutCubic(t);
       const { from, to } = this.tween;
-      this.view = {
-        morph: from.morph + eased * (to.morph - from.morph),
-        colorMix: from.colorMix + eased * (to.colorMix - from.colorMix),
-        quaternion: slerp(from.quaternion, to.quaternion, eased),
-        scale: interpolateLogScale(from.scale, to.scale, eased),
-        translate: [
-          from.translate[0] + eased * (to.translate[0] - from.translate[0]),
-          from.translate[1] + eased * (to.translate[1] - from.translate[1]),
-        ],
-        regionMix: from.regionMix + eased * (to.regionMix - from.regionMix),
-      };
+      this.view =
+        t >= 1
+          ? { ...to, translate: [...to.translate], regionTranslate: [...to.regionTranslate] }
+          : this.tween.interpolate
+            ? this.tween.interpolate(from, to, eased)
+            : {
+                morph: from.morph + eased * (to.morph - from.morph),
+                colorMix: from.colorMix + eased * (to.colorMix - from.colorMix),
+                quaternion: slerp(from.quaternion, to.quaternion, eased),
+                scale: interpolateLogScale(from.scale, to.scale, eased),
+                translate: [
+                  from.translate[0] + eased * (to.translate[0] - from.translate[0]),
+                  from.translate[1] + eased * (to.translate[1] - from.translate[1]),
+                ],
+                regionMix: from.regionMix + eased * (to.regionMix - from.regionMix),
+                regionScale: interpolateLogScale(from.regionScale, to.regionScale, eased),
+                regionTranslate: [
+                  from.regionTranslate[0] +
+                    eased * (to.regionTranslate[0] - from.regionTranslate[0]),
+                  from.regionTranslate[1] +
+                    eased * (to.regionTranslate[1] - from.regionTranslate[1]),
+                ],
+              };
       this.dirty = true;
       active = true;
       if (t >= 1) {
@@ -889,6 +1173,8 @@ export class GlobeEngine {
         ];
         this.view.scale = nextScale;
         if (this.regionZoom <= 1.01) this.view.translate = target.translate;
+        this.view.regionScale = this.view.scale;
+        this.view.regionTranslate = [...this.view.translate];
       } else if (this.stage === "flat" && this.flatZoom > 1 && !initial) {
         this.view.scale = target.scale;
       } else if (initial) {
@@ -1081,45 +1367,167 @@ export class GlobeEngine {
       ctx.lineWidth = lineWidth;
       ctx.stroke();
     };
+    // Interstate overlay (v0.3.1): orientation lines above the fills,
+    // below outlines/labels/stars. Casing pass then road pass, width
+    // by zoom tier. Picking never sees them (pickRegion is geometry).
+    const effectiveZoom = this.view.regionScale / Math.max(1e-9, this.regionFitScale());
+    for (const overlay of this.regionOverlays) {
+      const roadWidth = effectiveZoom >= 4 ? 2.4 : effectiveZoom >= 2 ? 1.6 : 1.1;
+      for (const [style, width] of [
+        [palette.roadCasing, roadWidth + 1.4],
+        [palette.road, roadWidth],
+      ] as const) {
+        ctx.beginPath();
+        for (const route of overlay.routes) {
+          for (const line of route.lines) {
+            line.forEach(([lon, lat], index) => {
+              const point = projection([lon, lat]);
+              if (!point) return;
+              if (index === 0) ctx.moveTo(point[0], point[1]);
+              else ctx.lineTo(point[0], point[1]);
+            });
+          }
+        }
+        ctx.strokeStyle = style;
+        ctx.lineWidth = width;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+    }
     outline(this.hoverLocalitySlug, palette.hover, 1.2);
     outline(this.selectedLocalitySlug, palette.selected, 2);
 
-    // Locality labels by zoom tier, area-prioritized, collision-skipped.
-    const minArea =
-      this.regionZoom >= 4 ? 0.000002 : this.regionZoom >= 2 ? 0.00001 : 0.00004;
-    const candidates: LabelCandidate[] = [];
-    for (const region of this.regions) {
-      if (region.area < minArea) continue;
-      const point = projection([region.centroid[0], region.centroid[1]]);
-      if (!point) continue;
-      if (point[0] < -40 || point[0] > this.width + 40) continue;
-      if (point[1] < -20 || point[1] > this.height + 20) continue;
-      candidates.push({
-        text: region.name.replace(/ (County|City)$/, ""),
-        x: point[0],
-        y: point[1],
-        priority: region.area,
-        fontSize: this.regionZoom >= 3 ? 12 : 10.5,
+    // Labels: footprint-aware locality candidates (v0.3.1) plus
+    // marker labels (top priority) and route shields (below locality
+    // labels), all collision-arbitrated in one placement pass.
+    const measure = (text: string, size: number, weight = 500) => {
+      ctx.font = `${weight} ${size}px system-ui, sans-serif`;
+      return ctx.measureText(text).width;
+    };
+    const forced = new Set<string>();
+    if (this.selectedLocalitySlug) forced.add(this.selectedLocalitySlug);
+    if (this.hoverLocalitySlug) forced.add(this.hoverLocalitySlug);
+    const candidates: LabelCandidate[] = regionLabelCandidates(
+      this.regions,
+      (lonLat) => projection([lonLat[0], lonLat[1]]),
+      {
+        scale: this.view.regionScale,
+        zoom: effectiveZoom,
+        fontSize: effectiveZoom >= 3 ? 12 : 10.5,
         alpha,
+        measure,
+        viewport: { width: this.width, height: this.height },
+        forcedSlugs: forced,
+      },
+    ).map((candidate) => ({ ...candidate, kind: "locality" as const }));
+
+    // Star markers: capital filled, context hollow. The label is
+    // forced beside the star; the star itself always draws.
+    const markerPoints: { x: number; y: number; kind: "capital" | "context" }[] = [];
+    for (const marker of this.regionPack?.markers ?? []) {
+      const locality = marker.localitySlug
+        ? this.regions.find((r) => r.slug === marker.localitySlug)
+        : undefined;
+      const lonLat: LonLat = locality ? locality.centroid : [marker.lon, marker.lat];
+      const point = projection([lonLat[0], lonLat[1]]);
+      if (!point) continue;
+      if (point[0] < -60 || point[0] > this.width + 60) continue;
+      if (point[1] < -30 || point[1] > this.height + 30) continue;
+      markerPoints.push({ x: point[0], y: point[1], kind: marker.kind });
+      // Flip the label to the star's left when it would clip the
+      // viewport edge (the DC marker on a phone-width fit view).
+      const labelWidth = measure(marker.name, 11.5, 600);
+      const flip = point[0] + 10 + labelWidth > this.width - 8;
+      candidates.push({
+        text: marker.name,
+        x: point[0] + (flip ? -10 : 10),
+        y: point[1],
+        priority: 1e8,
+        fontSize: 11.5,
+        alpha,
+        anchor: flip ? "right" : "left",
+        weight: 600,
+        kind: "marker",
       });
     }
-    const placed = placeLabels(candidates, (text, size) => {
-      ctx.font = `500 ${size}px system-ui, sans-serif`;
-      return ctx.measureText(text).width;
-    });
-    ctx.textAlign = "center";
+
+    // Route shields by tier: primaries at fit zoom, auxiliaries as
+    // the view zooms in. Priority sits below locality labels.
+    for (const overlay of this.regionOverlays) {
+      for (const shield of overlay.shields) {
+        const minZoom = shield.tier === 1 ? 0 : shield.tier === 2 ? 1.8 : 3.5;
+        if (effectiveZoom < minZoom) continue;
+        // Phone-width fit view: shields would outnumber locality
+        // labels; they appear once the user zooms in.
+        if (this.width < 560 && effectiveZoom < 1.4) continue;
+        const point = projection([shield.lon, shield.lat]);
+        if (!point) continue;
+        if (point[0] < -30 || point[0] > this.width + 30) continue;
+        if (point[1] < -20 || point[1] > this.height + 20) continue;
+        candidates.push({
+          text: `I-${shield.route}`,
+          x: point[0],
+          y: point[1],
+          priority: shield.tier === 1 ? 6e-6 : shield.tier === 2 ? 4e-6 : 2e-6,
+          fontSize: 8.5,
+          alpha,
+          weight: 600,
+          kind: "shield",
+        });
+      }
+    }
+
+    const placed = placeLabels(candidates, measure, 96);
     ctx.textBaseline = "middle";
+    let localityCount = 0;
+    let markerCount = 0;
+    let shieldCount = 0;
     for (const label of placed) {
-      ctx.font = `500 ${label.fontSize}px system-ui, sans-serif`;
-      ctx.globalAlpha = alpha * 0.92;
+      ctx.font = `${label.weight ?? 500} ${label.fontSize}px system-ui, sans-serif`;
+      ctx.globalAlpha = alpha * 0.95;
+      if (label.kind === "shield") {
+        shieldCount += 1;
+        const w = label.width + 9;
+        const h = 13;
+        ctx.beginPath();
+        ctx.roundRect(label.x - w / 2, label.y - h / 2, w, h, 4);
+        ctx.fillStyle = palette.shieldBg;
+        ctx.fill();
+        ctx.strokeStyle = palette.shieldBorder;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillStyle = palette.shieldText;
+        ctx.fillText(label.text, label.x, label.y + 0.5);
+        continue;
+      }
+      if (label.kind === "marker") markerCount += 1;
+      else localityCount += 1;
+      ctx.textAlign = label.anchor === "left" || label.anchor === "right" ? label.anchor : "center";
       ctx.lineWidth = 3.5;
       ctx.strokeStyle = palette.labelHalo;
       ctx.strokeText(label.text, label.x, label.y);
       ctx.fillStyle = palette.label;
       ctx.fillText(label.text, label.x, label.y);
     }
+    // Stars above labels so the glyph is never buried.
+    for (const marker of markerPoints) {
+      ctx.globalAlpha = alpha;
+      drawStar(
+        ctx,
+        marker.x,
+        marker.y,
+        marker.kind === "capital" ? 6.5 : 5.5,
+        palette.marker,
+        palette.labelHalo,
+        marker.kind === "capital",
+      );
+    }
     ctx.globalAlpha = 1;
-    this.lastLabelCounts = { continent: 0, country: placed.length };
+    this.lastLabelCounts = { continent: 0, country: localityCount };
+    this.lastMarkerCount = markerCount;
+    this.lastShieldCount = shieldCount;
   }
 
   private renderLabels(projection: GeoProjection, palette: Palette): void {
@@ -1561,6 +1969,16 @@ export class GlobeEngine {
         if (this.stage === "region") this.exitRegion();
         else this.rollUp();
         break;
+      case "r":
+      case "R":
+      case "0":
+        // Reset the idle globe (v0.3.1); no-op in other stages,
+        // which have their own explicit homes.
+        if (this.stage === "idle") {
+          event.preventDefault();
+          this.resetView();
+        }
+        break;
     }
   };
 
@@ -1624,6 +2042,9 @@ export class GlobeEngine {
         this.view.scale,
         anchor,
       );
+      // Settled region stage: region camera mirrors the world camera.
+      this.view.regionScale = this.view.scale;
+      this.view.regionTranslate = [...this.view.translate];
       return;
     }
     if (this.stage !== "flat") return;
@@ -1753,6 +2174,40 @@ function quaternionAngle(q: Quaternion): number {
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+/** Five-point star glyph, canvas-drawn (never a text character). */
+function drawStar(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  radius: number,
+  fill: string,
+  halo: string,
+  filled: boolean,
+): void {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i += 1) {
+    const r = i % 2 === 0 ? radius : radius * 0.45;
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+    const px = x + r * Math.cos(angle);
+    const py = y + r * Math.sin(angle);
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = halo;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  if (filled) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  } else {
+    ctx.strokeStyle = fill;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+  }
 }
 
 function spaced(text: string): string {

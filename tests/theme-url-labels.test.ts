@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { globeLabelCandidates, placeLabels, shortCountryName } from "../src/lib/labels";
+import {
+  globeLabelCandidates,
+  placeLabels,
+  regionLabelCandidates,
+  shortCountryName,
+} from "../src/lib/labels";
 import { readStoredThemeMode, resolveTheme, storeThemeMode } from "../src/lib/theme";
 import { parseUrlState, serializeUrlState } from "../src/lib/urlState";
 
@@ -188,5 +193,70 @@ describe("globe country labels", () => {
   it("short names for globe labels", () => {
     expect(shortCountryName("United States of America")).toBe("United States");
     expect(shortCountryName("France")).toBe("France");
+  });
+});
+
+describe("region locality labels", () => {
+  const measure = (text: string, fontSize: number) => text.length * fontSize * 0.52;
+  const project = (lonLat: readonly [number, number]): [number, number] => [
+    720 + lonLat[0] * 10,
+    450 - lonLat[1] * 10,
+  ];
+  const regions = [
+    { slug: "big-county", name: "Big County", centroid: [0, 0] as const, area: 0.00006 },
+    { slug: "mid-county", name: "Mid County", centroid: [10, 0] as const, area: 0.00002 },
+    { slug: "tiny-city", name: "Tiny City", centroid: [20, 0] as const, area: 0.000001 },
+  ];
+  const options = {
+    scale: 11298,
+    zoom: 1,
+    fontSize: 10.5,
+    alpha: 1,
+    measure,
+    viewport: { width: 1440, height: 900 },
+  };
+
+  it("footprint eligibility admits mid-size localities the area floor missed", () => {
+    const names = regionLabelCandidates(regions, project, options).map((c) => c.text);
+    expect(names).toContain("Big");
+    expect(names).toContain("Mid"); // area 2e-5 < old 4e-5 floor, footprint fits
+    expect(names).not.toContain("Tiny");
+  });
+
+  it("area floor keeps the largest labeled at phone fit scale", () => {
+    const names = regionLabelCandidates(regions, project, { ...options, scale: 3060 }).map(
+      (c) => c.text,
+    );
+    expect(names).toEqual(["Big"]);
+  });
+
+  it("selected/hovered localities are forced at top priority", () => {
+    const candidates = regionLabelCandidates(regions, project, {
+      ...options,
+      forcedSlugs: new Set(["tiny-city"]),
+    });
+    const tiny = candidates.find((c) => c.text === "Tiny");
+    expect(tiny).toBeDefined();
+    expect(tiny!.priority).toBeGreaterThan(1e8);
+    const placed = placeLabels(
+      [
+        ...candidates,
+        { text: "Marker", x: tiny!.x + 10, y: tiny!.y, priority: 1e8, fontSize: 11.5, alpha: 1 },
+      ],
+      measure,
+    );
+    expect(placed.map((p) => p.text)).toContain("Tiny");
+  });
+
+  it("right-anchored labels collide on their true box", () => {
+    const placed = placeLabels(
+      [
+        { text: "Marker", x: 500, y: 100, priority: 10, fontSize: 11, alpha: 1, anchor: "right" },
+        { text: "Lefty", x: 470, y: 100, priority: 1, fontSize: 11, alpha: 1 },
+        { text: "Righty", x: 560, y: 100, priority: 1, fontSize: 11, alpha: 1 },
+      ],
+      measure,
+    );
+    expect(placed.map((p) => p.text)).toEqual(["Marker", "Righty"]);
   });
 });

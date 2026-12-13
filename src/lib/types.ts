@@ -113,6 +113,36 @@ export interface RegionGeometryFile {
   features: RegionFeature[];
 }
 
+/** One route in a region-pack line overlay (lon/lat polylines). */
+export interface RegionOverlayRoute {
+  route: string;
+  lines: [number, number][][];
+}
+
+/** Route shield anchor, snapped onto its route at build time. */
+export interface RegionOverlayShield {
+  route: string;
+  lon: number;
+  lat: number;
+  /** 1 = primary routes (fit zoom), 2 = mid zoom, 3 = deep zoom. */
+  tier: number;
+}
+
+export interface RegionOverlayFile {
+  metadata: {
+    pack: string;
+    overlay: string;
+    title: string;
+    source: string;
+    sourceUrl: string;
+    license: string;
+    note: string;
+    routeCount: number;
+  };
+  routes: RegionOverlayRoute[];
+  shields: RegionOverlayShield[];
+}
+
 /** A region geometry joined with its datum (null = explicit no-data). */
 export interface Region {
   id: string;

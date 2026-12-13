@@ -2,7 +2,11 @@ import { geoArea, geoCentroid } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { DatasetDescriptor } from "./datasets";
-import type { RegionDatasetDescriptor, RegionPackDescriptor } from "./regions";
+import type {
+  RegionDatasetDescriptor,
+  RegionOverlayDescriptor,
+  RegionPackDescriptor,
+} from "./regions";
 import type {
   Country,
   CountryFeature,
@@ -11,6 +15,7 @@ import type {
   Region,
   RegionDatasetFile,
   RegionGeometryFile,
+  RegionOverlayFile,
 } from "./types";
 
 /**
@@ -160,6 +165,49 @@ export function validateRegionJoin(
     if (!valueIds.has(id) && !noDataIds.has(id)) {
       problems.push(`geometry ${id} has neither value nor explicit no-data`);
     }
+  }
+  return problems;
+}
+
+export async function fetchRegionOverlay(
+  descriptor: RegionOverlayDescriptor,
+): Promise<RegionOverlayFile> {
+  const res = await fetch(dataUrl(`regions/${descriptor.file}`));
+  if (!res.ok) throw new Error(`${descriptor.file}: HTTP ${res.status}`);
+  return (await res.json()) as RegionOverlayFile;
+}
+
+/**
+ * Validate a committed overlay file: routes unique with finite
+ * in-range coordinates, every shield naming a shipped route with a
+ * sane tier. The build script enforces this (and snaps shields onto
+ * their routes) at data-prep time; this guards the committed file.
+ */
+export function validateRegionOverlay(overlay: RegionOverlayFile): string[] {
+  const problems: string[] = [];
+  const routes = new Set<string>();
+  for (const route of overlay.routes) {
+    if (routes.has(route.route)) problems.push(`duplicate route ${route.route}`);
+    routes.add(route.route);
+    if (route.lines.length === 0) problems.push(`route ${route.route} has no lines`);
+    for (const line of route.lines) {
+      if (line.length < 2) problems.push(`route ${route.route} has a degenerate line`);
+      for (const [lon, lat] of line) {
+        if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) {
+          problems.push(`route ${route.route} has an out-of-range coordinate`);
+        }
+      }
+    }
+  }
+  for (const shield of overlay.shields) {
+    if (!routes.has(shield.route)) problems.push(`shield I-${shield.route} has no route geometry`);
+    if (![1, 2, 3].includes(shield.tier)) problems.push(`shield I-${shield.route} tier ${shield.tier} invalid`);
+    if (!Number.isFinite(shield.lon) || !Number.isFinite(shield.lat)) {
+      problems.push(`shield I-${shield.route} anchor is not finite`);
+    }
+  }
+  if (overlay.metadata.routeCount !== overlay.routes.length) {
+    problems.push("metadata routeCount does not match routes");
   }
   return problems;
 }

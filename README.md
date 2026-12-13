@@ -39,7 +39,8 @@ itself back into a globe.
 - **Idle:** near-empty screen, slowly rotating monochrome globe with
   continent labels, Light/Dark/Auto theme picker (Auto default,
   follows the OS live). Drag to rotate it in place (auto-rotation
-  resumes ~3s after you let go); click to expand.
+  resumes ~3s after you let go); **Reset view** (or `R`) tweens back
+  to the default orientation and resumes the spin; click to expand.
 - **Expanded globe:** click/tap to expand with the clicked point
   rotating to center, fill crossfading from monochrome to the active
   dataset's choropleth; drag to rotate freely (versor/quaternion
@@ -67,7 +68,13 @@ itself back into a globe.
   weekly wage at place of work (BLS QCEW, 2025) — each 133/133
   localities, each detail card linking out to its full companion map.
   Esc, the breadcrumb, **Back to world**, or zooming out returns to
-  the flat world with the USA selected. Packs are data-source-open:
+  the flat world with the USA selected. Drill-in/out follows a
+  camera path — home centered on the USA first if needed, then pan
+  to Virginia while zooming (reverse on exit). Locality labels are
+  footprint-aware (~29 at desktop fit zoom, not just the nine
+  largest counties), Richmond (capital) and Washington, DC carry
+  star markers, and interstate routes with shields draw as an
+  orientation overlay. Packs are data-source-open:
   see [`docs/region-packs.md`](docs/region-packs.md).
 - **Roll up:** zoom out past the threshold or press **Roll up** and
   the morph reverses smoothly back into a globe.
@@ -235,13 +242,13 @@ data directory plus a descriptor — [`docs/region-packs.md`](docs/region-packs.
 
 ## Bundle
 
-Measured v0.3.0 production build, enforced by
+Measured v0.3.1 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 
 | Payload | Gzip | Budget |
 | --- | ---: | ---: |
-| Initial JS + CSS | ≈100.8 KB | 115 KB |
+| Initial JS + CSS | 103,357 B | 115 KB |
 | `countries-110m.json` (first load) | 38,423 B | 48 KB |
 | `population-density.json` (first load) | 7,267 B | 10 KB |
 | `gdp-per-capita.json` (lazy, on switch) | 7,069 B | 10 KB |
@@ -250,6 +257,7 @@ raising one is a deliberate change):
 | `virginia-sales-tax.json` (lazy) | 2,565 B | 10 KB |
 | `virginia-make-it.json` (lazy) | 6,100 B | 10 KB |
 | `virginia-wages.json` (lazy) | 4,613 B | 10 KB |
+| `virginia-interstates.json` (lazy, on drill-in) | 19,421 B | 32 KB |
 
 ## Develop
 
@@ -307,15 +315,18 @@ Settings → Pages → Source must be **GitHub Actions**.
 
 ## Tests
 
-109 Vitest unit tests cover the pure parts: stage state machine
+121 Vitest unit tests cover the pure parts: stage state machine
 (including region enter/exit),
 projection interpolation endpoints (t=0 exactly orthographic, t=1
 exactly Equal Earth, invert round-trips), versor/quaternion math
 (including simulated drags against D3), dataset bins and ramp
 luminance monotonicity, both committed dataset/geometry joins, the
 registry contract (including the no-hard-coded-copy grep guard),
-region-pack registry/joins/licenses, theme/URL state (including
-region deep links), label collision and globe-label selection,
+region-pack registry/joins/licenses, markers and the interstate
+overlay (committed file + builder snap/validation), theme/URL state
+(including region deep links), label collision, globe-label and
+footprint-aware region-label selection, drill camera-path math,
+idle reset view,
 idle-drag rotation, auto-rotation resume, colorMix/regionMix
 transitions, region pan bounds/click-home/Esc, and the engine's
 StrictMode mount/destroy symmetry.
@@ -323,7 +334,7 @@ StrictMode mount/destroy symmetry.
 ## License
 
 Code: MIT. Data: World Bank CC BY-4.0, Natural Earth and Census
-boundaries public domain, BLS public domain, Virginia Tax public,
+boundaries/roads public domain, BLS public domain, Virginia Tax public,
 and EPI-derived make-it data CC BY-NC-SA 4.0 (non-commercial,
 share-alike; not relicensed under MIT) — see
 [`data/NOTICE.md`](data/NOTICE.md) and

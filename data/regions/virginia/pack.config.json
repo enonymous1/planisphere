@@ -1,1 +1,275 @@
-{"datasets":[{"contextColumns":["state_rate","local_rate","regional_rate","additional_local_rate","grocery_rate"],"file":"sales-tax.csv","id":"sales-tax","idColumn":"fips","metadata":{"indicator":"combined_rate","license":"Public (Commonwealth of Virginia)","note":"Combined state + local + regional + additional local rate, percent. Grocery rate is separate context.","source":"Virginia Tax, via virginia-sales-tax-map/data/rates.csv (checked 2026-12-09; effective 2026-01-01)","sourceUrl":"https://www.tax.virginia.gov/retail-sales-and-use-tax","title":"Combined sales tax rate by Virginia locality","year":2026},"valueColumn":"combined_rate"},{"contextColumns":["housing","childcare","food","transportation","health_care","other_necessities","taxes"],"file":"make-it.csv","id":"make-it","idColumn":"fips","metadata":{"indicator":"EPI Family Budget Calculator total, family type 1p0c","license":"CC BY-NC-SA 4.0","note":"Virginia subset, one household type (1 adult, 0 children); columns renamed and hourly/gap fields are not included. EPI-derived data is CC BY-NC-SA 4.0 and is not relicensed under MIT. See data/NOTICE.md and data/LICENSE-CC-BY-NC-SA-4.0.txt.","source":"Economic Policy Institute. 2026. Family Budget Calculator (2025 dollars), via virginia-make-it-map/data/epi_budgets.csv","sourceUrl":"https://www.epi.org/resources/budget/","title":"Required income, 1 adult and 0 children, by Virginia locality","year":2026},"valueColumn":"total"},{"contextColumns":["employment","establishments","avg_annual_pay"],"file":"wages.csv","id":"wages","idColumn":"fips","metadata":{"indicator":"BLS QCEW average weekly wage, annual average","license":"Public domain (BLS); citation requested","note":"Mean wage for jobs located in the locality (place of work, not residence); covered employment only.","source":"U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages, via virginia-opportunities-map/data/qcew_locality.csv","sourceUrl":"https://www.bls.gov/cew/","title":"Average weekly wage by Virginia locality (place of work)","year":2025},"valueColumn":"avg_weekly_wage"}],"geometryFile":"geometry.geojson","geometryIdProperty":"geoid","geometryNameProperty":"namelsad","geometrySource":"U.S. Census Bureau Cartographic Boundary Files 2025 (cb_2025_us_county_500k), via virginia-sales-tax-map/data/virginia-localities.geojson; public domain","id":"virginia","label":"Virginia","parentCountryId":"840","parentCountryLabel":"United States of America","projection":{"centralMeridian":-78.5,"originLatitude":37.8,"parallels":[37.0,39.5],"type":"albers"},"regionIdColumn":"fips","regionNameColumn":"name","regionSlugColumn":"slug","regionsFile":"localities.csv"}
+{
+ "datasets": [
+  {
+   "contextColumns": [
+    "state_rate",
+    "local_rate",
+    "regional_rate",
+    "additional_local_rate",
+    "grocery_rate"
+   ],
+   "file": "sales-tax.csv",
+   "id": "sales-tax",
+   "idColumn": "fips",
+   "metadata": {
+    "indicator": "combined_rate",
+    "license": "Public (Commonwealth of Virginia)",
+    "note": "Combined state + local + regional + additional local rate, percent. Grocery rate is separate context.",
+    "source": "Virginia Tax, via virginia-sales-tax-map/data/rates.csv (checked 2026-12-09; effective 2026-01-01)",
+    "sourceUrl": "https://www.tax.virginia.gov/retail-sales-and-use-tax",
+    "title": "Combined sales tax rate by Virginia locality",
+    "year": 2026
+   },
+   "valueColumn": "combined_rate"
+  },
+  {
+   "contextColumns": [
+    "housing",
+    "childcare",
+    "food",
+    "transportation",
+    "health_care",
+    "other_necessities",
+    "taxes"
+   ],
+   "file": "make-it.csv",
+   "id": "make-it",
+   "idColumn": "fips",
+   "metadata": {
+    "indicator": "EPI Family Budget Calculator total, family type 1p0c",
+    "license": "CC BY-NC-SA 4.0",
+    "note": "Virginia subset, one household type (1 adult, 0 children); columns renamed and hourly/gap fields are not included. EPI-derived data is CC BY-NC-SA 4.0 and is not relicensed under MIT. See data/NOTICE.md and data/LICENSE-CC-BY-NC-SA-4.0.txt.",
+    "source": "Economic Policy Institute. 2026. Family Budget Calculator (2025 dollars), via virginia-make-it-map/data/epi_budgets.csv",
+    "sourceUrl": "https://www.epi.org/resources/budget/",
+    "title": "Required income, 1 adult and 0 children, by Virginia locality",
+    "year": 2026
+   },
+   "valueColumn": "total"
+  },
+  {
+   "contextColumns": [
+    "employment",
+    "establishments",
+    "avg_annual_pay"
+   ],
+   "file": "wages.csv",
+   "id": "wages",
+   "idColumn": "fips",
+   "metadata": {
+    "indicator": "BLS QCEW average weekly wage, annual average",
+    "license": "Public domain (BLS); citation requested",
+    "note": "Mean wage for jobs located in the locality (place of work, not residence); covered employment only.",
+    "source": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages, via virginia-opportunities-map/data/qcew_locality.csv",
+    "sourceUrl": "https://www.bls.gov/cew/",
+    "title": "Average weekly wage by Virginia locality (place of work)",
+    "year": 2025
+   },
+   "valueColumn": "avg_weekly_wage"
+  }
+ ],
+ "geometryFile": "geometry.geojson",
+ "geometryIdProperty": "geoid",
+ "geometryNameProperty": "namelsad",
+ "geometrySource": "U.S. Census Bureau Cartographic Boundary Files 2025 (cb_2025_us_county_500k), via virginia-sales-tax-map/data/virginia-localities.geojson; public domain",
+ "id": "virginia",
+ "label": "Virginia",
+ "overlays": [
+  {
+   "file": "interstates.geojson",
+   "id": "interstates",
+   "metadata": {
+    "license": "Public domain (Census Bureau); acknowledgment requested",
+    "note": "Interstate routes only (RTTYP I, plain I-<number>; business/HOV variants excluded), clipped to Virginia plus a margin so corridors reach Washington, DC and cross state borders, simplified. Orientation only; no figure is derived from roads. Shield anchors are curated lon/lat snapped to their route at build time.",
+    "source": "U.S. Census Bureau TIGER/Line 2025 primary roads (tl_2025_us_primaryroads), via virginia-opportunities-map road layer approach",
+    "sourceUrl": "https://www2.census.gov/geo/tiger/TIGER2025/PRIMARYROADS/tl_2025_us_primaryroads.zip",
+    "title": "Interstate routes (orientation)"
+   },
+   "routeProperty": "route",
+   "shields": [
+    {
+     "lat": 37.8,
+     "lon": -79.85,
+     "route": "64",
+     "tier": 1
+    },
+    {
+     "lat": 37.477,
+     "lon": -76.919,
+     "route": "64",
+     "tier": 1
+    },
+    {
+     "lat": 38.02,
+     "lon": -78.55,
+     "route": "64",
+     "tier": 2
+    },
+    {
+     "lat": 38.88,
+     "lon": -78.05,
+     "route": "66",
+     "tier": 1
+    },
+    {
+     "lat": 36.95,
+     "lon": -81.05,
+     "route": "77",
+     "tier": 1
+    },
+    {
+     "lat": 37.22,
+     "lon": -81.08,
+     "route": "77",
+     "tier": 2
+    },
+    {
+     "lat": 36.769,
+     "lon": -81.823,
+     "route": "81",
+     "tier": 1
+    },
+    {
+     "lat": 39.05,
+     "lon": -78.3,
+     "route": "81",
+     "tier": 1
+    },
+    {
+     "lat": 37.15,
+     "lon": -80.45,
+     "route": "81",
+     "tier": 2
+    },
+    {
+     "lat": 36.787,
+     "lon": -78.007,
+     "route": "85",
+     "tier": 1
+    },
+    {
+     "lat": 37.15,
+     "lon": -77.45,
+     "route": "85",
+     "tier": 2
+    },
+    {
+     "lat": 38.3,
+     "lon": -77.45,
+     "route": "95",
+     "tier": 1
+    },
+    {
+     "lat": 37.02,
+     "lon": -77.35,
+     "route": "95",
+     "tier": 1
+    },
+    {
+     "lat": 36.683,
+     "lon": -77.557,
+     "route": "95",
+     "tier": 2
+    },
+    {
+     "lat": 37.56,
+     "lon": -77.48,
+     "route": "195",
+     "tier": 2
+    },
+    {
+     "lat": 36.84,
+     "lon": -76.22,
+     "route": "264",
+     "tier": 2
+    },
+    {
+     "lat": 37.62,
+     "lon": -77.32,
+     "route": "295",
+     "tier": 2
+    },
+    {
+     "lat": 37.274,
+     "lon": -77.331,
+     "route": "295",
+     "tier": 3
+    },
+    {
+     "lat": 38.86,
+     "lon": -77.1,
+     "route": "395",
+     "tier": 2
+    },
+    {
+     "lat": 36.8,
+     "lon": -76.28,
+     "route": "464",
+     "tier": 3
+    },
+    {
+     "lat": 38.92,
+     "lon": -77.18,
+     "route": "495",
+     "tier": 2
+    },
+    {
+     "lat": 36.92,
+     "lon": -76.3,
+     "route": "564",
+     "tier": 3
+    },
+    {
+     "lat": 37.29,
+     "lon": -79.97,
+     "route": "581",
+     "tier": 2
+    },
+    {
+     "lat": 36.95,
+     "lon": -76.4,
+     "route": "664",
+     "tier": 3
+    },
+    {
+     "lat": 36.55,
+     "lon": -82.55,
+     "route": "26",
+     "tier": 3
+    },
+    {
+     "lat": 39.62,
+     "lon": -77.72,
+     "route": "70",
+     "tier": 2
+    },
+    {
+     "lat": 39.16,
+     "lon": -77.233,
+     "route": "270",
+     "tier": 3
+    },
+    {
+     "lat": 36.62,
+     "lon": -82.2,
+     "route": "381",
+     "tier": 3
+    }
+   ]
+  }
+ ],
+ "parentCountryId": "840",
+ "parentCountryLabel": "United States of America",
+ "projection": {
+  "centralMeridian": -78.5,
+  "originLatitude": 37.8,
+  "parallels": [
+   37.0,
+   39.5
+  ],
+  "type": "albers"
+ },
+ "regionIdColumn": "fips",
+ "regionNameColumn": "name",
+ "regionSlugColumn": "slug",
+ "regionsFile": "localities.csv"
+}

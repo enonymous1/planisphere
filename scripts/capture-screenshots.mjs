@@ -12,6 +12,7 @@
  *   screenshots/desktop-flat-dark.png      unrolled choropleth + detail
  *   screenshots/desktop-flat-gdp-dark.png  GDP dataset, unrolled
  *   screenshots/desktop-region-dark.png    Virginia drill-down + card
+ *   screenshots/desktop-region-light.png   Virginia drill-down, light
  *   screenshots/mobile-region-dark.png     Virginia drill-down, mobile
  *   screenshots/transition-mid.png         mid-unroll frame
  *   screenshots/manifest.json              shots (with label counts),
@@ -207,6 +208,13 @@ async function main() {
         url: `${base}?region=virginia&locality=spotsylvania-county`,
       },
       {
+        name: "desktop-region-light",
+        width: 1440,
+        height: 900,
+        scheme: "light",
+        url: `${base}?region=virginia`,
+      },
+      {
         name: "mobile-region-dark",
         width: 390,
         height: 844,
@@ -254,6 +262,8 @@ async function main() {
         regionDatasetId: snapshot.regionDatasetId,
         colorMix: snapshot.colorMix,
         labelCounts: snapshot.labelCounts,
+        markerCount: snapshot.markerCount,
+        shieldCount: snapshot.shieldCount,
       });
       console.log(
         `shot ${file} stage=${snapshot.stage} data=${snapshot.datasetId} ` +
@@ -344,6 +354,26 @@ async function main() {
       failures += 1;
     }
 
+    // Reset view (v0.3.1): drag the idle globe away, reset, land on
+    // the default orientation/scale; auto-rotation then resumes.
+    await page.getByRole("button", { name: "Reset view" }).click();
+    await page.waitForTimeout(1100);
+    const afterReset = await page.evaluate(() => window.planisphere.getSnapshot());
+    manifest.checks.resetView = {
+      stage: afterReset.stage,
+      rotation: afterReset.rotation.map((v) => Number(v.toFixed(1))),
+      scale: Number(afterReset.scale.toFixed(1)),
+    };
+    console.log(`reset view check: ${JSON.stringify(manifest.checks.resetView)}`);
+    if (
+      afterReset.stage !== "idle" ||
+      Math.abs(afterReset.rotation[0] - 20) > 4 ||
+      Math.abs(afterReset.rotation[1] - -18) > 1
+    ) {
+      console.error("FAIL reset view did not return to the default orientation");
+      failures += 1;
+    }
+
     // Dataset switch on the expanded globe: colors, legend, URL.
     await page.getByRole("button", { name: "Expand globe" }).click();
     await page.waitForTimeout(1200);
@@ -375,7 +405,41 @@ async function main() {
     // Drill-down: search Virginia, switch metric, Esc back to world.
     await page.goto(`${base}?view=flat&country=840`, { waitUntil: "networkidle" });
     await waitForGlobe(page);
+    await page.waitForTimeout(500);
     await page.getByRole("button", { name: "Drill into Virginia" }).click();
+    // Camera path (v0.3.1): sample center/scale through the drill;
+    // the center must stay in the parent->pack corridor and the zoom
+    // must be monotonic (no swing toward another continent).
+    const drillSamples = [];
+    for (let i = 0; i < 40; i += 1) {
+      const snap = await page.evaluate(() => window.planisphere.getSnapshot());
+      drillSamples.push({
+        regionMix: Number(snap.regionMix.toFixed(2)),
+        scale: Math.round(snap.scale),
+        center: snap.viewCenter?.map((v) => Number(v.toFixed(1))) ?? null,
+      });
+      if (snap.regionMix === 1) break;
+      await page.waitForTimeout(60);
+    }
+    const inCorridor = drillSamples.every(
+      (sample) =>
+        sample.center &&
+        sample.center[0] >= -106 &&
+        sample.center[0] <= -72 &&
+        sample.center[1] >= 28 &&
+        sample.center[1] <= 48,
+    );
+    const monotonicZoom = drillSamples.every(
+      (sample, i) => i === 0 || sample.scale >= drillSamples[i - 1].scale - 1,
+    );
+    manifest.checks.drillCamera = { samples: drillSamples, inCorridor, monotonicZoom };
+    console.log(
+      `drill camera check: ${drillSamples.length} samples corridor=${inCorridor} monotonic=${monotonicZoom}`,
+    );
+    if (!inCorridor || !monotonicZoom) {
+      console.error("FAIL drill camera left the parent->pack corridor or zoomed non-monotonically");
+      failures += 1;
+    }
     await page.waitForFunction(
       () => window.planisphere.getSnapshot().stage === "region" &&
         window.planisphere.getSnapshot().regionMix === 1,

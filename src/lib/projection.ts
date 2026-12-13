@@ -156,3 +156,36 @@ export function easeOutCubic(t: number): number {
 export function interpolateLogScale(a: number, b: number, t: number): number {
   return Math.exp(Math.log(a) + t * (Math.log(b) - Math.log(a)));
 }
+
+/**
+ * Camera path for drill-in/out transitions (v0.3.1): interpolate the
+ * geographic center (shortest longitude arc) and log-scale together,
+ * so the camera pans from the parent country to the pack while it
+ * zooms — never swinging through an unrelated framing. Callers derive
+ * each layer's translate from the center at the current scale; linearly
+ * interpolating translate against a log-interpolated scale (the old
+ * single-tween behavior) makes the target drift across the viewport
+ * mid-transition, which read as zooming toward another continent.
+ */
+export function cameraPathPoint(
+  from: { center: readonly [number, number]; scale: number },
+  to: { center: readonly [number, number]; scale: number },
+  t: number,
+): { center: [number, number]; scale: number } {
+  const clamped = Math.min(1, Math.max(0, t));
+  let dLon = to.center[0] - from.center[0];
+  dLon = ((dLon + 540) % 360) - 180;
+  return {
+    center: [
+      from.center[0] + dLon * clamped,
+      from.center[1] + (to.center[1] - from.center[1]) * clamped,
+    ],
+    scale: interpolateLogScale(from.scale, to.scale, clamped),
+  };
+}
+
+/** Smooth 0->1 ramp of t across [start, end]; 0 before, 1 after. */
+export function fadeWindow(t: number, start: number, end: number): number {
+  const clamped = Math.min(1, Math.max(0, (t - start) / (end - start)));
+  return clamped * clamped * (3 - 2 * clamped);
+}

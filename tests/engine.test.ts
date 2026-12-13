@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { GlobeEngine } from "../src/engine/GlobeEngine";
+import {
+  DEFAULT_IDLE_ROTATION,
+  GlobeEngine,
+  idleViewIsDefault,
+} from "../src/engine/GlobeEngine";
 import { datasetById } from "../src/lib/datasets";
 import { createMorphProjection, FLAT_HALF_WIDTH } from "../src/lib/projection";
 import type { Country, Stage } from "../src/lib/types";
@@ -311,6 +315,48 @@ describe("GlobeEngine lifecycle", () => {
     dispatch("pointerup", { pointerId: 1, clientX: 602, clientY: 401 });
     expect(engine.getSnapshot().stage).toBe("globe");
     expect(engine.getSnapshot().colorMix).toBe(1);
+    engine.destroy();
+  });
+
+  it("reset view returns the idle globe to default orientation and scale", () => {
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    const idleScale = engine.getSnapshot().scale;
+    expect(idleViewIsDefault(engine.getSnapshot().rotation, idleScale, idleScale)).toBe(true);
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    dispatch("pointermove", { pointerId: 1, clientX: 700, clientY: 320, pointerType: "mouse" });
+    dispatch("pointerup", { pointerId: 1, clientX: 700, clientY: 320 });
+    expect(idleViewIsDefault(engine.getSnapshot().rotation, idleScale, idleScale)).toBe(false);
+    engine.resetView();
+    const snap = engine.getSnapshot();
+    expect(snap.stage).toBe("idle");
+    expect(snap.rotation[0]).toBeCloseTo(DEFAULT_IDLE_ROTATION[0], 6);
+    expect(snap.rotation[1]).toBeCloseTo(DEFAULT_IDLE_ROTATION[1], 6);
+    expect(snap.scale).toBe(idleScale);
+    // R key resets too; reset is a no-op outside idle.
+    dispatch("keydown", { key: "ArrowRight", preventDefault: () => undefined });
+    expect(engine.getSnapshot().rotation[0]).toBeCloseTo(28, 6);
+    dispatch("keydown", { key: "r", preventDefault: () => undefined });
+    expect(engine.getSnapshot().rotation[0]).toBeCloseTo(DEFAULT_IDLE_ROTATION[0], 6);
+    engine.expand();
+    const globeRotation = engine.getSnapshot().rotation;
+    engine.resetView();
+    expect(engine.getSnapshot().stage).toBe("globe");
+    expect(engine.getSnapshot().rotation).toEqual(globeRotation);
+    engine.destroy();
+  });
+
+  it("gesture mid-reset snap-completes to the default view", () => {
+    const { engine, dispatch } = makeEngine(false);
+    engine.mount();
+    dispatch("keydown", { key: "ArrowRight", preventDefault: () => undefined });
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    dispatch("pointermove", { pointerId: 1, clientX: 660, clientY: 400, pointerType: "mouse" });
+    dispatch("pointerup", { pointerId: 1, clientX: 660, clientY: 400 });
+    engine.resetView();
+    dispatch("pointerdown", { pointerId: 2, clientX: 600, clientY: 400 });
+    expect(engine.getSnapshot().rotation[0]).toBeCloseTo(DEFAULT_IDLE_ROTATION[0], 6);
+    expect(engine.getSnapshot().rotation[1]).toBeCloseTo(DEFAULT_IDLE_ROTATION[1], 6);
     engine.destroy();
   });
 

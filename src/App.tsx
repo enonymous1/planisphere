@@ -12,6 +12,7 @@ import {
   fetchGeometry,
   fetchRegionDataset,
   fetchRegionGeometry,
+  fetchRegionOverlay,
   joinCountries,
   joinRegions,
 } from "./lib/data";
@@ -34,6 +35,7 @@ import type {
   Region,
   RegionDatasetFile,
   RegionGeometryFile,
+  RegionOverlayFile,
   Stage,
   ThemeMode,
 } from "./lib/types";
@@ -47,7 +49,7 @@ declare global {
 }
 
 const HINTS: Record<Stage, string> = {
-  idle: "Drag to rotate · click to expand",
+  idle: "Drag to rotate · click to expand · R resets view",
   globe: "Drag to rotate · click a country to center it · double-click to unroll",
   flat: "Drag to pan · scroll to zoom · click a country to center it",
   region: "Drag to pan · scroll to zoom · click a locality to center it · Esc for world",
@@ -88,6 +90,7 @@ export function App() {
   datasetIdRef.current = state.datasetId;
   const regionGeometryRef = useRef(new Map<string, RegionGeometryFile>());
   const regionDatasetFilesRef = useRef(new Map<string, RegionDatasetFile>());
+  const regionOverlaysRef = useRef(new Map<string, RegionOverlayFile[]>());
   const descriptor = datasetById(state.datasetId);
   const activePack = regionPackById(state.regionId);
   const regionDescriptor = activePack
@@ -147,7 +150,20 @@ export function App() {
         file = await fetchRegionDataset(descriptorForPack);
         regionDatasetFilesRef.current.set(key, file);
       }
-      return { geometry, file, descriptor: descriptorForPack, joined: joinRegions(geometry, file) };
+      let overlays = regionOverlaysRef.current.get(pack.id);
+      if (!overlays) {
+        overlays = await Promise.all(
+          (pack.overlays ?? []).map((overlay) => fetchRegionOverlay(overlay)),
+        );
+        regionOverlaysRef.current.set(pack.id, overlays);
+      }
+      return {
+        geometry,
+        file,
+        descriptor: descriptorForPack,
+        joined: joinRegions(geometry, file),
+        overlays,
+      };
     },
     [],
   );
@@ -172,6 +188,7 @@ export function App() {
           loaded.descriptor,
           localitySlug,
           instant,
+          loaded.overlays,
         );
       } catch (error: unknown) {
         setLoadError(error instanceof Error ? error.message : "Failed to load region pack");
@@ -433,10 +450,16 @@ export function App() {
   }, [inRegion, regionDescriptor, regions, countries, descriptor]);
 
   const subtitle = inRegion && regionDescriptor ? regionDescriptor.subtitle : descriptor.subtitle;
+  const markerNote =
+    activePack?.markers && activePack.markers.length > 0
+      ? ` Star markers show ${activePack.markers
+          .map((m) => (m.kind === "capital" ? `${m.name}, the capital` : m.name))
+          .join(" and ")} for orientation.`
+      : "";
   const canvasLabel = inRegion && activePack && regionDescriptor
-    ? `${activePack.label} locality map of ${regionDescriptor.title.toLowerCase()}, ${regionDescriptor.year}. Arrow keys pan, plus and minus zoom, Escape returns to the world map. Use the locality search or data table for exact values.`
+    ? `${activePack.label} locality map of ${regionDescriptor.title.toLowerCase()}, ${regionDescriptor.year}. Arrow keys pan, plus and minus zoom, Escape returns to the world map. Use the locality search or data table for exact values.${markerNote}`
     : state.stage === "idle"
-      ? `Globe of the Earth showing ${descriptor.title.toLowerCase()} when expanded. Drag or use arrow keys to rotate it, press Enter to expand it, then unroll it into a flat map.`
+      ? `Globe of the Earth showing ${descriptor.title.toLowerCase()} when expanded. Drag or use arrow keys to rotate it, press R to reset the view, press Enter to expand it, then unroll it into a flat map.`
       : state.stage === "globe"
         ? `Expanded globe colored by ${descriptor.title.toLowerCase()}, ${descriptor.year}. Arrow keys rotate, plus and minus zoom, Enter unrolls into a flat map, Escape collapses.`
         : `Flat world map of ${descriptor.title.toLowerCase()} by country, ${descriptor.year}. Arrow keys pan, plus and minus zoom, Escape rolls the map back into a globe. Use the country search or data table for exact values.`;
@@ -598,9 +621,14 @@ export function App() {
         <p className="hint">{HINTS[state.stage]}</p>
         <nav className="controls" aria-label="Map controls">
           {state.stage === "idle" && (
-            <button type="button" className="control primary" onClick={() => engineRef.current?.expand()}>
-              Expand globe
-            </button>
+            <>
+              <button type="button" className="control primary" onClick={() => engineRef.current?.expand()}>
+                Expand globe
+              </button>
+              <button type="button" className="control" onClick={() => engineRef.current?.resetView()}>
+                Reset view
+              </button>
+            </>
           )}
           {state.stage === "globe" && (
             <>

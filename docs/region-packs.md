@@ -32,11 +32,26 @@ a descriptor entry, not engine surgery.
    emits lazy same-origin files:
    `public/data/regions/<pack-id>-geometry.json` (compact GeoJSON,
    coordinates rounded to 4 decimals) and
-   `public/data/regions/<pack-id>-<dataset-id>.json` per dataset.
+   `public/data/regions/<pack-id>-<dataset-id>.json` per dataset, and
+   `public/data/regions/<pack-id>-<overlay-id>.json` per overlay.
    Runtime fetches geometry + the active dataset only on drill-in;
    other datasets load lazily on switch. Zero external calls.
 3. Add a typed descriptor to `src/lib/regions.ts` (copy, thresholds,
    formatters, context fields, source/license, companion link).
+   Optional orientation aids ride the same descriptor: `markers`
+   (star markers — a pack capital via `localitySlug`, whose star sits
+   on that locality's geometry centroid, and/or context places by
+   lon/lat outside the boundary; never data, never picked) and
+   `overlays` (lazy lon/lat line geometry such as interstate routes:
+   a GeoJSON extract of LineString/MultiLineString features with a
+   route property in the pack directory, an `overlays` entry in
+   `pack.config.json` with metadata/license and curated shield
+   anchors `{route, lon, lat, tier}`, and a descriptor entry with
+   file/style/source. The builder validates routes and snaps each
+   shield onto its route, failing loud past ~0.05 degrees; the
+   runtime draws lines above fills and below labels/stars, shields
+   collision-arbitrated below locality labels, tier 1 at fit zoom,
+   tiers 2/3 as the view zooms in).
    Legend, detail card, data table, search, breadcrumb, deep links
    (`?region=<pack>&locality=<slug>&rdata=<dataset>`), and the
    drill affordance on the parent country pick it up from the
@@ -61,3 +76,15 @@ a descriptor entry, not engine surgery.
 - Wages: BLS QCEW average weekly wage, 2025 annual average, place of
   work, via virginia-opportunities-map. Public domain, citation
   requested.
+
+- Orientation (v0.3.1): Richmond (capital, filled star on the city
+  centroid) and Washington, DC (context, hollow star) markers, plus
+  an interstate overlay — Census TIGER/Line 2025 primary roads
+  (public domain), interstates only, clipped to Virginia plus a
+  small margin, 19 routes / 28 shields. Locality labels are
+  footprint-aware (name fits the locality's on-screen footprint, or
+  the old area floor at phone fit zoom), so fit zoom labels ~29
+  localities on desktop instead of the nine largest counties.
+  Drill-in/out follows a camera path: home centered on the parent
+  country first if needed, then pan the geographic center to the
+  pack while zooming (reverse on exit).

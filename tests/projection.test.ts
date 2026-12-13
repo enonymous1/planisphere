@@ -1,10 +1,12 @@
 import { geoEqualEarthRaw, geoOrthographicRaw } from "d3-geo";
 import { describe, expect, it } from "vitest";
 import {
+  cameraPathPoint,
   clipAngleForMorph,
   createMorphProjection,
   EQUAL_EARTH_Y_EXTENT,
   easeInOutCubic,
+  fadeWindow,
   interpolatedRaw,
   interpolateLogScale,
 } from "../src/lib/projection";
@@ -74,5 +76,45 @@ describe("easing and scale interpolation", () => {
     expect(interpolateLogScale(100, 400, 0)).toBeCloseTo(100, 10);
     expect(interpolateLogScale(100, 400, 1)).toBeCloseTo(400, 10);
     expect(interpolateLogScale(100, 400, 0.5)).toBeCloseTo(200, 10);
+  });
+});
+
+describe("drill camera path", () => {
+  it("pans center parent -> pack while log-zooming, monotonic", () => {
+    const from = { center: [-103.6, 44.7] as const, scale: 512 };
+    const to = { center: [-78.5, 37.8] as const, scale: 11298 };
+    let lastScale = 0;
+    let lastLon = -Infinity;
+    for (let i = 0; i <= 10; i += 1) {
+      const point = cameraPathPoint(from, to, i / 10);
+      expect(point.scale).toBeGreaterThan(lastScale);
+      expect(point.center[0]).toBeGreaterThan(lastLon);
+      // Center stays in the parent->pack corridor the whole way.
+      expect(point.center[0]).toBeGreaterThanOrEqual(-103.6);
+      expect(point.center[0]).toBeLessThanOrEqual(-78.5 + 1e-9);
+      expect(point.center[1]).toBeGreaterThanOrEqual(37.8);
+      expect(point.center[1]).toBeLessThanOrEqual(44.7);
+      lastScale = point.scale;
+      lastLon = point.center[0];
+    }
+    expect(cameraPathPoint(from, to, 0).center).toEqual([-103.6, 44.7]);
+    expect(cameraPathPoint(from, to, 0).scale).toBeCloseTo(512, 6);
+    expect(cameraPathPoint(from, to, 1).scale).toBeCloseTo(11298, 6);
+  });
+
+  it("longitude takes the shortest arc across the antimeridian", () => {
+    const point = cameraPathPoint(
+      { center: [170, 60], scale: 100 },
+      { center: [-170, 60], scale: 400 },
+      0.5,
+    );
+    expect(Math.abs(point.center[0])).toBeCloseTo(180, 6);
+  });
+
+  it("fadeWindow ramps smoothly inside its window only", () => {
+    expect(fadeWindow(0, 0.45, 1)).toBe(0);
+    expect(fadeWindow(0.45, 0.45, 1)).toBe(0);
+    expect(fadeWindow(0.725, 0.45, 1)).toBeCloseTo(0.5, 6);
+    expect(fadeWindow(1, 0.45, 1)).toBe(1);
   });
 });
