@@ -42,21 +42,30 @@ describe("theme mode", () => {
 
 describe("deep-link URL state", () => {
   it("parses view and country, padding numeric ids", () => {
-    expect(parseUrlState("")).toEqual({ stage: "idle", countryId: null, datasetId: "density" });
+    expect(parseUrlState("")).toEqual({ stage: "idle", countryId: null, datasetId: "density", regionId: null, localitySlug: null, regionDatasetId: "sales-tax" });
     expect(parseUrlState("?view=flat&country=840")).toEqual({
       stage: "flat",
       countryId: "840",
       datasetId: "density",
+      regionId: null,
+      localitySlug: null,
+      regionDatasetId: "sales-tax",
     });
     expect(parseUrlState("?view=globe&country=4")).toEqual({
       stage: "globe",
       countryId: "004",
       datasetId: "density",
+      regionId: null,
+      localitySlug: null,
+      regionDatasetId: "sales-tax",
     });
     expect(parseUrlState("?data=gdp&view=flat")).toEqual({
       stage: "flat",
       countryId: null,
       datasetId: "gdp",
+      regionId: null,
+      localitySlug: null,
+      regionDatasetId: "sales-tax",
     });
   });
 
@@ -65,17 +74,39 @@ describe("deep-link URL state", () => {
       stage: "idle",
       countryId: null,
       datasetId: "density",
+      regionId: null,
+      localitySlug: null,
+      regionDatasetId: "sales-tax",
     });
+    expect(parseUrlState("?region=atlantis&locality=Bad_Slug&rdata=banana").stage).toBe("idle");
     expect(parseUrlState("?country=1234").countryId).toBeNull();
   });
 
   it("serializes round-trip, idle is empty", () => {
-    expect(serializeUrlState({ stage: "idle", countryId: null, datasetId: "density" })).toBe("");
-    expect(serializeUrlState({ stage: "idle", countryId: null, datasetId: "gdp" })).toBe(
+    const base = { regionId: null, localitySlug: null, regionDatasetId: "sales-tax" as const };
+    expect(serializeUrlState({ stage: "idle", countryId: null, datasetId: "density", ...base })).toBe("");
+    expect(serializeUrlState({ stage: "idle", countryId: null, datasetId: "gdp", ...base })).toBe(
       "?data=gdp",
     );
-    const state = { stage: "flat" as const, countryId: "250", datasetId: "gdp" as const };
+    const state = { stage: "flat" as const, countryId: "250", datasetId: "gdp" as const, ...base };
     expect(parseUrlState(serializeUrlState(state))).toEqual(state);
+  });
+
+  it("region deep links round-trip and imply the parent country", () => {
+    const parsed = parseUrlState("?region=virginia&locality=spotsylvania-county&rdata=make-it");
+    expect(parsed).toEqual({
+      stage: "region",
+      countryId: "840",
+      datasetId: "density",
+      regionId: "virginia",
+      localitySlug: "spotsylvania-county",
+      regionDatasetId: "make-it",
+    });
+    expect(serializeUrlState(parsed)).toBe(
+      "?region=virginia&locality=spotsylvania-county&rdata=make-it",
+    );
+    expect(parseUrlState(serializeUrlState(parsed))).toEqual(parsed);
+    expect(serializeUrlState(parseUrlState("?region=virginia"))).toBe("?region=virginia");
   });
 });
 

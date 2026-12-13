@@ -1,0 +1,1479 @@
+{
+ "metadata": {
+  "pack": "virginia",
+  "dataset": "wages",
+  "indicator": "BLS QCEW average weekly wage, annual average",
+  "license": "Public domain (BLS); citation requested",
+  "note": "Mean wage for jobs located in the locality (place of work, not residence); covered employment only.",
+  "source": "U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages, via virginia-opportunities-map/data/qcew_locality.csv",
+  "sourceUrl": "https://www.bls.gov/cew/",
+  "title": "Average weekly wage by Virginia locality (place of work)",
+  "year": 2025
+ },
+ "regions": [
+  {
+   "id": "51001",
+   "slug": "accomack-county",
+   "name": "Accomack County",
+   "value": 1068,
+   "context": {
+    "employment": 12942,
+    "establishments": 1181,
+    "avg_annual_pay": 55543
+   }
+  },
+  {
+   "id": "51003",
+   "slug": "albemarle-county",
+   "name": "Albemarle County",
+   "value": 1440,
+   "context": {
+    "employment": 65494,
+    "establishments": 4181,
+    "avg_annual_pay": 74902
+   }
+  },
+  {
+   "id": "51510",
+   "slug": "alexandria-city",
+   "name": "Alexandria City",
+   "value": 1801,
+   "context": {
+    "employment": 80604,
+    "establishments": 6275,
+    "avg_annual_pay": 93636
+   }
+  },
+  {
+   "id": "51005",
+   "slug": "alleghany-county",
+   "name": "Alleghany County",
+   "value": 915,
+   "context": {
+    "employment": 3240,
+    "establishments": 462,
+    "avg_annual_pay": 47576
+   }
+  },
+  {
+   "id": "51007",
+   "slug": "amelia-county",
+   "name": "Amelia County",
+   "value": 969,
+   "context": {
+    "employment": 2497,
+    "establishments": 411,
+    "avg_annual_pay": 50386
+   }
+  },
+  {
+   "id": "51009",
+   "slug": "amherst-county",
+   "name": "Amherst County",
+   "value": 950,
+   "context": {
+    "employment": 7835,
+    "establishments": 766,
+    "avg_annual_pay": 49406
+   }
+  },
+  {
+   "id": "51011",
+   "slug": "appomattox-county",
+   "name": "Appomattox County",
+   "value": 839,
+   "context": {
+    "employment": 3660,
+    "establishments": 516,
+    "avg_annual_pay": 43641
+   }
+  },
+  {
+   "id": "51013",
+   "slug": "arlington-county",
+   "name": "Arlington County",
+   "value": 2521,
+   "context": {
+    "employment": 180735,
+    "establishments": 9516,
+    "avg_annual_pay": 131075
+   }
+  },
+  {
+   "id": "51015",
+   "slug": "augusta-county",
+   "name": "Augusta County",
+   "value": 1179,
+   "context": {
+    "employment": 31235,
+    "establishments": 2020,
+    "avg_annual_pay": 61308
+   }
+  },
+  {
+   "id": "51017",
+   "slug": "bath-county",
+   "name": "Bath County",
+   "value": 1165,
+   "context": {
+    "employment": 2269,
+    "establishments": 220,
+    "avg_annual_pay": 60566
+   }
+  },
+  {
+   "id": "51019",
+   "slug": "bedford-county",
+   "name": "Bedford County",
+   "value": 964,
+   "context": {
+    "employment": 18784,
+    "establishments": 2310,
+    "avg_annual_pay": 50145
+   }
+  },
+  {
+   "id": "51021",
+   "slug": "bland-county",
+   "name": "Bland County",
+   "value": 1195,
+   "context": {
+    "employment": 2099,
+    "establishments": 145,
+    "avg_annual_pay": 62160
+   }
+  },
+  {
+   "id": "51023",
+   "slug": "botetourt-county",
+   "name": "Botetourt County",
+   "value": 1139,
+   "context": {
+    "employment": 12344,
+    "establishments": 985,
+    "avg_annual_pay": 59205
+   }
+  },
+  {
+   "id": "51520",
+   "slug": "bristol-city",
+   "name": "Bristol City",
+   "value": 895,
+   "context": {
+    "employment": 10854,
+    "establishments": 614,
+    "avg_annual_pay": 46535
+   }
+  },
+  {
+   "id": "51025",
+   "slug": "brunswick-county",
+   "name": "Brunswick County",
+   "value": 1029,
+   "context": {
+    "employment": 3414,
+    "establishments": 474,
+    "avg_annual_pay": 53508
+   }
+  },
+  {
+   "id": "51027",
+   "slug": "buchanan-county",
+   "name": "Buchanan County",
+   "value": 1208,
+   "context": {
+    "employment": 5696,
+    "establishments": 530,
+    "avg_annual_pay": 62841
+   }
+  },
+  {
+   "id": "51029",
+   "slug": "buckingham-county",
+   "name": "Buckingham County",
+   "value": 1008,
+   "context": {
+    "employment": 3038,
+    "establishments": 476,
+    "avg_annual_pay": 52419
+   }
+  },
+  {
+   "id": "51530",
+   "slug": "buena-vista-city",
+   "name": "Buena Vista City",
+   "value": 1095,
+   "context": {
+    "employment": 2302,
+    "establishments": 165,
+    "avg_annual_pay": 56925
+   }
+  },
+  {
+   "id": "51031",
+   "slug": "campbell-county",
+   "name": "Campbell County",
+   "value": 1448,
+   "context": {
+    "employment": 18718,
+    "establishments": 1741,
+    "avg_annual_pay": 75280
+   }
+  },
+  {
+   "id": "51033",
+   "slug": "caroline-county",
+   "name": "Caroline County",
+   "value": 957,
+   "context": {
+    "employment": 7022,
+    "establishments": 742,
+    "avg_annual_pay": 49785
+   }
+  },
+  {
+   "id": "51035",
+   "slug": "carroll-county",
+   "name": "Carroll County",
+   "value": 822,
+   "context": {
+    "employment": 5796,
+    "establishments": 654,
+    "avg_annual_pay": 42732
+   }
+  },
+  {
+   "id": "51036",
+   "slug": "charles-city-county",
+   "name": "Charles City County",
+   "value": 1140,
+   "context": {
+    "employment": 2065,
+    "establishments": 235,
+    "avg_annual_pay": 59302
+   }
+  },
+  {
+   "id": "51037",
+   "slug": "charlotte-county",
+   "name": "Charlotte County",
+   "value": 953,
+   "context": {
+    "employment": 2735,
+    "establishments": 445,
+    "avg_annual_pay": 49555
+   }
+  },
+  {
+   "id": "51540",
+   "slug": "charlottesville-city",
+   "name": "Charlottesville City",
+   "value": 1437,
+   "context": {
+    "employment": 37129,
+    "establishments": 2570,
+    "avg_annual_pay": 74730
+   }
+  },
+  {
+   "id": "51550",
+   "slug": "chesapeake-city",
+   "name": "Chesapeake City",
+   "value": 1161,
+   "context": {
+    "employment": 107476,
+    "establishments": 7059,
+    "avg_annual_pay": 60385
+   }
+  },
+  {
+   "id": "51041",
+   "slug": "chesterfield-county",
+   "name": "Chesterfield County",
+   "value": 1213,
+   "context": {
+    "employment": 148684,
+    "establishments": 10434,
+    "avg_annual_pay": 63057
+   }
+  },
+  {
+   "id": "51043",
+   "slug": "clarke-county",
+   "name": "Clarke County",
+   "value": 1104,
+   "context": {
+    "employment": 4140,
+    "establishments": 479,
+    "avg_annual_pay": 57405
+   }
+  },
+  {
+   "id": "51570",
+   "slug": "colonial-heights-city",
+   "name": "Colonial Heights City",
+   "value": 864,
+   "context": {
+    "employment": 9689,
+    "establishments": 740,
+    "avg_annual_pay": 44952
+   }
+  },
+  {
+   "id": "51580",
+   "slug": "covington-city",
+   "name": "Covington City",
+   "value": 1165,
+   "context": {
+    "employment": 3679,
+    "establishments": 294,
+    "avg_annual_pay": 60602
+   }
+  },
+  {
+   "id": "51045",
+   "slug": "craig-county",
+   "name": "Craig County",
+   "value": 1010,
+   "context": {
+    "employment": 764,
+    "establishments": 142,
+    "avg_annual_pay": 52516
+   }
+  },
+  {
+   "id": "51047",
+   "slug": "culpeper-county",
+   "name": "Culpeper County",
+   "value": 1107,
+   "context": {
+    "employment": 16412,
+    "establishments": 1560,
+    "avg_annual_pay": 57587
+   }
+  },
+  {
+   "id": "51049",
+   "slug": "cumberland-county",
+   "name": "Cumberland County",
+   "value": 888,
+   "context": {
+    "employment": 1436,
+    "establishments": 247,
+    "avg_annual_pay": 46199
+   }
+  },
+  {
+   "id": "51590",
+   "slug": "danville-city",
+   "name": "Danville City",
+   "value": 993,
+   "context": {
+    "employment": 25188,
+    "establishments": 1812,
+    "avg_annual_pay": 51655
+   }
+  },
+  {
+   "id": "51051",
+   "slug": "dickenson-county",
+   "name": "Dickenson County",
+   "value": 1052,
+   "context": {
+    "employment": 3333,
+    "establishments": 318,
+    "avg_annual_pay": 54683
+   }
+  },
+  {
+   "id": "51053",
+   "slug": "dinwiddie-county",
+   "name": "Dinwiddie County",
+   "value": 1244,
+   "context": {
+    "employment": 9269,
+    "establishments": 546,
+    "avg_annual_pay": 64691
+   }
+  },
+  {
+   "id": "51595",
+   "slug": "emporia-city",
+   "name": "Emporia City",
+   "value": 809,
+   "context": {
+    "employment": 3102,
+    "establishments": 262,
+    "avg_annual_pay": 42045
+   }
+  },
+  {
+   "id": "51057",
+   "slug": "essex-county",
+   "name": "Essex County",
+   "value": 937,
+   "context": {
+    "employment": 3570,
+    "establishments": 391,
+    "avg_annual_pay": 48704
+   }
+  },
+  {
+   "id": "51600",
+   "slug": "fairfax-city",
+   "name": "Fairfax City",
+   "value": 1345,
+   "context": {
+    "employment": 25223,
+    "establishments": 1803,
+    "avg_annual_pay": 69941
+   }
+  },
+  {
+   "id": "51059",
+   "slug": "fairfax-county",
+   "name": "Fairfax County",
+   "value": 2212,
+   "context": {
+    "employment": 634638,
+    "establishments": 38754,
+    "avg_annual_pay": 115004
+   }
+  },
+  {
+   "id": "51610",
+   "slug": "falls-church-city",
+   "name": "Falls Church City",
+   "value": 1588,
+   "context": {
+    "employment": 12343,
+    "establishments": 1064,
+    "avg_annual_pay": 82573
+   }
+  },
+  {
+   "id": "51061",
+   "slug": "fauquier-county",
+   "name": "Fauquier County",
+   "value": 1307,
+   "context": {
+    "employment": 23920,
+    "establishments": 2547,
+    "avg_annual_pay": 67982
+   }
+  },
+  {
+   "id": "51063",
+   "slug": "floyd-county",
+   "name": "Floyd County",
+   "value": 836,
+   "context": {
+    "employment": 3831,
+    "establishments": 511,
+    "avg_annual_pay": 43493
+   }
+  },
+  {
+   "id": "51065",
+   "slug": "fluvanna-county",
+   "name": "Fluvanna County",
+   "value": 1113,
+   "context": {
+    "employment": 4726,
+    "establishments": 664,
+    "avg_annual_pay": 57878
+   }
+  },
+  {
+   "id": "51620",
+   "slug": "franklin-city",
+   "name": "Franklin City",
+   "value": 839,
+   "context": {
+    "employment": 3898,
+    "establishments": 313,
+    "avg_annual_pay": 43635
+   }
+  },
+  {
+   "id": "51067",
+   "slug": "franklin-county",
+   "name": "Franklin County",
+   "value": 943,
+   "context": {
+    "employment": 15810,
+    "establishments": 1630,
+    "avg_annual_pay": 49012
+   }
+  },
+  {
+   "id": "51069",
+   "slug": "frederick-county",
+   "name": "Frederick County",
+   "value": 1206,
+   "context": {
+    "employment": 38290,
+    "establishments": 2236,
+    "avg_annual_pay": 62700
+   }
+  },
+  {
+   "id": "51630",
+   "slug": "fredericksburg-city",
+   "name": "Fredericksburg City",
+   "value": 1265,
+   "context": {
+    "employment": 25109,
+    "establishments": 1743,
+    "avg_annual_pay": 65792
+   }
+  },
+  {
+   "id": "51640",
+   "slug": "galax-city",
+   "name": "Galax City",
+   "value": 813,
+   "context": {
+    "employment": 5618,
+    "establishments": 400,
+    "avg_annual_pay": 42255
+   }
+  },
+  {
+   "id": "51071",
+   "slug": "giles-county",
+   "name": "Giles County",
+   "value": 1048,
+   "context": {
+    "employment": 5245,
+    "establishments": 445,
+    "avg_annual_pay": 54487
+   }
+  },
+  {
+   "id": "51073",
+   "slug": "gloucester-county",
+   "name": "Gloucester County",
+   "value": 940,
+   "context": {
+    "employment": 10113,
+    "establishments": 1098,
+    "avg_annual_pay": 48893
+   }
+  },
+  {
+   "id": "51075",
+   "slug": "goochland-county",
+   "name": "Goochland County",
+   "value": 2477,
+   "context": {
+    "employment": 18926,
+    "establishments": 1014,
+    "avg_annual_pay": 128787
+   }
+  },
+  {
+   "id": "51077",
+   "slug": "grayson-county",
+   "name": "Grayson County",
+   "value": 780,
+   "context": {
+    "employment": 3254,
+    "establishments": 356,
+    "avg_annual_pay": 40571
+   }
+  },
+  {
+   "id": "51079",
+   "slug": "greene-county",
+   "name": "Greene County",
+   "value": 859,
+   "context": {
+    "employment": 4008,
+    "establishments": 538,
+    "avg_annual_pay": 44660
+   }
+  },
+  {
+   "id": "51081",
+   "slug": "greensville-county",
+   "name": "Greensville County",
+   "value": 1276,
+   "context": {
+    "employment": 3360,
+    "establishments": 231,
+    "avg_annual_pay": 66353
+   }
+  },
+  {
+   "id": "51083",
+   "slug": "halifax-county",
+   "name": "Halifax County",
+   "value": 1026,
+   "context": {
+    "employment": 11810,
+    "establishments": 993,
+    "avg_annual_pay": 53351
+   }
+  },
+  {
+   "id": "51650",
+   "slug": "hampton-city",
+   "name": "Hampton City",
+   "value": 1260,
+   "context": {
+    "employment": 50813,
+    "establishments": 3145,
+    "avg_annual_pay": 65520
+   }
+  },
+  {
+   "id": "51085",
+   "slug": "hanover-county",
+   "name": "Hanover County",
+   "value": 1159,
+   "context": {
+    "employment": 57566,
+    "establishments": 4252,
+    "avg_annual_pay": 60259
+   }
+  },
+  {
+   "id": "51660",
+   "slug": "harrisonburg-city",
+   "name": "Harrisonburg City",
+   "value": 1026,
+   "context": {
+    "employment": 31238,
+    "establishments": 1761,
+    "avg_annual_pay": 53350
+   }
+  },
+  {
+   "id": "51087",
+   "slug": "henrico-county",
+   "name": "Henrico County",
+   "value": 1409,
+   "context": {
+    "employment": 193232,
+    "establishments": 12753,
+    "avg_annual_pay": 73260
+   }
+  },
+  {
+   "id": "51089",
+   "slug": "henry-county",
+   "name": "Henry County",
+   "value": 900,
+   "context": {
+    "employment": 15384,
+    "establishments": 1711,
+    "avg_annual_pay": 46799
+   }
+  },
+  {
+   "id": "51091",
+   "slug": "highland-county",
+   "name": "Highland County",
+   "value": 955,
+   "context": {
+    "employment": 613,
+    "establishments": 123,
+    "avg_annual_pay": 49684
+   }
+  },
+  {
+   "id": "51670",
+   "slug": "hopewell-city",
+   "name": "Hopewell City",
+   "value": 1325,
+   "context": {
+    "employment": 7375,
+    "establishments": 538,
+    "avg_annual_pay": 68885
+   }
+  },
+  {
+   "id": "51093",
+   "slug": "isle-of-wight-county",
+   "name": "Isle of Wight County",
+   "value": 1232,
+   "context": {
+    "employment": 9852,
+    "establishments": 927,
+    "avg_annual_pay": 64063
+   }
+  },
+  {
+   "id": "51095",
+   "slug": "james-city-county",
+   "name": "James City County",
+   "value": 1047,
+   "context": {
+    "employment": 30485,
+    "establishments": 2277,
+    "avg_annual_pay": 54450
+   }
+  },
+  {
+   "id": "51097",
+   "slug": "king-and-queen-county",
+   "name": "King and Queen County",
+   "value": 1179,
+   "context": {
+    "employment": 1156,
+    "establishments": 207,
+    "avg_annual_pay": 61294
+   }
+  },
+  {
+   "id": "51099",
+   "slug": "king-george-county",
+   "name": "King George County",
+   "value": 1869,
+   "context": {
+    "employment": 13622,
+    "establishments": 681,
+    "avg_annual_pay": 97177
+   }
+  },
+  {
+   "id": "51101",
+   "slug": "king-william-county",
+   "name": "King William County",
+   "value": 1185,
+   "context": {
+    "employment": 4314,
+    "establishments": 493,
+    "avg_annual_pay": 61619
+   }
+  },
+  {
+   "id": "51103",
+   "slug": "lancaster-county",
+   "name": "Lancaster County",
+   "value": 1030,
+   "context": {
+    "employment": 4731,
+    "establishments": 556,
+    "avg_annual_pay": 53558
+   }
+  },
+  {
+   "id": "51105",
+   "slug": "lee-county",
+   "name": "Lee County",
+   "value": 910,
+   "context": {
+    "employment": 4198,
+    "establishments": 519,
+    "avg_annual_pay": 47306
+   }
+  },
+  {
+   "id": "51678",
+   "slug": "lexington-city",
+   "name": "Lexington City",
+   "value": 993,
+   "context": {
+    "employment": 5461,
+    "establishments": 316,
+    "avg_annual_pay": 51652
+   }
+  },
+  {
+   "id": "51107",
+   "slug": "loudoun-county",
+   "name": "Loudoun County",
+   "value": 1674,
+   "context": {
+    "employment": 204941,
+    "establishments": 14972,
+    "avg_annual_pay": 87064
+   }
+  },
+  {
+   "id": "51109",
+   "slug": "louisa-county",
+   "name": "Louisa County",
+   "value": 1231,
+   "context": {
+    "employment": 10331,
+    "establishments": 1069,
+    "avg_annual_pay": 63992
+   }
+  },
+  {
+   "id": "51111",
+   "slug": "lunenburg-county",
+   "name": "Lunenburg County",
+   "value": 925,
+   "context": {
+    "employment": 2363,
+    "establishments": 353,
+    "avg_annual_pay": 48106
+   }
+  },
+  {
+   "id": "51680",
+   "slug": "lynchburg-city",
+   "name": "Lynchburg City",
+   "value": 1192,
+   "context": {
+    "employment": 47722,
+    "establishments": 2730,
+    "avg_annual_pay": 61983
+   }
+  },
+  {
+   "id": "51113",
+   "slug": "madison-county",
+   "name": "Madison County",
+   "value": 1021,
+   "context": {
+    "employment": 3099,
+    "establishments": 447,
+    "avg_annual_pay": 53091
+   }
+  },
+  {
+   "id": "51683",
+   "slug": "manassas-city",
+   "name": "Manassas City",
+   "value": 1707,
+   "context": {
+    "employment": 24249,
+    "establishments": 1588,
+    "avg_annual_pay": 88744
+   }
+  },
+  {
+   "id": "51685",
+   "slug": "manassas-park-city",
+   "name": "Manassas Park City",
+   "value": 1349,
+   "context": {
+    "employment": 3759,
+    "establishments": 334,
+    "avg_annual_pay": 70124
+   }
+  },
+  {
+   "id": "51690",
+   "slug": "martinsville-city",
+   "name": "Martinsville City",
+   "value": 852,
+   "context": {
+    "employment": 8857,
+    "establishments": 964,
+    "avg_annual_pay": 44314
+   }
+  },
+  {
+   "id": "51115",
+   "slug": "mathews-county",
+   "name": "Mathews County",
+   "value": 830,
+   "context": {
+    "employment": 1589,
+    "establishments": 255,
+    "avg_annual_pay": 43137
+   }
+  },
+  {
+   "id": "51117",
+   "slug": "mecklenburg-county",
+   "name": "Mecklenburg County",
+   "value": 1044,
+   "context": {
+    "employment": 11904,
+    "establishments": 1048,
+    "avg_annual_pay": 54288
+   }
+  },
+  {
+   "id": "51119",
+   "slug": "middlesex-county",
+   "name": "Middlesex County",
+   "value": 930,
+   "context": {
+    "employment": 3238,
+    "establishments": 399,
+    "avg_annual_pay": 48372
+   }
+  },
+  {
+   "id": "51121",
+   "slug": "montgomery-county",
+   "name": "Montgomery County",
+   "value": 1194,
+   "context": {
+    "employment": 43874,
+    "establishments": 2573,
+    "avg_annual_pay": 62085
+   }
+  },
+  {
+   "id": "51125",
+   "slug": "nelson-county",
+   "name": "Nelson County",
+   "value": 982,
+   "context": {
+    "employment": 3980,
+    "establishments": 531,
+    "avg_annual_pay": 51077
+   }
+  },
+  {
+   "id": "51127",
+   "slug": "new-kent-county",
+   "name": "New Kent County",
+   "value": 1028,
+   "context": {
+    "employment": 6309,
+    "establishments": 590,
+    "avg_annual_pay": 53436
+   }
+  },
+  {
+   "id": "51700",
+   "slug": "newport-news-city",
+   "name": "Newport News City",
+   "value": 1365,
+   "context": {
+    "employment": 101627,
+    "establishments": 4506,
+    "avg_annual_pay": 70965
+   }
+  },
+  {
+   "id": "51710",
+   "slug": "norfolk-city",
+   "name": "Norfolk City",
+   "value": 1443,
+   "context": {
+    "employment": 144347,
+    "establishments": 6518,
+    "avg_annual_pay": 75015
+   }
+  },
+  {
+   "id": "51131",
+   "slug": "northampton-county",
+   "name": "Northampton County",
+   "value": 870,
+   "context": {
+    "employment": 4492,
+    "establishments": 590,
+    "avg_annual_pay": 45232
+   }
+  },
+  {
+   "id": "51133",
+   "slug": "northumberland-county",
+   "name": "Northumberland County",
+   "value": 992,
+   "context": {
+    "employment": 2314,
+    "establishments": 382,
+    "avg_annual_pay": 51559
+   }
+  },
+  {
+   "id": "51720",
+   "slug": "norton-city",
+   "name": "Norton City",
+   "value": 934,
+   "context": {
+    "employment": 3167,
+    "establishments": 232,
+    "avg_annual_pay": 48561
+   }
+  },
+  {
+   "id": "51135",
+   "slug": "nottoway-county",
+   "name": "Nottoway County",
+   "value": 1051,
+   "context": {
+    "employment": 5422,
+    "establishments": 484,
+    "avg_annual_pay": 54672
+   }
+  },
+  {
+   "id": "51137",
+   "slug": "orange-county",
+   "name": "Orange County",
+   "value": 991,
+   "context": {
+    "employment": 9409,
+    "establishments": 1031,
+    "avg_annual_pay": 51533
+   }
+  },
+  {
+   "id": "51139",
+   "slug": "page-county",
+   "name": "Page County",
+   "value": 868,
+   "context": {
+    "employment": 5535,
+    "establishments": 617,
+    "avg_annual_pay": 45132
+   }
+  },
+  {
+   "id": "51141",
+   "slug": "patrick-county",
+   "name": "Patrick County",
+   "value": 799,
+   "context": {
+    "employment": 4043,
+    "establishments": 478,
+    "avg_annual_pay": 41545
+   }
+  },
+  {
+   "id": "51730",
+   "slug": "petersburg-city",
+   "name": "Petersburg City",
+   "value": 1062,
+   "context": {
+    "employment": 11708,
+    "establishments": 1016,
+    "avg_annual_pay": 55235
+   }
+  },
+  {
+   "id": "51143",
+   "slug": "pittsylvania-county",
+   "name": "Pittsylvania County",
+   "value": 989,
+   "context": {
+    "employment": 13000,
+    "establishments": 1417,
+    "avg_annual_pay": 51411
+   }
+  },
+  {
+   "id": "51735",
+   "slug": "poquoson-city",
+   "name": "Poquoson City",
+   "value": 914,
+   "context": {
+    "employment": 1857,
+    "establishments": 250,
+    "avg_annual_pay": 47527
+   }
+  },
+  {
+   "id": "51740",
+   "slug": "portsmouth-city",
+   "name": "Portsmouth City",
+   "value": 1347,
+   "context": {
+    "employment": 43065,
+    "establishments": 1908,
+    "avg_annual_pay": 70033
+   }
+  },
+  {
+   "id": "51145",
+   "slug": "powhatan-county",
+   "name": "Powhatan County",
+   "value": 1083,
+   "context": {
+    "employment": 8689,
+    "establishments": 898,
+    "avg_annual_pay": 56297
+   }
+  },
+  {
+   "id": "51147",
+   "slug": "prince-edward-county",
+   "name": "Prince Edward County",
+   "value": 980,
+   "context": {
+    "employment": 8700,
+    "establishments": 714,
+    "avg_annual_pay": 50972
+   }
+  },
+  {
+   "id": "51149",
+   "slug": "prince-george-county",
+   "name": "Prince George County",
+   "value": 1230,
+   "context": {
+    "employment": 15576,
+    "establishments": 698,
+    "avg_annual_pay": 63945
+   }
+  },
+  {
+   "id": "51153",
+   "slug": "prince-william-county",
+   "name": "Prince William County",
+   "value": 1269,
+   "context": {
+    "employment": 146171,
+    "establishments": 10695,
+    "avg_annual_pay": 65975
+   }
+  },
+  {
+   "id": "51155",
+   "slug": "pulaski-county",
+   "name": "Pulaski County",
+   "value": 1053,
+   "context": {
+    "employment": 13753,
+    "establishments": 874,
+    "avg_annual_pay": 54741
+   }
+  },
+  {
+   "id": "51750",
+   "slug": "radford-city",
+   "name": "Radford City",
+   "value": 1050,
+   "context": {
+    "employment": 6190,
+    "establishments": 372,
+    "avg_annual_pay": 54600
+   }
+  },
+  {
+   "id": "51157",
+   "slug": "rappahannock-county",
+   "name": "Rappahannock County",
+   "value": 978,
+   "context": {
+    "employment": 1570,
+    "establishments": 279,
+    "avg_annual_pay": 50839
+   }
+  },
+  {
+   "id": "51760",
+   "slug": "richmond-city",
+   "name": "Richmond City",
+   "value": 1680,
+   "context": {
+    "employment": 167843,
+    "establishments": 9349,
+    "avg_annual_pay": 87347
+   }
+  },
+  {
+   "id": "51159",
+   "slug": "richmond-county",
+   "name": "Richmond County",
+   "value": 970,
+   "context": {
+    "employment": 2985,
+    "establishments": 298,
+    "avg_annual_pay": 50450
+   }
+  },
+  {
+   "id": "51770",
+   "slug": "roanoke-city",
+   "name": "Roanoke City",
+   "value": 1242,
+   "context": {
+    "employment": 66348,
+    "establishments": 3618,
+    "avg_annual_pay": 64594
+   }
+  },
+  {
+   "id": "51161",
+   "slug": "roanoke-county",
+   "name": "Roanoke County",
+   "value": 1082,
+   "context": {
+    "employment": 37434,
+    "establishments": 2712,
+    "avg_annual_pay": 56270
+   }
+  },
+  {
+   "id": "51163",
+   "slug": "rockbridge-county",
+   "name": "Rockbridge County",
+   "value": 886,
+   "context": {
+    "employment": 6230,
+    "establishments": 582,
+    "avg_annual_pay": 46054
+   }
+  },
+  {
+   "id": "51165",
+   "slug": "rockingham-county",
+   "name": "Rockingham County",
+   "value": 1143,
+   "context": {
+    "employment": 34938,
+    "establishments": 2076,
+    "avg_annual_pay": 59443
+   }
+  },
+  {
+   "id": "51167",
+   "slug": "russell-county",
+   "name": "Russell County",
+   "value": 972,
+   "context": {
+    "employment": 6134,
+    "establishments": 566,
+    "avg_annual_pay": 50532
+   }
+  },
+  {
+   "id": "51775",
+   "slug": "salem-city",
+   "name": "Salem City",
+   "value": 1278,
+   "context": {
+    "employment": 20590,
+    "establishments": 1125,
+    "avg_annual_pay": 66432
+   }
+  },
+  {
+   "id": "51169",
+   "slug": "scott-county",
+   "name": "Scott County",
+   "value": 917,
+   "context": {
+    "employment": 4929,
+    "establishments": 400,
+    "avg_annual_pay": 47680
+   }
+  },
+  {
+   "id": "51171",
+   "slug": "shenandoah-county",
+   "name": "Shenandoah County",
+   "value": 984,
+   "context": {
+    "employment": 13072,
+    "establishments": 1160,
+    "avg_annual_pay": 51183
+   }
+  },
+  {
+   "id": "51173",
+   "slug": "smyth-county",
+   "name": "Smyth County",
+   "value": 972,
+   "context": {
+    "employment": 11230,
+    "establishments": 787,
+    "avg_annual_pay": 50559
+   }
+  },
+  {
+   "id": "51175",
+   "slug": "southampton-county",
+   "name": "Southampton County",
+   "value": 989,
+   "context": {
+    "employment": 3487,
+    "establishments": 340,
+    "avg_annual_pay": 51433
+   }
+  },
+  {
+   "id": "51177",
+   "slug": "spotsylvania-county",
+   "name": "Spotsylvania County",
+   "value": 1044,
+   "context": {
+    "employment": 38037,
+    "establishments": 3640,
+    "avg_annual_pay": 54289
+   }
+  },
+  {
+   "id": "51179",
+   "slug": "stafford-county",
+   "name": "Stafford County",
+   "value": 1265,
+   "context": {
+    "employment": 51229,
+    "establishments": 3380,
+    "avg_annual_pay": 65799
+   }
+  },
+  {
+   "id": "51790",
+   "slug": "staunton-city",
+   "name": "Staunton City",
+   "value": 951,
+   "context": {
+    "employment": 11804,
+    "establishments": 906,
+    "avg_annual_pay": 49463
+   }
+  },
+  {
+   "id": "51800",
+   "slug": "suffolk-city",
+   "name": "Suffolk City",
+   "value": 1174,
+   "context": {
+    "employment": 44427,
+    "establishments": 2275,
+    "avg_annual_pay": 61028
+   }
+  },
+  {
+   "id": "51181",
+   "slug": "surry-county",
+   "name": "Surry County",
+   "value": 2088,
+   "context": {
+    "employment": 2203,
+    "establishments": 140,
+    "avg_annual_pay": 108578
+   }
+  },
+  {
+   "id": "51183",
+   "slug": "sussex-county",
+   "name": "Sussex County",
+   "value": 1040,
+   "context": {
+    "employment": 3162,
+    "establishments": 277,
+    "avg_annual_pay": 54090
+   }
+  },
+  {
+   "id": "51185",
+   "slug": "tazewell-county",
+   "name": "Tazewell County",
+   "value": 896,
+   "context": {
+    "employment": 13374,
+    "establishments": 998,
+    "avg_annual_pay": 46597
+   }
+  },
+  {
+   "id": "51810",
+   "slug": "virginia-beach-city",
+   "name": "Virginia Beach City",
+   "value": 1155,
+   "context": {
+    "employment": 180315,
+    "establishments": 14164,
+    "avg_annual_pay": 60043
+   }
+  },
+  {
+   "id": "51187",
+   "slug": "warren-county",
+   "name": "Warren County",
+   "value": 1060,
+   "context": {
+    "employment": 12966,
+    "establishments": 1173,
+    "avg_annual_pay": 55103
+   }
+  },
+  {
+   "id": "51191",
+   "slug": "washington-county",
+   "name": "Washington County",
+   "value": 967,
+   "context": {
+    "employment": 21147,
+    "establishments": 1605,
+    "avg_annual_pay": 50292
+   }
+  },
+  {
+   "id": "51820",
+   "slug": "waynesboro-city",
+   "name": "Waynesboro City",
+   "value": 937,
+   "context": {
+    "employment": 10390,
+    "establishments": 765,
+    "avg_annual_pay": 48724
+   }
+  },
+  {
+   "id": "51193",
+   "slug": "westmoreland-county",
+   "name": "Westmoreland County",
+   "value": 879,
+   "context": {
+    "employment": 3204,
+    "establishments": 502,
+    "avg_annual_pay": 45725
+   }
+  },
+  {
+   "id": "51830",
+   "slug": "williamsburg-city",
+   "name": "Williamsburg City",
+   "value": 1052,
+   "context": {
+    "employment": 12705,
+    "establishments": 581,
+    "avg_annual_pay": 54691
+   }
+  },
+  {
+   "id": "51840",
+   "slug": "winchester-city",
+   "name": "Winchester City",
+   "value": 1242,
+   "context": {
+    "employment": 25086,
+    "establishments": 1487,
+    "avg_annual_pay": 64598
+   }
+  },
+  {
+   "id": "51195",
+   "slug": "wise-county",
+   "name": "Wise County",
+   "value": 931,
+   "context": {
+    "employment": 10958,
+    "establishments": 786,
+    "avg_annual_pay": 48431
+   }
+  },
+  {
+   "id": "51197",
+   "slug": "wythe-county",
+   "name": "Wythe County",
+   "value": 926,
+   "context": {
+    "employment": 11567,
+    "establishments": 916,
+    "avg_annual_pay": 48165
+   }
+  },
+  {
+   "id": "51199",
+   "slug": "york-county",
+   "name": "York County",
+   "value": 1080,
+   "context": {
+    "employment": 22567,
+    "establishments": 1733,
+    "avg_annual_pay": 56172
+   }
+  }
+ ],
+ "noData": []
+}

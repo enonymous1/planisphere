@@ -1,24 +1,42 @@
 import { useMemo, useState } from "react";
-import { contextValue, type DatasetDescriptor } from "../lib/datasets";
-import type { Country } from "../lib/types";
 
-type SortKey = "name" | "value" | "population";
+export interface DataTableRow {
+  id: string | null;
+  name: string;
+  /** Numeric value for sorting; null = explicit no-data. */
+  value: number | null;
+  valueText: string;
+  contextText: readonly string[];
+  /** Numeric key for the first context column sort, if any. */
+  contextSort: number | null;
+}
+
+type SortKey = "name" | "value" | "context";
 
 /**
- * The non-visual alternative to the choropleth: every country and its
+ * The non-visual alternative to the choropleth: every place and its
  * value in a sortable table. Also the honest way to read exact values
- * that color bins only approximate. Columns follow the active dataset.
+ * that color bins only approximate. Rows/columns are generic — world
+ * countries or drill-down pack localities.
  */
 export function DataTable({
-  descriptor,
-  countries,
+  title,
+  nameLabel,
+  valueLabel,
+  contextLabels,
+  rows: inputRows,
   selectedId,
+  sourceNote,
   onSelect,
   onClose,
 }: {
-  descriptor: DatasetDescriptor;
-  countries: Country[];
+  title: string;
+  nameLabel: string;
+  valueLabel: string;
+  contextLabels: readonly string[];
+  rows: readonly DataTableRow[];
   selectedId: string | null;
+  sourceNote: string;
   onSelect: (id: string) => void;
   onClose: () => void;
 }) {
@@ -26,17 +44,17 @@ export function DataTable({
   const [ascending, setAscending] = useState(false);
 
   const rows = useMemo(() => {
-    const sorted = [...countries].sort((a, b) => {
+    const sorted = [...inputRows].sort((a, b) => {
       if (sortKey === "name") return a.name.localeCompare(b.name);
-      const av = sortKey === "value" ? a.datum?.value : a.datum?.population;
-      const bv = sortKey === "value" ? b.datum?.value : b.datum?.population;
+      const av = sortKey === "value" ? a.value : a.contextSort;
+      const bv = sortKey === "value" ? b.value : b.contextSort;
       if (av == null && bv == null) return a.name.localeCompare(b.name);
       if (av == null) return 1;
       if (bv == null) return -1;
       return av - bv;
     });
     return ascending ? sorted : sorted.reverse();
-  }, [countries, sortKey, ascending]);
+  }, [inputRows, sortKey, ascending]);
 
   const toggleSort = (key: SortKey) => {
     if (key === sortKey) setAscending((v) => !v);
@@ -59,9 +77,9 @@ export function DataTable({
   );
 
   return (
-    <section className="data-table-panel" aria-label={`${descriptor.title} data table`}>
+    <section className="data-table-panel" aria-label={`${title} data table`}>
       <div className="data-table-header">
-        <h2>{descriptor.title} by country ({descriptor.year})</h2>
+        <h2>{title}</h2>
         <button type="button" className="detail-close" onClick={onClose} aria-label="Close data table">
           ×
         </button>
@@ -70,39 +88,37 @@ export function DataTable({
         <table>
           <thead>
             <tr>
-              <th scope="col">{sortButton("name", "Country")}</th>
-              <th scope="col">{sortButton("value", descriptor.legendTitle)}</th>
-              {descriptor.contextFields.map((field) => (
-                <th key={field.key} scope="col">
-                  {field.key === "population" ? sortButton("population", field.label) : field.label}
+              <th scope="col">{sortButton("name", nameLabel)}</th>
+              <th scope="col">{sortButton("value", valueLabel)}</th>
+              {contextLabels.map((label, i) => (
+                <th key={label} scope="col">
+                  {i === 0 ? sortButton("context", label) : label}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {rows.map((country) => (
-              <tr key={country.id ?? country.name} className={country.id === selectedId ? "selected" : undefined}>
+            {rows.map((row) => (
+              <tr key={row.id ?? row.name} className={row.id != null && row.id === selectedId ? "selected" : undefined}>
                 <th scope="row">
-                  {country.id ? (
-                    <button type="button" className="table-country" onClick={() => onSelect(country.id!)}>
-                      {country.name}
+                  {row.id ? (
+                    <button type="button" className="table-country" onClick={() => onSelect(row.id!)}>
+                      {row.name}
                     </button>
                   ) : (
-                    country.name
+                    row.name
                   )}
                 </th>
-                <td>{country.datum ? descriptor.formatValue(country.datum.value) : "No data"}</td>
-                {descriptor.contextFields.map((field) => (
-                  <td key={field.key}>
-                    {field.format(country.datum ? contextValue(country.datum, field) : null)}
-                  </td>
+                <td>{row.valueText}</td>
+                {row.contextText.map((text, i) => (
+                  <td key={contextLabels[i] ?? i}>{text}</td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="detail-source">{descriptor.tableSourceNote}</p>
+      <p className="detail-source">{sourceNote}</p>
     </section>
   );
 }

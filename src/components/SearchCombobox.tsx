@@ -1,19 +1,26 @@
 import { useMemo, useRef, useState } from "react";
-import type { DatasetDescriptor } from "../lib/datasets";
-import type { Country } from "../lib/types";
+
+export interface SearchItem {
+  id: string;
+  name: string;
+  sublabel: string;
+}
 
 /**
- * Country search: the keyboard/screen-reader path to selection that the
- * Canvas alone cannot provide. Simple combobox with listbox semantics,
- * arrow-key navigation, Enter to select, Escape to close.
+ * Search combobox: the keyboard/screen-reader path to selection that
+ * the Canvas alone cannot provide. Listbox semantics, arrow-key
+ * navigation, Enter to select, Escape to close. Items are generic —
+ * countries (plus drill-down packs) or pack localities.
  */
 export function SearchCombobox({
-  descriptor,
-  countries,
+  label,
+  placeholder,
+  items,
   onSelect,
 }: {
-  descriptor: DatasetDescriptor;
-  countries: Country[];
+  label: string;
+  placeholder: string;
+  items: readonly SearchItem[];
   onSelect: (id: string) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -23,22 +30,20 @@ export function SearchCombobox({
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const pool = countries.filter((c) => c.id != null);
     if (!q) return [];
-    return pool
-      .filter((c) => c.name.toLowerCase().includes(q))
+    return items
+      .filter((item) => item.name.toLowerCase().includes(q))
       .sort((a, b) => {
         const aStarts = a.name.toLowerCase().startsWith(q) ? 0 : 1;
         const bStarts = b.name.toLowerCase().startsWith(q) ? 0 : 1;
         return aStarts - bStarts || a.name.localeCompare(b.name);
       })
       .slice(0, 8);
-  }, [countries, query]);
+  }, [items, query]);
 
-  const choose = (country: Country) => {
-    if (!country.id) return;
-    onSelect(country.id);
-    setQuery(country.name);
+  const choose = (item: SearchItem) => {
+    onSelect(item.id);
+    setQuery(item.name);
     setOpen(false);
     inputRef.current?.blur();
   };
@@ -61,21 +66,21 @@ export function SearchCombobox({
 
   return (
     <div className="search">
-      <label className="visually-hidden" htmlFor="country-search">
-        Search countries
+      <label className="visually-hidden" htmlFor="map-search">
+        {label}
       </label>
       <input
         ref={inputRef}
-        id="country-search"
+        id="map-search"
         type="text"
         role="combobox"
         aria-expanded={open && results.length > 0}
-        aria-controls="country-search-list"
+        aria-controls="map-search-list"
         aria-activedescendant={
-          open && results[highlight] ? `country-option-${results[highlight].id}` : undefined
+          open && results[highlight] ? `search-option-${results[highlight].id}` : undefined
         }
         autoComplete="off"
-        placeholder="Search countries…"
+        placeholder={placeholder}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -87,24 +92,22 @@ export function SearchCombobox({
         onKeyDown={onKeyDown}
       />
       {open && results.length > 0 && (
-        <ul className="search-list" role="listbox" id="country-search-list">
-          {results.map((country, i) => (
+        <ul className="search-list" role="listbox" id="map-search-list">
+          {results.map((item, i) => (
             <li
-              key={country.id}
-              id={`country-option-${country.id}`}
+              key={item.id}
+              id={`search-option-${item.id}`}
               role="option"
               aria-selected={i === highlight}
               className={i === highlight ? "search-option highlighted" : "search-option"}
               onMouseDown={(event) => {
                 event.preventDefault();
-                choose(country);
+                choose(item);
               }}
               onMouseEnter={() => setHighlight(i)}
             >
-              <span>{country.name}</span>
-              <span className="search-density">
-                {country.datum ? descriptor.formatShort(country.datum.value) : "no data"}
-              </span>
+              <span>{item.name}</span>
+              <span className="search-density">{item.sublabel}</span>
             </li>
           ))}
         </ul>

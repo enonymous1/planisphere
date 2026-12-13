@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T05:04:05.110Z",
-  "commit": "7ab561b662e578c80be6c4344c16c713f3ec7258",
+  "generated": "2026-12-13T06:19:57.585Z",
+  "commit": "65cca05e5c44574fabe6f4878f7ddee8b5815548",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
@@ -9,6 +9,8 @@
       "theme": "dark",
       "stage": "idle",
       "datasetId": "density",
+      "regionId": null,
+      "regionDatasetId": null,
       "colorMix": 0,
       "labelCounts": {
         "continent": 4,
@@ -22,6 +24,8 @@
       "theme": "light",
       "stage": "idle",
       "datasetId": "density",
+      "regionId": null,
+      "regionDatasetId": null,
       "colorMix": 0,
       "labelCounts": {
         "continent": 4,
@@ -35,6 +39,8 @@
       "theme": "dark",
       "stage": "idle",
       "datasetId": "density",
+      "regionId": null,
+      "regionDatasetId": null,
       "colorMix": 0,
       "labelCounts": {
         "continent": 4,
@@ -48,6 +54,8 @@
       "theme": "light",
       "stage": "idle",
       "datasetId": "density",
+      "regionId": null,
+      "regionDatasetId": null,
       "colorMix": 0,
       "labelCounts": {
         "continent": 4,
@@ -61,6 +69,8 @@
       "theme": "dark",
       "stage": "globe",
       "datasetId": "density",
+      "regionId": null,
+      "regionDatasetId": null,
       "colorMix": 1,
       "labelCounts": {
         "continent": 0,
@@ -74,6 +84,8 @@
       "theme": "dark",
       "stage": "flat",
       "datasetId": "density",
+      "regionId": null,
+      "regionDatasetId": null,
       "colorMix": 1,
       "labelCounts": {
         "continent": 0,
@@ -87,10 +99,42 @@
       "theme": "dark",
       "stage": "flat",
       "datasetId": "gdp",
+      "regionId": null,
+      "regionDatasetId": null,
       "colorMix": 1,
       "labelCounts": {
         "continent": 0,
         "country": 60
+      }
+    },
+    {
+      "file": "screenshots/desktop-region-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "sales-tax",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 30
+      }
+    },
+    {
+      "file": "screenshots/mobile-region-dark.png",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "make-it",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 4
       }
     },
     {
@@ -120,29 +164,38 @@
     {
       "label": "desktop-flat-gdp-dark",
       "violations": []
+    },
+    {
+      "label": "desktop-region-dark",
+      "violations": []
     }
   ],
   "transition": {
     "samples": [
       0.001,
-      0.004,
-      0.011,
+      0.003,
+      0.014,
+      0.025,
       0.035,
-      0.055,
+      0.063,
       0.092,
-      0.128,
-      0.19,
-      0.269,
-      0.455,
+      0.142,
+      0.173,
+      0.248,
+      0.316,
+      0.424,
+      0.899,
+      0.93,
       0.953,
-      0.966,
-      0.987,
-      0.994,
+      0.971,
+      0.984,
+      0.99,
+      0.995,
       0.999,
       1,
       1
     ],
-    "intermediateCount": 9,
+    "intermediateCount": 13,
     "monotonic": true
   },
   "checks": {
@@ -160,6 +213,15 @@
       "legend": "GDP per capita (US$) (2023)",
       "url": "?data=gdp&view=globe",
       "subtitle": "GDP per capita, unrolled"
+    },
+    "drillDown": {
+      "stage": "region",
+      "regionId": "virginia",
+      "regionDatasetId": "make-it",
+      "regionCount": 133,
+      "legend": "Required income / year (2026)",
+      "url": "?region=virginia&rdata=make-it",
+      "breadcrumb": "World›United States of America›Virginia"
     }
   }
 }

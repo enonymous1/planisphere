@@ -1,0 +1,2011 @@
+{
+ "metadata": {
+  "pack": "virginia",
+  "dataset": "make-it",
+  "indicator": "EPI Family Budget Calculator total, family type 1p0c",
+  "license": "CC BY-NC-SA 4.0",
+  "note": "Virginia subset, one household type (1 adult, 0 children); columns renamed and hourly/gap fields are not included. EPI-derived data is CC BY-NC-SA 4.0 and is not relicensed under MIT. See data/NOTICE.md and data/LICENSE-CC-BY-NC-SA-4.0.txt.",
+  "source": "Economic Policy Institute. 2026. Family Budget Calculator (2025 dollars), via virginia-make-it-map/data/epi_budgets.csv",
+  "sourceUrl": "https://www.epi.org/resources/budget/",
+  "title": "Required income, 1 adult and 0 children, by Virginia locality",
+  "year": 2026
+ },
+ "regions": [
+  {
+   "id": "51001",
+   "slug": "accomack-county",
+   "name": "Accomack County",
+   "value": 42295,
+   "context": {
+    "housing": 8280,
+    "childcare": 0,
+    "food": 3981,
+    "transportation": 13323,
+    "health_care": 4661,
+    "other_necessities": 3807,
+    "taxes": 8243
+   }
+  },
+  {
+   "id": "51003",
+   "slug": "albemarle-county",
+   "name": "Albemarle County",
+   "value": 61430,
+   "context": {
+    "housing": 18160,
+    "childcare": 0,
+    "food": 4650,
+    "transportation": 12989,
+    "health_care": 4839,
+    "other_necessities": 7082,
+    "taxes": 13709
+   }
+  },
+  {
+   "id": "51510",
+   "slug": "alexandria-city",
+   "name": "Alexandria City",
+   "value": 70882,
+   "context": {
+    "housing": 24580,
+    "childcare": 0,
+    "food": 5723,
+    "transportation": 9693,
+    "health_care": 4476,
+    "other_necessities": 9408,
+    "taxes": 17001
+   }
+  },
+  {
+   "id": "51005",
+   "slug": "alleghany-county",
+   "name": "Alleghany County",
+   "value": 43296,
+   "context": {
+    "housing": 8648,
+    "childcare": 0,
+    "food": 4339,
+    "transportation": 13118,
+    "health_care": 4661,
+    "other_necessities": 4032,
+    "taxes": 8498
+   }
+  },
+  {
+   "id": "51007",
+   "slug": "amelia-county",
+   "name": "Amelia County",
+   "value": 53244,
+   "context": {
+    "housing": 12416,
+    "childcare": 0,
+    "food": 4154,
+    "transportation": 15855,
+    "health_care": 4665,
+    "other_necessities": 5144,
+    "taxes": 11009
+   }
+  },
+  {
+   "id": "51009",
+   "slug": "amherst-county",
+   "name": "Amherst County",
+   "value": 47762,
+   "context": {
+    "housing": 10913,
+    "childcare": 0,
+    "food": 3923,
+    "transportation": 13867,
+    "health_care": 4839,
+    "other_necessities": 4606,
+    "taxes": 9614
+   }
+  },
+  {
+   "id": "51011",
+   "slug": "appomattox-county",
+   "name": "Appomattox County",
+   "value": 49325,
+   "context": {
+    "housing": 11444,
+    "childcare": 0,
+    "food": 3923,
+    "transportation": 14336,
+    "health_care": 4839,
+    "other_necessities": 4771,
+    "taxes": 10011
+   }
+  },
+  {
+   "id": "51013",
+   "slug": "arlington-county",
+   "name": "Arlington County",
+   "value": 77517,
+   "context": {
+    "housing": 27533,
+    "childcare": 0,
+    "food": 5539,
+    "transportation": 10347,
+    "health_care": 4476,
+    "other_necessities": 10268,
+    "taxes": 19354
+   }
+  },
+  {
+   "id": "51015",
+   "slug": "augusta-county",
+   "name": "Augusta County",
+   "value": 53443,
+   "context": {
+    "housing": 13806,
+    "childcare": 0,
+    "food": 4096,
+    "transportation": 14083,
+    "health_care": 4839,
+    "other_necessities": 5558,
+    "taxes": 11060
+   }
+  },
+  {
+   "id": "51017",
+   "slug": "bath-county",
+   "name": "Bath County",
+   "value": 43937,
+   "context": {
+    "housing": 8376,
+    "childcare": 0,
+    "food": 4015,
+    "transportation": 14464,
+    "health_care": 4573,
+    "other_necessities": 3847,
+    "taxes": 8661
+   }
+  },
+  {
+   "id": "51019",
+   "slug": "bedford-county",
+   "name": "Bedford County",
+   "value": 51272,
+   "context": {
+    "housing": 12377,
+    "childcare": 0,
+    "food": 4327,
+    "transportation": 14035,
+    "health_care": 4839,
+    "other_necessities": 5186,
+    "taxes": 10507
+   }
+  },
+  {
+   "id": "51021",
+   "slug": "bland-county",
+   "name": "Bland County",
+   "value": 43206,
+   "context": {
+    "housing": 8220,
+    "childcare": 0,
+    "food": 3958,
+    "transportation": 14111,
+    "health_care": 4661,
+    "other_necessities": 3781,
+    "taxes": 8475
+   }
+  },
+  {
+   "id": "51023",
+   "slug": "botetourt-county",
+   "name": "Botetourt County",
+   "value": 47776,
+   "context": {
+    "housing": 10009,
+    "childcare": 0,
+    "food": 4339,
+    "transportation": 14518,
+    "health_care": 4839,
+    "other_necessities": 4455,
+    "taxes": 9617
+   }
+  },
+  {
+   "id": "51520",
+   "slug": "bristol-city",
+   "name": "Bristol City",
+   "value": 40235,
+   "context": {
+    "housing": 8443,
+    "childcare": 0,
+    "food": 4050,
+    "transportation": 11307,
+    "health_care": 4839,
+    "other_necessities": 3879,
+    "taxes": 7718
+   }
+  },
+  {
+   "id": "51025",
+   "slug": "brunswick-county",
+   "name": "Brunswick County",
+   "value": 42815,
+   "context": {
+    "housing": 8220,
+    "childcare": 0,
+    "food": 3912,
+    "transportation": 13880,
+    "health_care": 4661,
+    "other_necessities": 3767,
+    "taxes": 8376
+   }
+  },
+  {
+   "id": "51027",
+   "slug": "buchanan-county",
+   "name": "Buchanan County",
+   "value": 41789,
+   "context": {
+    "housing": 8040,
+    "childcare": 0,
+    "food": 3889,
+    "transportation": 13382,
+    "health_care": 4661,
+    "other_necessities": 3703,
+    "taxes": 8114
+   }
+  },
+  {
+   "id": "51029",
+   "slug": "buckingham-county",
+   "name": "Buckingham County",
+   "value": 46223,
+   "context": {
+    "housing": 9708,
+    "childcare": 0,
+    "food": 3958,
+    "transportation": 14409,
+    "health_care": 4661,
+    "other_necessities": 4243,
+    "taxes": 9244
+   }
+  },
+  {
+   "id": "51530",
+   "slug": "buena-vista-city",
+   "name": "Buena Vista City",
+   "value": 44094,
+   "context": {
+    "housing": 10026,
+    "childcare": 0,
+    "food": 4015,
+    "transportation": 12331,
+    "health_care": 4661,
+    "other_necessities": 4359,
+    "taxes": 8702
+   }
+  },
+  {
+   "id": "51031",
+   "slug": "campbell-county",
+   "name": "Campbell County",
+   "value": 47412,
+   "context": {
+    "housing": 11055,
+    "childcare": 0,
+    "food": 3912,
+    "transportation": 13435,
+    "health_care": 4839,
+    "other_necessities": 4647,
+    "taxes": 9524
+   }
+  },
+  {
+   "id": "51033",
+   "slug": "caroline-county",
+   "name": "Caroline County",
+   "value": 49404,
+   "context": {
+    "housing": 10812,
+    "childcare": 0,
+    "food": 4223,
+    "transportation": 15182,
+    "health_care": 4488,
+    "other_necessities": 4668,
+    "taxes": 10032
+   }
+  },
+  {
+   "id": "51035",
+   "slug": "carroll-county",
+   "name": "Carroll County",
+   "value": 43700,
+   "context": {
+    "housing": 8397,
+    "childcare": 0,
+    "food": 3992,
+    "transportation": 14201,
+    "health_care": 4661,
+    "other_necessities": 3847,
+    "taxes": 8601
+   }
+  },
+  {
+   "id": "51036",
+   "slug": "charles-city-county",
+   "name": "Charles City County",
+   "value": 55006,
+   "context": {
+    "housing": 13744,
+    "childcare": 0,
+    "food": 4327,
+    "transportation": 15123,
+    "health_care": 4665,
+    "other_necessities": 5611,
+    "taxes": 11535
+   }
+  },
+  {
+   "id": "51037",
+   "slug": "charlotte-county",
+   "name": "Charlotte County",
+   "value": 42151,
+   "context": {
+    "housing": 7728,
+    "childcare": 0,
+    "food": 3958,
+    "transportation": 13970,
+    "health_care": 4661,
+    "other_necessities": 3628,
+    "taxes": 8206
+   }
+  },
+  {
+   "id": "51540",
+   "slug": "charlottesville-city",
+   "name": "Charlottesville City",
+   "value": 55984,
+   "context": {
+    "housing": 16258,
+    "childcare": 0,
+    "food": 5400,
+    "transportation": 10901,
+    "health_care": 4839,
+    "other_necessities": 6724,
+    "taxes": 11861
+   }
+  },
+  {
+   "id": "51550",
+   "slug": "chesapeake-city",
+   "name": "Chesapeake City",
+   "value": 61479,
+   "context": {
+    "housing": 18901,
+    "childcare": 0,
+    "food": 4362,
+    "transportation": 12669,
+    "health_care": 4599,
+    "other_necessities": 7222,
+    "taxes": 13726
+   }
+  },
+  {
+   "id": "51041",
+   "slug": "chesterfield-county",
+   "name": "Chesterfield County",
+   "value": 65254,
+   "context": {
+    "housing": 19697,
+    "childcare": 0,
+    "food": 4454,
+    "transportation": 13899,
+    "health_care": 4665,
+    "other_necessities": 7498,
+    "taxes": 15041
+   }
+  },
+  {
+   "id": "51043",
+   "slug": "clarke-county",
+   "name": "Clarke County",
+   "value": 59054,
+   "context": {
+    "housing": 16460,
+    "childcare": 0,
+    "food": 4223,
+    "transportation": 14579,
+    "health_care": 4476,
+    "other_necessities": 6421,
+    "taxes": 12895
+   }
+  },
+  {
+   "id": "51570",
+   "slug": "colonial-heights-city",
+   "name": "Colonial Heights City",
+   "value": 52117,
+   "context": {
+    "housing": 14843,
+    "childcare": 0,
+    "food": 3808,
+    "transportation": 12288,
+    "health_care": 4665,
+    "other_necessities": 5790,
+    "taxes": 10722
+   }
+  },
+  {
+   "id": "51580",
+   "slug": "covington-city",
+   "name": "Covington City",
+   "value": 43695,
+   "context": {
+    "housing": 9184,
+    "childcare": 0,
+    "food": 4339,
+    "transportation": 12712,
+    "health_care": 4661,
+    "other_necessities": 4199,
+    "taxes": 8600
+   }
+  },
+  {
+   "id": "51045",
+   "slug": "craig-county",
+   "name": "Craig County",
+   "value": 43075,
+   "context": {
+    "housing": 7662,
+    "childcare": 0,
+    "food": 4339,
+    "transportation": 14068,
+    "health_care": 4839,
+    "other_necessities": 3726,
+    "taxes": 8442
+   }
+  },
+  {
+   "id": "51047",
+   "slug": "culpeper-county",
+   "name": "Culpeper County",
+   "value": 53863,
+   "context": {
+    "housing": 13776,
+    "childcare": 0,
+    "food": 4292,
+    "transportation": 14182,
+    "health_care": 4836,
+    "other_necessities": 5610,
+    "taxes": 11167
+   }
+  },
+  {
+   "id": "51049",
+   "slug": "cumberland-county",
+   "name": "Cumberland County",
+   "value": 44295,
+   "context": {
+    "housing": 8820,
+    "childcare": 0,
+    "food": 3958,
+    "transportation": 14310,
+    "health_care": 4488,
+    "other_necessities": 3967,
+    "taxes": 8753
+   }
+  },
+  {
+   "id": "51590",
+   "slug": "danville-city",
+   "name": "Danville City",
+   "value": 36221,
+   "context": {
+    "housing": 6855,
+    "childcare": 0,
+    "food": 3889,
+    "transportation": 10786,
+    "health_care": 4661,
+    "other_necessities": 3336,
+    "taxes": 6694
+   }
+  },
+  {
+   "id": "51051",
+   "slug": "dickenson-county",
+   "name": "Dickenson County",
+   "value": 42498,
+   "context": {
+    "housing": 8220,
+    "childcare": 0,
+    "food": 4131,
+    "transportation": 13357,
+    "health_care": 4661,
+    "other_necessities": 3835,
+    "taxes": 8295
+   }
+  },
+  {
+   "id": "51053",
+   "slug": "dinwiddie-county",
+   "name": "Dinwiddie County",
+   "value": 58608,
+   "context": {
+    "housing": 15865,
+    "childcare": 0,
+    "food": 4015,
+    "transportation": 15147,
+    "health_care": 4665,
+    "other_necessities": 6172,
+    "taxes": 12744
+   }
+  },
+  {
+   "id": "51595",
+   "slug": "emporia-city",
+   "name": "Emporia City",
+   "value": 39854,
+   "context": {
+    "housing": 8871,
+    "childcare": 0,
+    "food": 3773,
+    "transportation": 11002,
+    "health_care": 4661,
+    "other_necessities": 3926,
+    "taxes": 7621
+   }
+  },
+  {
+   "id": "51057",
+   "slug": "essex-county",
+   "name": "Essex County",
+   "value": 45780,
+   "context": {
+    "housing": 9720,
+    "childcare": 0,
+    "food": 4223,
+    "transportation": 13716,
+    "health_care": 4661,
+    "other_necessities": 4329,
+    "taxes": 9131
+   }
+  },
+  {
+   "id": "51600",
+   "slug": "fairfax-city",
+   "name": "Fairfax City",
+   "value": 75771,
+   "context": {
+    "housing": 25682,
+    "childcare": 0,
+    "food": 5250,
+    "transportation": 12031,
+    "health_care": 4476,
+    "other_necessities": 9603,
+    "taxes": 18729
+   }
+  },
+  {
+   "id": "51059",
+   "slug": "fairfax-county",
+   "name": "Fairfax County",
+   "value": 78786,
+   "context": {
+    "housing": 26989,
+    "childcare": 0,
+    "food": 5169,
+    "transportation": 12360,
+    "health_care": 4476,
+    "other_necessities": 9984,
+    "taxes": 19808
+   }
+  },
+  {
+   "id": "51610",
+   "slug": "falls-church-city",
+   "name": "Falls Church City",
+   "value": 75144,
+   "context": {
+    "housing": 26686,
+    "childcare": 0,
+    "food": 5169,
+    "transportation": 10418,
+    "health_care": 4476,
+    "other_necessities": 9890,
+    "taxes": 18504
+   }
+  },
+  {
+   "id": "51061",
+   "slug": "fauquier-county",
+   "name": "Fauquier County",
+   "value": 65148,
+   "context": {
+    "housing": 18892,
+    "childcare": 0,
+    "food": 4592,
+    "transportation": 14892,
+    "health_care": 4476,
+    "other_necessities": 7291,
+    "taxes": 15004
+   }
+  },
+  {
+   "id": "51063",
+   "slug": "floyd-county",
+   "name": "Floyd County",
+   "value": 44800,
+   "context": {
+    "housing": 8292,
+    "childcare": 0,
+    "food": 4535,
+    "transportation": 14448,
+    "health_care": 4661,
+    "other_necessities": 3982,
+    "taxes": 8881
+   }
+  },
+  {
+   "id": "51065",
+   "slug": "fluvanna-county",
+   "name": "Fluvanna County",
+   "value": 53965,
+   "context": {
+    "housing": 13125,
+    "childcare": 0,
+    "food": 4373,
+    "transportation": 15002,
+    "health_care": 4839,
+    "other_necessities": 5433,
+    "taxes": 11193
+   }
+  },
+  {
+   "id": "51620",
+   "slug": "franklin-city",
+   "name": "Franklin City",
+   "value": 45527,
+   "context": {
+    "housing": 10948,
+    "childcare": 0,
+    "food": 4385,
+    "transportation": 11528,
+    "health_care": 4839,
+    "other_necessities": 4760,
+    "taxes": 9067
+   }
+  },
+  {
+   "id": "51067",
+   "slug": "franklin-county",
+   "name": "Franklin County",
+   "value": 43704,
+   "context": {
+    "housing": 8292,
+    "childcare": 0,
+    "food": 4235,
+    "transportation": 13847,
+    "health_care": 4839,
+    "other_necessities": 3889,
+    "taxes": 8602
+   }
+  },
+  {
+   "id": "51069",
+   "slug": "frederick-county",
+   "name": "Frederick County",
+   "value": 54534,
+   "context": {
+    "housing": 14279,
+    "childcare": 0,
+    "food": 4339,
+    "transportation": 13918,
+    "health_care": 4839,
+    "other_necessities": 5780,
+    "taxes": 11379
+   }
+  },
+  {
+   "id": "51630",
+   "slug": "fredericksburg-city",
+   "name": "Fredericksburg City",
+   "value": 59822,
+   "context": {
+    "housing": 18408,
+    "childcare": 0,
+    "food": 4996,
+    "transportation": 11518,
+    "health_care": 4476,
+    "other_necessities": 7266,
+    "taxes": 13157
+   }
+  },
+  {
+   "id": "51640",
+   "slug": "galax-city",
+   "name": "Galax City",
+   "value": 40962,
+   "context": {
+    "housing": 8458,
+    "childcare": 0,
+    "food": 3992,
+    "transportation": 12081,
+    "health_care": 4661,
+    "other_necessities": 3866,
+    "taxes": 7903
+   }
+  },
+  {
+   "id": "51071",
+   "slug": "giles-county",
+   "name": "Giles County",
+   "value": 44673,
+   "context": {
+    "housing": 9000,
+    "childcare": 0,
+    "food": 3981,
+    "transportation": 13974,
+    "health_care": 4839,
+    "other_necessities": 4030,
+    "taxes": 8849
+   }
+  },
+  {
+   "id": "51073",
+   "slug": "gloucester-county",
+   "name": "Gloucester County",
+   "value": 53902,
+   "context": {
+    "housing": 14197,
+    "childcare": 0,
+    "food": 4200,
+    "transportation": 14017,
+    "health_care": 4599,
+    "other_necessities": 5712,
+    "taxes": 11177
+   }
+  },
+  {
+   "id": "51075",
+   "slug": "goochland-county",
+   "name": "Goochland County",
+   "value": 67422,
+   "context": {
+    "housing": 20016,
+    "childcare": 0,
+    "food": 4419,
+    "transportation": 14931,
+    "health_care": 4665,
+    "other_necessities": 7586,
+    "taxes": 15804
+   }
+  },
+  {
+   "id": "51077",
+   "slug": "grayson-county",
+   "name": "Grayson County",
+   "value": 44333,
+   "context": {
+    "housing": 8832,
+    "childcare": 0,
+    "food": 4027,
+    "transportation": 14058,
+    "health_care": 4661,
+    "other_necessities": 3992,
+    "taxes": 8762
+   }
+  },
+  {
+   "id": "51079",
+   "slug": "greene-county",
+   "name": "Greene County",
+   "value": 60610,
+   "context": {
+    "housing": 16806,
+    "childcare": 0,
+    "food": 4050,
+    "transportation": 15012,
+    "health_care": 4839,
+    "other_necessities": 6475,
+    "taxes": 13427
+   }
+  },
+  {
+   "id": "51081",
+   "slug": "greensville-county",
+   "name": "Greensville County",
+   "value": 42406,
+   "context": {
+    "housing": 8034,
+    "childcare": 0,
+    "food": 3773,
+    "transportation": 14000,
+    "health_care": 4661,
+    "other_necessities": 3666,
+    "taxes": 8271
+   }
+  },
+  {
+   "id": "51083",
+   "slug": "halifax-county",
+   "name": "Halifax County",
+   "value": 43449,
+   "context": {
+    "housing": 8832,
+    "childcare": 0,
+    "food": 3865,
+    "transportation": 13611,
+    "health_care": 4661,
+    "other_necessities": 3942,
+    "taxes": 8537
+   }
+  },
+  {
+   "id": "51650",
+   "slug": "hampton-city",
+   "name": "Hampton City",
+   "value": 54784,
+   "context": {
+    "housing": 16704,
+    "childcare": 0,
+    "food": 4165,
+    "transportation": 11374,
+    "health_care": 4599,
+    "other_necessities": 6479,
+    "taxes": 11462
+   }
+  },
+  {
+   "id": "51085",
+   "slug": "hanover-county",
+   "name": "Hanover County",
+   "value": 65174,
+   "context": {
+    "housing": 19109,
+    "childcare": 0,
+    "food": 4466,
+    "transportation": 14602,
+    "health_care": 4665,
+    "other_necessities": 7319,
+    "taxes": 15013
+   }
+  },
+  {
+   "id": "51660",
+   "slug": "harrisonburg-city",
+   "name": "Harrisonburg City",
+   "value": 48729,
+   "context": {
+    "housing": 12947,
+    "childcare": 0,
+    "food": 4235,
+    "transportation": 11515,
+    "health_care": 4839,
+    "other_necessities": 5334,
+    "taxes": 9860
+   }
+  },
+  {
+   "id": "51087",
+   "slug": "henrico-county",
+   "name": "Henrico County",
+   "value": 61321,
+   "context": {
+    "housing": 18828,
+    "childcare": 0,
+    "food": 4558,
+    "transportation": 12338,
+    "health_care": 4665,
+    "other_necessities": 7261,
+    "taxes": 13672
+   }
+  },
+  {
+   "id": "51089",
+   "slug": "henry-county",
+   "name": "Henry County",
+   "value": 40629,
+   "context": {
+    "housing": 7818,
+    "childcare": 0,
+    "food": 3773,
+    "transportation": 12960,
+    "health_care": 4661,
+    "other_necessities": 3599,
+    "taxes": 7818
+   }
+  },
+  {
+   "id": "51091",
+   "slug": "highland-county",
+   "name": "Highland County",
+   "value": 43775,
+   "context": {
+    "housing": 8220,
+    "childcare": 0,
+    "food": 4269,
+    "transportation": 14215,
+    "health_care": 4573,
+    "other_necessities": 3878,
+    "taxes": 8620
+   }
+  },
+  {
+   "id": "51670",
+   "slug": "hopewell-city",
+   "name": "Hopewell City",
+   "value": 49970,
+   "context": {
+    "housing": 13859,
+    "childcare": 0,
+    "food": 4154,
+    "transportation": 11523,
+    "health_care": 4665,
+    "other_necessities": 5593,
+    "taxes": 10176
+   }
+  },
+  {
+   "id": "51093",
+   "slug": "isle-of-wight-county",
+   "name": "Isle of Wight County",
+   "value": 57852,
+   "context": {
+    "housing": 16294,
+    "childcare": 0,
+    "food": 4339,
+    "transportation": 13726,
+    "health_care": 4599,
+    "other_necessities": 6406,
+    "taxes": 12488
+   }
+  },
+  {
+   "id": "51095",
+   "slug": "james-city-county",
+   "name": "James City County",
+   "value": 62040,
+   "context": {
+    "housing": 18503,
+    "childcare": 0,
+    "food": 4904,
+    "transportation": 12846,
+    "health_care": 4599,
+    "other_necessities": 7267,
+    "taxes": 13920
+   }
+  },
+  {
+   "id": "51097",
+   "slug": "king-and-queen-county",
+   "name": "King and Queen County",
+   "value": 54437,
+   "context": {
+    "housing": 13824,
+    "childcare": 0,
+    "food": 4327,
+    "transportation": 14639,
+    "health_care": 4665,
+    "other_necessities": 5635,
+    "taxes": 11347
+   }
+  },
+  {
+   "id": "51099",
+   "slug": "king-george-county",
+   "name": "King George County",
+   "value": 53337,
+   "context": {
+    "housing": 12864,
+    "childcare": 0,
+    "food": 4177,
+    "transportation": 15399,
+    "health_care": 4573,
+    "other_necessities": 5291,
+    "taxes": 11033
+   }
+  },
+  {
+   "id": "51101",
+   "slug": "king-william-county",
+   "name": "King William County",
+   "value": 60236,
+   "context": {
+    "housing": 15916,
+    "childcare": 0,
+    "food": 4327,
+    "transportation": 15745,
+    "health_care": 4665,
+    "other_necessities": 6285,
+    "taxes": 13299
+   }
+  },
+  {
+   "id": "51103",
+   "slug": "lancaster-county",
+   "name": "Lancaster County",
+   "value": 44761,
+   "context": {
+    "housing": 9948,
+    "childcare": 0,
+    "food": 4200,
+    "transportation": 12688,
+    "health_care": 4661,
+    "other_necessities": 4393,
+    "taxes": 8872
+   }
+  },
+  {
+   "id": "51105",
+   "slug": "lee-county",
+   "name": "Lee County",
+   "value": 41469,
+   "context": {
+    "housing": 8256,
+    "childcare": 0,
+    "food": 3658,
+    "transportation": 13162,
+    "health_care": 4661,
+    "other_necessities": 3699,
+    "taxes": 8032
+   }
+  },
+  {
+   "id": "51678",
+   "slug": "lexington-city",
+   "name": "Lexington City",
+   "value": 40228,
+   "context": {
+    "housing": 9255,
+    "childcare": 0,
+    "food": 4015,
+    "transportation": 10460,
+    "health_care": 4661,
+    "other_necessities": 4120,
+    "taxes": 7716
+   }
+  },
+  {
+   "id": "51107",
+   "slug": "loudoun-county",
+   "name": "Loudoun County",
+   "value": 82820,
+   "context": {
+    "housing": 28042,
+    "childcare": 0,
+    "food": 4973,
+    "transportation": 13828,
+    "health_care": 4476,
+    "other_necessities": 10250,
+    "taxes": 21251
+   }
+  },
+  {
+   "id": "51109",
+   "slug": "louisa-county",
+   "name": "Louisa County",
+   "value": 49354,
+   "context": {
+    "housing": 11640,
+    "childcare": 0,
+    "food": 4119,
+    "transportation": 14195,
+    "health_care": 4488,
+    "other_necessities": 4893,
+    "taxes": 10019
+   }
+  },
+  {
+   "id": "51111",
+   "slug": "lunenburg-county",
+   "name": "Lunenburg County",
+   "value": 42334,
+   "context": {
+    "housing": 7788,
+    "childcare": 0,
+    "food": 3912,
+    "transportation": 14088,
+    "health_care": 4661,
+    "other_necessities": 3632,
+    "taxes": 8253
+   }
+  },
+  {
+   "id": "51680",
+   "slug": "lynchburg-city",
+   "name": "Lynchburg City",
+   "value": 49666,
+   "context": {
+    "housing": 13518,
+    "childcare": 0,
+    "food": 4292,
+    "transportation": 11389,
+    "health_care": 4839,
+    "other_necessities": 5530,
+    "taxes": 10098
+   }
+  },
+  {
+   "id": "51113",
+   "slug": "madison-county",
+   "name": "Madison County",
+   "value": 48689,
+   "context": {
+    "housing": 10884,
+    "childcare": 0,
+    "food": 4050,
+    "transportation": 14430,
+    "health_care": 4839,
+    "other_necessities": 4637,
+    "taxes": 9850
+   }
+  },
+  {
+   "id": "51683",
+   "slug": "manassas-city",
+   "name": "Manassas City",
+   "value": 69543,
+   "context": {
+    "housing": 22208,
+    "childcare": 0,
+    "food": 4454,
+    "transportation": 13591,
+    "health_care": 4476,
+    "other_necessities": 8278,
+    "taxes": 16536
+   }
+  },
+  {
+   "id": "51685",
+   "slug": "manassas-park-city",
+   "name": "Manassas Park City",
+   "value": 79917,
+   "context": {
+    "housing": 26323,
+    "childcare": 0,
+    "food": 4454,
+    "transportation": 14896,
+    "health_care": 4476,
+    "other_necessities": 9555,
+    "taxes": 20212
+   }
+  },
+  {
+   "id": "51690",
+   "slug": "martinsville-city",
+   "name": "Martinsville City",
+   "value": 40151,
+   "context": {
+    "housing": 8694,
+    "childcare": 0,
+    "food": 3773,
+    "transportation": 11455,
+    "health_care": 4661,
+    "other_necessities": 3871,
+    "taxes": 7696
+   }
+  },
+  {
+   "id": "51115",
+   "slug": "mathews-county",
+   "name": "Mathews County",
+   "value": 52265,
+   "context": {
+    "housing": 13750,
+    "childcare": 0,
+    "food": 4200,
+    "transportation": 13382,
+    "health_care": 4599,
+    "other_necessities": 5573,
+    "taxes": 10760
+   }
+  },
+  {
+   "id": "51117",
+   "slug": "mecklenburg-county",
+   "name": "Mecklenburg County",
+   "value": 41907,
+   "context": {
+    "housing": 8064,
+    "childcare": 0,
+    "food": 3912,
+    "transportation": 13408,
+    "health_care": 4661,
+    "other_necessities": 3718,
+    "taxes": 8144
+   }
+  },
+  {
+   "id": "51119",
+   "slug": "middlesex-county",
+   "name": "Middlesex County",
+   "value": 47901,
+   "context": {
+    "housing": 11508,
+    "childcare": 0,
+    "food": 4200,
+    "transportation": 13006,
+    "health_care": 4661,
+    "other_necessities": 4877,
+    "taxes": 9649
+   }
+  },
+  {
+   "id": "51121",
+   "slug": "montgomery-county",
+   "name": "Montgomery County",
+   "value": 47617,
+   "context": {
+    "housing": 11474,
+    "childcare": 0,
+    "food": 4535,
+    "transportation": 12222,
+    "health_care": 4839,
+    "other_necessities": 4970,
+    "taxes": 9577
+   }
+  },
+  {
+   "id": "51125",
+   "slug": "nelson-county",
+   "name": "Nelson County",
+   "value": 48616,
+   "context": {
+    "housing": 10630,
+    "childcare": 0,
+    "food": 4131,
+    "transportation": 14602,
+    "health_care": 4839,
+    "other_necessities": 4583,
+    "taxes": 9831
+   }
+  },
+  {
+   "id": "51127",
+   "slug": "new-kent-county",
+   "name": "New Kent County",
+   "value": 70306,
+   "context": {
+    "housing": 21114,
+    "childcare": 0,
+    "food": 4327,
+    "transportation": 15500,
+    "health_care": 4665,
+    "other_necessities": 7899,
+    "taxes": 16801
+   }
+  },
+  {
+   "id": "51700",
+   "slug": "newport-news-city",
+   "name": "Newport News City",
+   "value": 52863,
+   "context": {
+    "housing": 15947,
+    "childcare": 0,
+    "food": 4189,
+    "transportation": 10965,
+    "health_care": 4599,
+    "other_necessities": 6252,
+    "taxes": 10912
+   }
+  },
+  {
+   "id": "51710",
+   "slug": "norfolk-city",
+   "name": "Norfolk City",
+   "value": 51448,
+   "context": {
+    "housing": 15463,
+    "childcare": 0,
+    "food": 4223,
+    "transportation": 10499,
+    "health_care": 4599,
+    "other_necessities": 6112,
+    "taxes": 10552
+   }
+  },
+  {
+   "id": "51131",
+   "slug": "northampton-county",
+   "name": "Northampton County",
+   "value": 41463,
+   "context": {
+    "housing": 8040,
+    "childcare": 0,
+    "food": 3981,
+    "transportation": 13018,
+    "health_care": 4661,
+    "other_necessities": 3732,
+    "taxes": 8031
+   }
+  },
+  {
+   "id": "51133",
+   "slug": "northumberland-county",
+   "name": "Northumberland County",
+   "value": 48323,
+   "context": {
+    "housing": 11352,
+    "childcare": 0,
+    "food": 4442,
+    "transportation": 13207,
+    "health_care": 4661,
+    "other_necessities": 4904,
+    "taxes": 9756
+   }
+  },
+  {
+   "id": "51720",
+   "slug": "norton-city",
+   "name": "Norton City",
+   "value": 37782,
+   "context": {
+    "housing": 7001,
+    "childcare": 0,
+    "food": 4131,
+    "transportation": 11440,
+    "health_care": 4661,
+    "other_necessities": 3456,
+    "taxes": 7092
+   }
+  },
+  {
+   "id": "51135",
+   "slug": "nottoway-county",
+   "name": "Nottoway County",
+   "value": 42128,
+   "context": {
+    "housing": 8124,
+    "childcare": 0,
+    "food": 3958,
+    "transportation": 13433,
+    "health_care": 4661,
+    "other_necessities": 3751,
+    "taxes": 8200
+   }
+  },
+  {
+   "id": "51137",
+   "slug": "orange-county",
+   "name": "Orange County",
+   "value": 47991,
+   "context": {
+    "housing": 10788,
+    "childcare": 0,
+    "food": 4119,
+    "transportation": 14125,
+    "health_care": 4658,
+    "other_necessities": 4628,
+    "taxes": 9672
+   }
+  },
+  {
+   "id": "51139",
+   "slug": "page-county",
+   "name": "Page County",
+   "value": 43849,
+   "context": {
+    "housing": 8832,
+    "childcare": 0,
+    "food": 3923,
+    "transportation": 13833,
+    "health_care": 4661,
+    "other_necessities": 3960,
+    "taxes": 8639
+   }
+  },
+  {
+   "id": "51141",
+   "slug": "patrick-county",
+   "name": "Patrick County",
+   "value": 42619,
+   "context": {
+    "housing": 8364,
+    "childcare": 0,
+    "food": 3773,
+    "transportation": 13727,
+    "health_care": 4661,
+    "other_necessities": 3768,
+    "taxes": 8326
+   }
+  },
+  {
+   "id": "51730",
+   "slug": "petersburg-city",
+   "name": "Petersburg City",
+   "value": 50003,
+   "context": {
+    "housing": 14459,
+    "childcare": 0,
+    "food": 3808,
+    "transportation": 11214,
+    "health_care": 4665,
+    "other_necessities": 5671,
+    "taxes": 10184
+   }
+  },
+  {
+   "id": "51143",
+   "slug": "pittsylvania-county",
+   "name": "Pittsylvania County",
+   "value": 41007,
+   "context": {
+    "housing": 7262,
+    "childcare": 0,
+    "food": 4004,
+    "transportation": 13667,
+    "health_care": 4661,
+    "other_necessities": 3498,
+    "taxes": 7915
+   }
+  },
+  {
+   "id": "51735",
+   "slug": "poquoson-city",
+   "name": "Poquoson City",
+   "value": 65073,
+   "context": {
+    "housing": 20278,
+    "childcare": 0,
+    "food": 4165,
+    "transportation": 13464,
+    "health_care": 4599,
+    "other_necessities": 7589,
+    "taxes": 14978
+   }
+  },
+  {
+   "id": "51740",
+   "slug": "portsmouth-city",
+   "name": "Portsmouth City",
+   "value": 52387,
+   "context": {
+    "housing": 15711,
+    "childcare": 0,
+    "food": 4142,
+    "transportation": 10979,
+    "health_care": 4599,
+    "other_necessities": 6164,
+    "taxes": 10791
+   }
+  },
+  {
+   "id": "51145",
+   "slug": "powhatan-county",
+   "name": "Powhatan County",
+   "value": 55858,
+   "context": {
+    "housing": 14140,
+    "childcare": 0,
+    "food": 4154,
+    "transportation": 15400,
+    "health_care": 4665,
+    "other_necessities": 5680,
+    "taxes": 11819
+   }
+  },
+  {
+   "id": "51147",
+   "slug": "prince-edward-county",
+   "name": "Prince Edward County",
+   "value": 45553,
+   "context": {
+    "housing": 9924,
+    "childcare": 0,
+    "food": 3958,
+    "transportation": 13627,
+    "health_care": 4661,
+    "other_necessities": 4310,
+    "taxes": 9073
+   }
+  },
+  {
+   "id": "51149",
+   "slug": "prince-george-county",
+   "name": "Prince George County",
+   "value": 66157,
+   "context": {
+    "housing": 19965,
+    "childcare": 0,
+    "food": 4004,
+    "transportation": 14711,
+    "health_care": 4665,
+    "other_necessities": 7442,
+    "taxes": 15370
+   }
+  },
+  {
+   "id": "51153",
+   "slug": "prince-william-county",
+   "name": "Prince William County",
+   "value": 74485,
+   "context": {
+    "housing": 24229,
+    "childcare": 0,
+    "food": 4523,
+    "transportation": 14061,
+    "health_care": 4476,
+    "other_necessities": 8927,
+    "taxes": 18269
+   }
+  },
+  {
+   "id": "51155",
+   "slug": "pulaski-county",
+   "name": "Pulaski County",
+   "value": 43139,
+   "context": {
+    "housing": 8712,
+    "childcare": 0,
+    "food": 3981,
+    "transportation": 13209,
+    "health_care": 4839,
+    "other_necessities": 3941,
+    "taxes": 8458
+   }
+  },
+  {
+   "id": "51750",
+   "slug": "radford-city",
+   "name": "Radford City",
+   "value": 42890,
+   "context": {
+    "housing": 9190,
+    "childcare": 0,
+    "food": 3981,
+    "transportation": 12396,
+    "health_care": 4839,
+    "other_necessities": 4089,
+    "taxes": 8395
+   }
+  },
+  {
+   "id": "51157",
+   "slug": "rappahannock-county",
+   "name": "Rappahannock County",
+   "value": 54881,
+   "context": {
+    "housing": 14196,
+    "childcare": 0,
+    "food": 4292,
+    "transportation": 14408,
+    "health_care": 4751,
+    "other_necessities": 5740,
+    "taxes": 11494
+   }
+  },
+  {
+   "id": "51760",
+   "slug": "richmond-city",
+   "name": "Richmond City",
+   "value": 55755,
+   "context": {
+    "housing": 16784,
+    "childcare": 0,
+    "food": 5019,
+    "transportation": 10732,
+    "health_care": 4665,
+    "other_necessities": 6769,
+    "taxes": 11784
+   }
+  },
+  {
+   "id": "51159",
+   "slug": "richmond-county",
+   "name": "Richmond County",
+   "value": 44974,
+   "context": {
+    "housing": 9612,
+    "childcare": 0,
+    "food": 4442,
+    "transportation": 12969,
+    "health_care": 4661,
+    "other_necessities": 4364,
+    "taxes": 8926
+   }
+  },
+  {
+   "id": "51770",
+   "slug": "roanoke-city",
+   "name": "Roanoke City",
+   "value": 42531,
+   "context": {
+    "housing": 10146,
+    "childcare": 0,
+    "food": 4015,
+    "transportation": 10831,
+    "health_care": 4839,
+    "other_necessities": 4397,
+    "taxes": 8303
+   }
+  },
+  {
+   "id": "51161",
+   "slug": "roanoke-county",
+   "name": "Roanoke County",
+   "value": 48868,
+   "context": {
+    "housing": 12082,
+    "childcare": 0,
+    "food": 4327,
+    "transportation": 12630,
+    "health_care": 4839,
+    "other_necessities": 5095,
+    "taxes": 9895
+   }
+  },
+  {
+   "id": "51163",
+   "slug": "rockbridge-county",
+   "name": "Rockbridge County",
+   "value": 44347,
+   "context": {
+    "housing": 8983,
+    "childcare": 0,
+    "food": 4015,
+    "transportation": 13886,
+    "health_care": 4661,
+    "other_necessities": 4036,
+    "taxes": 8766
+   }
+  },
+  {
+   "id": "51165",
+   "slug": "rockingham-county",
+   "name": "Rockingham County",
+   "value": 51383,
+   "context": {
+    "housing": 13004,
+    "childcare": 0,
+    "food": 3877,
+    "transportation": 13886,
+    "health_care": 4839,
+    "other_necessities": 5241,
+    "taxes": 10535
+   }
+  },
+  {
+   "id": "51167",
+   "slug": "russell-county",
+   "name": "Russell County",
+   "value": 41761,
+   "context": {
+    "housing": 8064,
+    "childcare": 0,
+    "food": 3877,
+    "transportation": 13344,
+    "health_care": 4661,
+    "other_necessities": 3707,
+    "taxes": 8107
+   }
+  },
+  {
+   "id": "51775",
+   "slug": "salem-city",
+   "name": "Salem City",
+   "value": 45870,
+   "context": {
+    "housing": 11009,
+    "childcare": 0,
+    "food": 4223,
+    "transportation": 11916,
+    "health_care": 4839,
+    "other_necessities": 4729,
+    "taxes": 9154
+   }
+  },
+  {
+   "id": "51169",
+   "slug": "scott-county",
+   "name": "Scott County",
+   "value": 40882,
+   "context": {
+    "housing": 7244,
+    "childcare": 0,
+    "food": 3842,
+    "transportation": 13631,
+    "health_care": 4839,
+    "other_necessities": 3442,
+    "taxes": 7883
+   }
+  },
+  {
+   "id": "51171",
+   "slug": "shenandoah-county",
+   "name": "Shenandoah County",
+   "value": 43876,
+   "context": {
+    "housing": 8808,
+    "childcare": 0,
+    "food": 4015,
+    "transportation": 13763,
+    "health_care": 4661,
+    "other_necessities": 3981,
+    "taxes": 8646
+   }
+  },
+  {
+   "id": "51173",
+   "slug": "smyth-county",
+   "name": "Smyth County",
+   "value": 40184,
+   "context": {
+    "housing": 7008,
+    "childcare": 0,
+    "food": 3981,
+    "transportation": 13417,
+    "health_care": 4661,
+    "other_necessities": 3412,
+    "taxes": 7705
+   }
+  },
+  {
+   "id": "51175",
+   "slug": "southampton-county",
+   "name": "Southampton County",
+   "value": 46931,
+   "context": {
+    "housing": 10233,
+    "childcare": 0,
+    "food": 3785,
+    "transportation": 14321,
+    "health_care": 4839,
+    "other_necessities": 4352,
+    "taxes": 9402
+   }
+  },
+  {
+   "id": "51177",
+   "slug": "spotsylvania-county",
+   "name": "Spotsylvania County",
+   "value": 68678,
+   "context": {
+    "housing": 20974,
+    "childcare": 0,
+    "food": 4408,
+    "transportation": 14704,
+    "health_care": 4476,
+    "other_necessities": 7880,
+    "taxes": 16237
+   }
+  },
+  {
+   "id": "51179",
+   "slug": "stafford-county",
+   "name": "Stafford County",
+   "value": 73558,
+   "context": {
+    "housing": 23298,
+    "childcare": 0,
+    "food": 4535,
+    "transportation": 14672,
+    "health_care": 4476,
+    "other_necessities": 8641,
+    "taxes": 17937
+   }
+  },
+  {
+   "id": "51790",
+   "slug": "staunton-city",
+   "name": "Staunton City",
+   "value": 49105,
+   "context": {
+    "housing": 12970,
+    "childcare": 0,
+    "food": 4269,
+    "transportation": 11718,
+    "health_care": 4839,
+    "other_necessities": 5352,
+    "taxes": 9956
+   }
+  },
+  {
+   "id": "51800",
+   "slug": "suffolk-city",
+   "name": "Suffolk City",
+   "value": 61431,
+   "context": {
+    "housing": 18417,
+    "childcare": 0,
+    "food": 4385,
+    "transportation": 13242,
+    "health_care": 4599,
+    "other_necessities": 7079,
+    "taxes": 13710
+   }
+  },
+  {
+   "id": "51181",
+   "slug": "surry-county",
+   "name": "Surry County",
+   "value": 44725,
+   "context": {
+    "housing": 8220,
+    "childcare": 0,
+    "food": 4904,
+    "transportation": 14243,
+    "health_care": 4421,
+    "other_necessities": 4075,
+    "taxes": 8862
+   }
+  },
+  {
+   "id": "51183",
+   "slug": "sussex-county",
+   "name": "Sussex County",
+   "value": 50487,
+   "context": {
+    "housing": 12160,
+    "childcare": 0,
+    "food": 4004,
+    "transportation": 14331,
+    "health_care": 4665,
+    "other_necessities": 5019,
+    "taxes": 10307
+   }
+  },
+  {
+   "id": "51185",
+   "slug": "tazewell-county",
+   "name": "Tazewell County",
+   "value": 40799,
+   "context": {
+    "housing": 7812,
+    "childcare": 0,
+    "food": 3796,
+    "transportation": 13064,
+    "health_care": 4661,
+    "other_necessities": 3604,
+    "taxes": 7862
+   }
+  },
+  {
+   "id": "51810",
+   "slug": "virginia-beach-city",
+   "name": "Virginia Beach City",
+   "value": 63607,
+   "context": {
+    "housing": 20464,
+    "childcare": 0,
+    "food": 4558,
+    "transportation": 11753,
+    "health_care": 4599,
+    "other_necessities": 7769,
+    "taxes": 14464
+   }
+  },
+  {
+   "id": "51187",
+   "slug": "warren-county",
+   "name": "Warren County",
+   "value": 49489,
+   "context": {
+    "housing": 11796,
+    "childcare": 0,
+    "food": 4373,
+    "transportation": 13770,
+    "health_care": 4476,
+    "other_necessities": 5020,
+    "taxes": 10053
+   }
+  },
+  {
+   "id": "51191",
+   "slug": "washington-county",
+   "name": "Washington County",
+   "value": 44313,
+   "context": {
+    "housing": 9064,
+    "childcare": 0,
+    "food": 4050,
+    "transportation": 13531,
+    "health_care": 4839,
+    "other_necessities": 4071,
+    "taxes": 8757
+   }
+  },
+  {
+   "id": "51820",
+   "slug": "waynesboro-city",
+   "name": "Waynesboro City",
+   "value": 48292,
+   "context": {
+    "housing": 12696,
+    "childcare": 0,
+    "food": 4131,
+    "transportation": 11653,
+    "health_care": 4839,
+    "other_necessities": 5224,
+    "taxes": 9749
+   }
+  },
+  {
+   "id": "51193",
+   "slug": "westmoreland-county",
+   "name": "Westmoreland County",
+   "value": 45679,
+   "context": {
+    "housing": 10416,
+    "childcare": 0,
+    "food": 4177,
+    "transportation": 12877,
+    "health_care": 4573,
+    "other_necessities": 4531,
+    "taxes": 9105
+   }
+  },
+  {
+   "id": "51830",
+   "slug": "williamsburg-city",
+   "name": "Williamsburg City",
+   "value": 55757,
+   "context": {
+    "housing": 16890,
+    "childcare": 0,
+    "food": 4904,
+    "transportation": 10812,
+    "health_care": 4599,
+    "other_necessities": 6766,
+    "taxes": 11785
+   }
+  },
+  {
+   "id": "51840",
+   "slug": "winchester-city",
+   "name": "Winchester City",
+   "value": 48748,
+   "context": {
+    "housing": 13220,
+    "childcare": 0,
+    "food": 4223,
+    "transportation": 11186,
+    "health_care": 4839,
+    "other_necessities": 5416,
+    "taxes": 9865
+   }
+  },
+  {
+   "id": "51195",
+   "slug": "wise-county",
+   "name": "Wise County",
+   "value": 41129,
+   "context": {
+    "housing": 8046,
+    "childcare": 0,
+    "food": 4131,
+    "transportation": 12564,
+    "health_care": 4661,
+    "other_necessities": 3781,
+    "taxes": 7946
+   }
+  },
+  {
+   "id": "51197",
+   "slug": "wythe-county",
+   "name": "Wythe County",
+   "value": 42669,
+   "context": {
+    "housing": 7860,
+    "childcare": 0,
+    "food": 4027,
+    "transportation": 14092,
+    "health_care": 4661,
+    "other_necessities": 3691,
+    "taxes": 8338
+   }
+  },
+  {
+   "id": "51199",
+   "slug": "york-county",
+   "name": "York County",
+   "value": 67879,
+   "context": {
+    "housing": 22053,
+    "childcare": 0,
+    "food": 4373,
+    "transportation": 12689,
+    "health_care": 4599,
+    "other_necessities": 8205,
+    "taxes": 15961
+   }
+  }
+ ],
+ "noData": []
+}

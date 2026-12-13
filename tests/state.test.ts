@@ -36,6 +36,29 @@ describe("stage state machine", () => {
     expect(canTransition("idle", "rollUp")).toBe(false);
     expect(canTransition("flat", "rollUp")).toBe(true);
     expect(canTransition("globe", "unroll")).toBe(true);
+    expect(canTransition("flat", "enterRegion")).toBe(true);
+    expect(canTransition("globe", "enterRegion")).toBe(true);
+    expect(canTransition("idle", "enterRegion")).toBe(false);
+    expect(canTransition("region", "exitRegion")).toBe(true);
+  });
+
+  it("region stage: enter from flat/globe, exit restores flat, locality actions", () => {
+    let state = initialState("auto", "flat", "840", "density");
+    state = reducer(state, { type: "enterRegion", packId: "virginia" });
+    expect(state.stage).toBe("region");
+    expect(state.regionId).toBe("virginia");
+    state = reducer(state, { type: "regionDataset", id: "wages" });
+    expect(state.regionDatasetId).toBe("wages");
+    state = reducer(state, { type: "selectLocality", slug: "spotsylvania-county" });
+    expect(state.selectedLocalitySlug).toBe("spotsylvania-county");
+    state = reducer(state, { type: "hoverLocality", slug: "fairfax-county" });
+    expect(state.hoverLocalitySlug).toBe("fairfax-county");
+    state = reducer(state, { type: "exitRegion" });
+    expect(state.stage).toBe("flat");
+    expect(state.hoverLocalitySlug).toBeNull();
+    expect(state.selectedId).toBe("840");
+    const idle = initialState("auto", "idle", null, "density");
+    expect(reducer(idle, { type: "enterRegion", packId: "virginia" })).toBe(idle);
   });
 
   it("engine stageChanged is authoritative", () => {

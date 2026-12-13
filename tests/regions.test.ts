@@ -1,0 +1,161 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join, sep } from "node:path";
+import { describe, expect, it } from "vitest";
+import { joinRegions, validateRegionJoin } from "../src/lib/data";
+import {
+  REGION_PACKS,
+  regionDatasetById,
+  regionPackForCountry,
+} from "../src/lib/regions";
+import { binColorFor, valueBin } from "../src/lib/scale";
+import type { RegionDatasetFile, RegionGeometryFile } from "../src/lib/types";
+
+const ROOT = join(__dirname, "..");
+
+function loadGeometry(file: string): RegionGeometryFile {
+  return JSON.parse(
+    readFileSync(join(ROOT, "public/data/regions", file), "utf8"),
+  ) as RegionGeometryFile;
+}
+function loadDataset(file: string): RegionDatasetFile {
+  return JSON.parse(
+    readFileSync(join(ROOT, "public/data/regions", file), "utf8"),
+  ) as RegionDatasetFile;
+}
+
+describe("region pack registry", () => {
+  it("virginia pack hangs off the USA with Albers hint and three datasets", () => {
+    expect(REGION_PACKS.map((p) => p.id)).toEqual(["virginia"]);
+    const pack = REGION_PACKS[0]!;
+    expect(regionPackForCountry("840")?.id).toBe("virginia");
+    expect(regionPackForCountry("250")).toBeNull();
+    expect(regionPackForCountry(null)).toBeNull();
+    expect(pack.projection).toEqual({
+      type: "albers",
+      parallels: [37.0, 39.5],
+      originLatitude: 37.8,
+      centralMeridian: -78.5,
+    });
+    expect(pack.datasets.map((d) => d.id)).toEqual(["sales-tax", "make-it", "wages"]);
+    for (const descriptor of pack.datasets) {
+      for (let i = 1; i < descriptor.thresholds.length; i += 1) {
+        expect(descriptor.thresholds[i]!).toBeGreaterThan(descriptor.thresholds[i - 1]!);
+      }
+      expect(descriptor.formatValue(1234.5).length).toBeGreaterThan(0);
+      expect(descriptor.contextFields.length).toBeGreaterThan(0);
+      expect(descriptor.companion.url).toContain("enonymous1.github.io");
+    }
+  });
+
+  it("make-it is labeled CC BY-NC-SA with household type in copy", () => {
+    const makeIt = regionDatasetById(REGION_PACKS[0]!, "make-it");
+    expect(makeIt.source.license).toBe("CC BY-NC-SA 4.0");
+    expect(makeIt.source.name).toContain("Economic Policy Institute");
+    expect(makeIt.title).toContain("1 adult, 0 children");
+    expect(makeIt.tableSourceNote).toContain("CC BY-NC-SA 4.0");
+    expect(makeIt.tableSourceNote).toContain("not relicensed under MIT");
+  });
+
+  it("no hard-coded region dataset copy outside the registry", () => {
+    const offenders: string[] = [];
+    const scan = (dir: string) => {
+      for (const entry of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+        const path = join(dir, entry.name).split(sep).join("/");
+        if (entry.isDirectory()) scan(path);
+        else if (
+          /\.(ts|tsx)$/.test(entry.name) &&
+          path !== "src/lib/regions.ts" &&
+          path !== "src/lib/scale.ts"
+        ) {
+          const text = readFileSync(join(ROOT, path), "utf8");
+          if (/sales tax|make-it|weekly wage|Virginia/i.test(text)) offenders.push(path);
+        }
+      }
+    };
+    scan("src");
+    expect(offenders).toEqual([]);
+  });
+
+  it("fewer-bin datasets spread across the full ramp", () => {
+    const thresholds = [5.65, 6.15, 6.65];
+    expect(binColorFor(0, thresholds, "dark")).toBe("#16202a");
+    expect(binColorFor(3, thresholds, "dark")).toBe("#e3eef7");
+    expect(binColorFor(-1, thresholds, "dark")).toBe("#232323");
+  });
+});
+
+describe.each(REGION_PACKS.flatMap((pack) => pack.datasets.map((d) => [pack, d] as const)))(
+  "committed %s/%s pack join",
+  (pack, descriptor) => {
+    const geometry = loadGeometry(pack.geometryFile);
+    const dataset = loadDataset(descriptor.file);
+
+    it("geometry and dataset join exactly, 133/133", () => {
+      expect(geometry.features).toHaveLength(133);
+      expect(validateRegionJoin(geometry, dataset)).toEqual([]);
+      expect(dataset.regions).toHaveLength(133);
+      expect(dataset.noData).toEqual([]);
+    });
+
+    it("file metadata matches the descriptor", () => {
+      expect(dataset.metadata.pack).toBe(pack.id);
+      expect(dataset.metadata.dataset).toBe(descriptor.id);
+      expect(dataset.metadata.year).toBe(descriptor.year);
+      expect(dataset.metadata.license).toBe(descriptor.source.license);
+    });
+
+    it("values finite, bins populated, join carries context", () => {
+      const counts = new Array<number>(descriptor.thresholds.length + 1).fill(0);
+      for (const row of dataset.regions) {
+        expect(Number.isFinite(row.value)).toBe(true);
+        counts[valueBin(row.value, descriptor.thresholds)]! += 1;
+        for (const field of descriptor.contextFields) {
+          expect(field.key in row.context).toBe(true);
+        }
+      }
+      for (const count of counts) expect(count).toBeGreaterThan(0);
+      const joined = joinRegions(geometry, dataset);
+      expect(joined).toHaveLength(133);
+      expect(joined.every((r) => r.datum != null)).toBe(true);
+      const spotsylvania = joined.find((r) => r.slug === "spotsylvania-county");
+      expect(spotsylvania?.name).toBe("Spotsylvania County");
+      expect(spotsylvania?.centroid[0]).toBeLessThan(-77);
+      expect(spotsylvania?.centroid[0]).toBeGreaterThan(-78);
+    });
+  },
+);
+
+describe("region dataset specifics", () => {
+  const pack = REGION_PACKS[0]!;
+
+  it("sales tax: only the four real combined rates", () => {
+    const dataset = loadDataset(regionDatasetById(pack, "sales-tax").file);
+    const rates = [...new Set(dataset.regions.map((r) => r.value))].sort();
+    expect(rates).toEqual([5.3, 6.0, 6.3, 7.0]);
+    const counts = rates.map((rate) => dataset.regions.filter((r) => r.value === rate).length);
+    expect(counts).toEqual([94, 28, 8, 3]);
+  });
+
+  it("make-it and wages ranges are sane", () => {
+    const makeIt = loadDataset(regionDatasetById(pack, "make-it").file);
+    const totals = makeIt.regions.map((r) => r.value);
+    expect(Math.min(...totals)).toBeGreaterThan(30000);
+    expect(Math.max(...totals)).toBeLessThan(90000);
+    const wages = loadDataset(regionDatasetById(pack, "wages").file);
+    const weekly = wages.regions.map((r) => r.value);
+    expect(Math.min(...weekly)).toBeGreaterThan(600);
+    expect(Math.max(...weekly)).toBeLessThan(3000);
+  });
+
+  it("validateRegionJoin catches drift", () => {
+    const geometry = loadGeometry(pack.geometryFile);
+    const dataset = loadDataset(regionDatasetById(pack, "sales-tax").file);
+    const broken: RegionDatasetFile = {
+      ...dataset,
+      regions: dataset.regions.slice(1),
+      noData: [{ id: "99999", slug: "nowhere", name: "Nowhere" }],
+    };
+    const problems = validateRegionJoin(geometry, broken);
+    expect(problems.length).toBeGreaterThanOrEqual(2);
+  });
+});

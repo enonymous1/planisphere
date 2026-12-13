@@ -94,6 +94,24 @@ export const RAMPS: Record<ResolvedTheme, readonly string[]> = {
   ],
 };
 
+/**
+ * Bin color for a dataset with `thresholds.length + 1` bins. World
+ * datasets use all 8 ramp steps; region datasets with fewer honest
+ * bins (e.g. four distinct sales-tax rates) spread across the full
+ * ramp instead of clustering at the pale end.
+ */
+export function binColorFor(
+  bin: number,
+  thresholds: readonly number[],
+  theme: ResolvedTheme,
+): string {
+  if (bin < 0) return binColor(bin, theme);
+  const bins = thresholds.length + 1;
+  const rampIndex =
+    bins >= BIN_COUNT ? Math.min(bin, BIN_COUNT - 1) : Math.round((bin * (BIN_COUNT - 1)) / (bins - 1));
+  return RAMPS[theme][rampIndex] ?? RAMPS[theme][0] ?? "#888888";
+}
+
 export function binColor(bin: number, theme: ResolvedTheme): string {
   if (bin < 0) return theme === "dark" ? "#232323" : "#e4e4e4";
   return RAMPS[theme][Math.min(bin, BIN_COUNT - 1)] ?? RAMPS[theme][0] ?? "#888888";
@@ -106,4 +124,21 @@ export function relativeLuminance(hex: string): number {
     return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   };
   return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+}
+
+/** Percent rate with one decimal, e.g. a combined sales-tax rate. */
+export function formatPercentRate(value: number): string {
+  return `${value.toFixed(1)}%`;
+}
+
+export function formatPercentRateOrDash(value: number | null): string {
+  return value == null ? "—" : formatPercentRate(value);
+}
+
+export function formatUsdOrDash(value: number | null): string {
+  return value == null ? "—" : formatUsd(value);
+}
+
+export function formatCount(value: number | null): string {
+  return value == null ? "—" : Math.round(value).toLocaleString("en-US");
 }

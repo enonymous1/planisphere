@@ -11,6 +11,8 @@
  *   screenshots/desktop-globe-dark.png     expanded colored globe
  *   screenshots/desktop-flat-dark.png      unrolled choropleth + detail
  *   screenshots/desktop-flat-gdp-dark.png  GDP dataset, unrolled
+ *   screenshots/desktop-region-dark.png    Virginia drill-down + card
+ *   screenshots/mobile-region-dark.png     Virginia drill-down, mobile
  *   screenshots/transition-mid.png         mid-unroll frame
  *   screenshots/manifest.json              shots (with label counts),
  *                                          commit, axe results,
@@ -197,6 +199,20 @@ async function main() {
         scheme: "dark",
         url: `${base}?data=gdp&view=flat&country=840`,
       },
+      {
+        name: "desktop-region-dark",
+        width: 1440,
+        height: 900,
+        scheme: "dark",
+        url: `${base}?region=virginia&locality=spotsylvania-county`,
+      },
+      {
+        name: "mobile-region-dark",
+        width: 390,
+        height: 844,
+        scheme: "dark",
+        url: `${base}?region=virginia&rdata=make-it`,
+      },
     ];
     for (const spec of shotSpecs) {
       const context = await browser.newContext({
@@ -207,6 +223,15 @@ async function main() {
       const page = await context.newPage();
       await page.goto(spec.url, { waitUntil: "networkidle" });
       await waitForGlobe(page);
+      if (spec.name.includes("region")) {
+        await page.waitForFunction(
+          () => window.planisphere?.getSnapshot().stage === "region" &&
+            window.planisphere?.getSnapshot().regionCount === 133,
+          null,
+          { timeout: 15000 },
+        );
+        await page.waitForTimeout(400);
+      }
       if (spec.name.includes("flat")) {
         await page.waitForFunction(
           () => window.planisphere?.getSnapshot().detailLoaded,
@@ -225,6 +250,8 @@ async function main() {
         theme: spec.scheme,
         stage: snapshot.stage,
         datasetId: snapshot.datasetId,
+        regionId: snapshot.regionId,
+        regionDatasetId: snapshot.regionDatasetId,
         colorMix: snapshot.colorMix,
         labelCounts: snapshot.labelCounts,
       });
@@ -345,6 +372,53 @@ async function main() {
       console.error("FAIL dataset switch did not update legend/URL");
       failures += 1;
     }
+    // Drill-down: search Virginia, switch metric, Esc back to world.
+    await page.goto(`${base}?view=flat&country=840`, { waitUntil: "networkidle" });
+    await waitForGlobe(page);
+    await page.getByRole("button", { name: "Drill into Virginia" }).click();
+    await page.waitForFunction(
+      () => window.planisphere.getSnapshot().stage === "region" &&
+        window.planisphere.getSnapshot().regionMix === 1,
+      null,
+      { timeout: 8000 },
+    );
+    await page.getByRole("button", { name: "Make-it income" }).click();
+    await page.waitForTimeout(900);
+    const drilled = await page.evaluate(() => ({
+      snapshot: window.planisphere.getSnapshot(),
+      legend: document.querySelector(".legend h2")?.textContent ?? "",
+      url: window.location.search,
+      breadcrumb: document.querySelector(".breadcrumb")?.textContent ?? "",
+    }));
+    manifest.checks.drillDown = {
+      stage: drilled.snapshot.stage,
+      regionId: drilled.snapshot.regionId,
+      regionDatasetId: drilled.snapshot.regionDatasetId,
+      regionCount: drilled.snapshot.regionCount,
+      legend: drilled.legend.trim(),
+      url: drilled.url,
+      breadcrumb: drilled.breadcrumb.replace(/\s+/g, " ").trim(),
+    };
+    console.log(`drill-down check: ${JSON.stringify(manifest.checks.drillDown)}`);
+    if (
+      drilled.snapshot.regionDatasetId !== "make-it" ||
+      drilled.snapshot.regionCount !== 133 ||
+      !drilled.url.includes("region=virginia") ||
+      !drilled.url.includes("rdata=make-it")
+    ) {
+      console.error("FAIL drill-down did not enter Virginia/make-it");
+      failures += 1;
+    }
+    await page.keyboard.press("Escape");
+    // Canvas must hold focus for the engine key handler.
+    await page.locator("canvas").focus();
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(
+      () => window.planisphere.getSnapshot().stage === "flat",
+      null,
+      { timeout: 8000 },
+    );
+    console.log("Esc returned from region to flat world");
     await context.close();
   } finally {
     await browser.close();

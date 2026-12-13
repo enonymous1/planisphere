@@ -1,0 +1,63 @@
+# Region packs (drill-down)
+
+A region pack is a subnational choropleth hanging off one parent
+country — globe → flat world → pack localities, and back. Virginia
+(133 counties and independent cities, off the USA) is the first pack.
+The format is deliberately data-source-open: another state's counties
+or another country's admin-1 regions should be a data directory plus
+a descriptor entry, not engine surgery.
+
+## Adding a pack
+
+1. Create `data/regions/<pack-id>/` with:
+   - `geometry.geojson` — GeoJSON FeatureCollection; each feature
+     carries a stable id property (e.g. FIPS `geoid`).
+   - `localities.csv` (name configurable) — one row per region:
+     id, slug, display name.
+   - One values CSV per dataset — id column, value column, and any
+     context columns for the detail card. A blank or `no-data` value
+     cell is an explicit no-data region; a missing row fails the
+     build. No-data is never zero.
+   - `pack.config.json` — pack id/label, parent country (ISO numeric
+     id + label), geometry/region file and column names, projection
+     hint (Albers parallels, origin latitude, central meridian),
+     geometry source/provenance, and per-dataset file/columns plus
+     metadata (title, indicator, year, source, source URL, license,
+     note). Licenses are per dataset and travel into the emitted
+     file's metadata — a non-commercial dataset stays labeled and is
+     never relicensed under the code's MIT license.
+2. Run `npm run data:regions`. It validates every join fail-loud
+   (unmatched value rows, duplicate ids/slugs, regions without a
+   value or explicit no-data, geometry without a region row) and
+   emits lazy same-origin files:
+   `public/data/regions/<pack-id>-geometry.json` (compact GeoJSON,
+   coordinates rounded to 4 decimals) and
+   `public/data/regions/<pack-id>-<dataset-id>.json` per dataset.
+   Runtime fetches geometry + the active dataset only on drill-in;
+   other datasets load lazily on switch. Zero external calls.
+3. Add a typed descriptor to `src/lib/regions.ts` (copy, thresholds,
+   formatters, context fields, source/license, companion link).
+   Legend, detail card, data table, search, breadcrumb, deep links
+   (`?region=<pack>&locality=<slug>&rdata=<dataset>`), and the
+   drill affordance on the parent country pick it up from the
+   registry. A grep test guards against hard-coded pack copy
+   creeping into components.
+4. Add provenance to `data/NOTICE.md`, a bundle budget row in
+   `scripts/check-bundle.mjs` for the lazy files, and let the
+   committed-join tests in `tests/regions.test.ts` cover the new
+   pack (they iterate the registry).
+
+## Virginia pack specifics
+
+- Geometry: Census cartographic boundary files via the companion
+  virginia-sales-tax-map; Albers parallels 37.0/39.5, origin 37.8,
+  meridian −78.5 (same constants as the Virginia maps).
+- Sales tax: combined rate, Virginia Tax via virginia-sales-tax-map
+  (checked 2026-12-09). Only four distinct rates exist, so the scale
+  has four honest bins.
+- Make-it: EPI Family Budget Calculator 2026 (2025 dollars), 1 adult
+  and 0 children, via virginia-make-it-map. CC BY-NC-SA 4.0 — see
+  `data/NOTICE.md` and `data/LICENSE-CC-BY-NC-SA-4.0.txt`.
+- Wages: BLS QCEW average weekly wage, 2025 annual average, place of
+  work, via virginia-opportunities-map. Public domain, citation
+  requested.

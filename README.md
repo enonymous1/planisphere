@@ -10,8 +10,11 @@ A theme-aware black-or-white screen with a monochrome globe in the
 center. Drag it and it spins in place; click it and it grows into a
 choropleth globe — population density or GDP per capita, switchable in
 the top bar; keep zooming — or press **Unroll map** — and the globe
-*unrolls* into a flat choropleth of every country. Zoom back out and
-the map rolls itself back into a globe.
+*unrolls* into a flat choropleth of every country. Select the United
+States and **Drill into Virginia** zooms further, into all 133
+Virginia localities colored by combined sales tax rate, required
+income, or average weekly wage. Zoom back out and the map rolls
+itself back into a globe.
 
 ![planisphere idle globe, dark theme](screenshots/desktop-dark.png)
 
@@ -26,6 +29,10 @@ the map rolls itself back into a globe.
 | GDP per capita (`?data=gdp&view=flat&country=840`) | Mid-unroll |
 | --- | --- |
 | ![Flat GDP-per-capita choropleth](screenshots/desktop-flat-gdp-dark.png) | ![Mid-transition frame](screenshots/transition-mid.png) |
+
+| Virginia drill-down (`?region=virginia&locality=spotsylvania-county`) | Virginia on mobile (`?region=virginia&rdata=make-it`) |
+| --- | --- |
+| ![Virginia localities colored by combined sales tax rate, Spotsylvania County detail card](screenshots/desktop-region-dark.png) | ![Virginia localities colored by required income on mobile](screenshots/mobile-region-dark.png) |
 
 ## What it does
 
@@ -50,14 +57,27 @@ the map rolls itself back into a globe.
   labels by zoom tier with collision suppression; click a country to
   pan/zoom it to center and see its value, population, and land area.
   Clicking open ocean only deselects — the view never jumps away.
+- **Drill-down region packs:** select a country with a pack (the USA)
+  and **Drill into Virginia** — or search "Virginia" — zooms/crossfades
+  into an Albers locality choropleth with breadcrumb
+  (World › United States of America › Virginia), pan/zoom, click-to-home
+  localities, and three switchable metrics: combined sales tax rate
+  (Virginia Tax, 2026), required income for 1 adult and 0 children
+  (EPI Family Budget Calculator 2026, CC BY-NC-SA 4.0), and average
+  weekly wage at place of work (BLS QCEW, 2025) — each 133/133
+  localities, each detail card linking out to its full companion map.
+  Esc, the breadcrumb, **Back to world**, or zooming out returns to
+  the flat world with the USA selected. Packs are data-source-open:
+  see [`docs/region-packs.md`](docs/region-packs.md).
 - **Roll up:** zoom out past the threshold or press **Roll up** and
   the morph reverses smoothly back into a globe.
 - **Deep links:** `?view=globe`, `?data=gdp&view=flat&country=840`
-  (ISO numeric id) land directly in that view; exploring updates the
-  URL with `replaceState`, never spamming history.
+  (ISO numeric id), and `?region=virginia&locality=spotsylvania-county&rdata=make-it`
+  land directly in that view; exploring updates the URL with
+  `replaceState`, never spamming history.
 - **Accessible by construction:** full keyboard operation (arrows
   rotate/pan, `+`/`-` zoom, Enter expand/unroll, Esc roll up), a
-  country search combobox, a sortable data table as the non-visual
+  country/locality search combobox, a sortable data table as the non-visual
   alternative to the Canvas, dynamic canvas `aria-label`,
   `prefers-reduced-motion` respected (no auto-rotate, instant
   transitions), axe-clean in both themes.
@@ -70,7 +90,7 @@ The interesting decision in this codebase is where React stops.
 flowchart LR
     subgraph React["React 19 + TypeScript shell"]
         UI["Theme picker · search · legend<br/>detail card · data table · URL state"]
-        State["useReducer state machine<br/>idle → globe → flat"]
+        State["useReducer state machine<br/>idle → globe → flat → region"]
     end
     subgraph Engine["GlobeEngine (plain TypeScript)"]
         Canvas["Canvas 2D render loop"]
@@ -184,6 +204,26 @@ creeping back into components).
   (public domain / ISC). Full provenance in
   [`data/NOTICE.md`](data/NOTICE.md).
 
+### Virginia region pack
+
+| Metric | Source | Coverage | License |
+| --- | --- | ---: | --- |
+| Combined sales tax rate (2026) | Virginia Tax via virginia-sales-tax-map | 133/133 | Public (Commonwealth of Virginia) |
+| Required income, 1 adult 0 children (2026, 2025 $) | EPI Family Budget Calculator via virginia-make-it-map | 133/133 | CC BY-NC-SA 4.0 |
+| Average weekly wage, place of work (2025) | BLS QCEW via virginia-opportunities-map | 133/133 | Public domain (BLS) |
+
+Locality boundaries are Census cartographic boundary files (public
+domain) in a Virginia-tuned Albers projection (parallels 37.0/39.5,
+origin 37.8, meridian −78.5). Sales tax has only four distinct
+combined rates (5.3/6.0/6.3/7.0%), so its scale has four honest bins
+labeled with the exact rates. The EPI-derived make-it data is
+**CC BY-NC-SA 4.0** — attributed in-app, kept in its own labeled
+files, never relicensed under MIT; this site is non-commercial (no
+ads, paywall, or sponsor solicitation). Source extracts live in
+`data/regions/virginia/`; `npm run data:regions` validates every join
+fail-loud and emits the lazy runtime files. Adding another pack is a
+data directory plus a descriptor — [`docs/region-packs.md`](docs/region-packs.md).
+
 ### Adding a dataset
 
 1. Add an entry to `DATASETS` in `scripts/build-data.mjs` and run
@@ -195,17 +235,21 @@ creeping back into components).
 
 ## Bundle
 
-Measured v0.2.0 production build, enforced by
+Measured v0.3.0 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 
 | Payload | Gzip | Budget |
 | --- | ---: | ---: |
-| Initial JS + CSS | ≈95.2 KB | 115 KB |
+| Initial JS + CSS | ≈100.8 KB | 115 KB |
 | `countries-110m.json` (first load) | 38,423 B | 48 KB |
 | `population-density.json` (first load) | 7,267 B | 10 KB |
 | `gdp-per-capita.json` (lazy, on switch) | 7,069 B | 10 KB |
 | `countries-50m.json` (lazy, on unroll) | 232,879 B | 280 KB |
+| `virginia-geometry.json` (lazy, on drill-in) | 81,377 B | 96 KB |
+| `virginia-sales-tax.json` (lazy) | 2,565 B | 10 KB |
+| `virginia-make-it.json` (lazy) | 6,100 B | 10 KB |
+| `virginia-wages.json` (lazy) | 4,613 B | 10 KB |
 
 ## Develop
 
@@ -247,6 +291,13 @@ Regenerate the datasets (World Bank fetch + join validation):
 npm run data:build
 ```
 
+Regenerate the region packs from the committed source extracts
+(join validation, no network):
+
+```powershell
+npm run data:regions
+```
+
 ## Deploy
 
 Pushing to `main` runs the Pages workflow: validate → build → deploy
@@ -256,17 +307,24 @@ Settings → Pages → Source must be **GitHub Actions**.
 
 ## Tests
 
-77 Vitest unit tests cover the pure parts: stage state machine,
+109 Vitest unit tests cover the pure parts: stage state machine
+(including region enter/exit),
 projection interpolation endpoints (t=0 exactly orthographic, t=1
 exactly Equal Earth, invert round-trips), versor/quaternion math
 (including simulated drags against D3), dataset bins and ramp
 luminance monotonicity, both committed dataset/geometry joins, the
 registry contract (including the no-hard-coded-copy grep guard),
-theme/URL state, label collision and globe-label selection, idle-drag
-rotation, auto-rotation resume, colorMix transitions, and the
-engine's StrictMode mount/destroy symmetry.
+region-pack registry/joins/licenses, theme/URL state (including
+region deep links), label collision and globe-label selection,
+idle-drag rotation, auto-rotation resume, colorMix/regionMix
+transitions, region pan bounds/click-home/Esc, and the engine's
+StrictMode mount/destroy symmetry.
 
 ## License
 
-Code: MIT. Data: World Bank CC BY-4.0, Natural Earth public domain —
-see [`data/NOTICE.md`](data/NOTICE.md).
+Code: MIT. Data: World Bank CC BY-4.0, Natural Earth and Census
+boundaries public domain, BLS public domain, Virginia Tax public,
+and EPI-derived make-it data CC BY-NC-SA 4.0 (non-commercial,
+share-alike; not relicensed under MIT) — see
+[`data/NOTICE.md`](data/NOTICE.md) and
+[`data/LICENSE-CC-BY-NC-SA-4.0.txt`](data/LICENSE-CC-BY-NC-SA-4.0.txt).

@@ -1,51 +1,55 @@
-import type { DatasetDescriptor } from "../lib/datasets";
-import { BIN_COUNT, RAMPS, binLabel, valueBin } from "../lib/scale";
-import type { DatasetFile, ResolvedTheme } from "../lib/types";
+import { BIN_COUNT, binColorFor, binLabel, valueBin } from "../lib/scale";
+import type { ResolvedTheme } from "../lib/types";
 
-/** Choropleth legend: log-spaced bins with country counts, plus no-data. */
+/** Choropleth legend: bins with counts, plus explicit no-data. */
 export function Legend({
-  descriptor,
-  dataset,
+  title,
+  legendTitle,
+  year,
+  thresholds,
+  binLabels,
+  formatEdge,
+  values,
+  noDataCount,
   theme,
 }: {
-  descriptor: DatasetDescriptor;
-  dataset: DatasetFile;
+  title: string;
+  legendTitle: string;
+  year: number;
+  thresholds: readonly number[];
+  binLabels?: readonly string[] | undefined;
+  formatEdge: (value: number) => string;
+  values: readonly number[];
+  noDataCount: number;
   theme: ResolvedTheme;
 }) {
-  // Counts come from the dataset itself, not whichever geometry tier is
-  // currently drawn, so they never change when 50m detail loads.
-  const counts = new Array<number>(BIN_COUNT).fill(0);
-  for (const country of dataset.countries) {
-    const bin = valueBin(country.value, descriptor.thresholds);
-    if (bin >= 0) counts[bin] = (counts[bin] ?? 0) + 1;
+  const bins = Math.min(BIN_COUNT, thresholds.length + 1);
+  const counts = new Array<number>(bins).fill(0);
+  for (const value of values) {
+    const bin = valueBin(value, thresholds);
+    if (bin >= 0 && bin < bins) counts[bin] = (counts[bin] ?? 0) + 1;
   }
-  const noData = dataset.noData.length;
   return (
-    <section
-      className="legend"
-      aria-label={`${descriptor.title} legend, ${descriptor.year}`}
-    >
+    <section className="legend" aria-label={`${title} legend, ${year}`}>
       <h2>
-        {descriptor.legendTitle} <span className="legend-year">({descriptor.year})</span>
+        {legendTitle} <span className="legend-year">({year})</span>
       </h2>
       <ul>
         {counts.map((count, bin) => (
           <li key={bin}>
             <span
               className="swatch"
-              style={{ background: RAMPS[theme][bin] }}
+              style={{ background: binColorFor(bin, thresholds, theme) }}
               aria-hidden="true"
             />
-            <span className="legend-label">
-              {binLabel(bin, descriptor.thresholds, descriptor.formatEdge)}
-            </span>
+            <span className="legend-label">{binLabels?.[bin] ?? binLabel(bin, thresholds, formatEdge)}</span>
             <span className="legend-count">{count}</span>
           </li>
         ))}
         <li>
           <span className="swatch swatch-nodata" aria-hidden="true" />
           <span className="legend-label">No data</span>
-          <span className="legend-count">{noData}</span>
+          <span className="legend-count">{noDataCount}</span>
         </li>
       </ul>
     </section>

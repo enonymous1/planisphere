@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.3.0 — 2026-12-13
+
+- **Drill-down region packs.** A generic, data-source-open pack system
+  (typed descriptor + committed source extracts + fail-loud join
+  validation in `scripts/build-region-packs.mjs`, documented in
+  `docs/region-packs.md`): another state's counties or another
+  country's admin-1 regions is a data directory plus a descriptor,
+  not engine surgery. Pack geometry/data lazy-load on drill-in only;
+  initial bundle stays inside the existing budget.
+- **Virginia pack (first instance).** Select the USA and "Drill into
+  Virginia" (or search "Virginia", or deep-link
+  `?region=virginia&locality=<slug>&rdata=<dataset>`) zooms/crossfades
+  into all 133 localities in Virginia-tuned Albers, with breadcrumb
+  World › United States of America › Virginia, pan/zoom with the same
+  deviation bounds as the flat map, click-to-home localities, locality
+  search, data table, and Esc/breadcrumb/zoom-out back to the flat
+  world with the USA selected. Three metrics, each 133/133: combined
+  sales tax rate (Virginia Tax, 2026, four exact-rate bins), required
+  income for 1 adult and 0 children (EPI Family Budget Calculator
+  2026 in 2025 dollars, **CC BY-NC-SA 4.0**, labeled in-app and in
+  `data/NOTICE.md`/`data/LICENSE-CC-BY-NC-SA-4.0.txt`, never
+  relicensed under MIT), and average weekly wage at place of work
+  (BLS QCEW, 2025). Detail cards link out to the companion Virginia
+  maps. One Census polygon (Washington County) ships with reversed
+  ring winding; the pack builder normalizes winding to the D3
+  convention so it does not render as the complement of the sphere.
+
 ## v0.2.3 — 2026-12-13
 
 - **Unroll homes to the selected country.** If a country is

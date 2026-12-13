@@ -782,3 +782,146 @@ describe("GlobeEngine lifecycle", () => {
     engine.destroy();
   });
 });
+
+describe("GlobeEngine region pack", () => {
+  beforeEach(() => {
+    let nextId = 1;
+    const callbacks = new Map<number, FrameRequestCallback>();
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+      const id = nextId++;
+      callbacks.set(id, cb);
+      return id;
+    });
+    vi.stubGlobal("cancelAnimationFrame", (id: number) => {
+      callbacks.delete(id);
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  function makeRegionEngine(reducedMotion = true) {
+    const { canvas, listeners } = stubCanvas(1200, 800);
+    const stages: Stage[] = [];
+    const localitySelects: (string | null)[] = [];
+    const engine = new GlobeEngine(
+      canvas,
+      {
+        onStageChange: (stage) => stages.push(stage),
+        onSelect: () => undefined,
+        onHover: () => undefined,
+        onDetailLoaded: () => undefined,
+        onSelectLocality: (slug) => localitySelects.push(slug),
+      },
+      {
+        reducedMotion,
+        theme: "dark",
+        initialStage: "flat",
+        initialDataset: datasetById("density"),
+        loadDetail: async () => [],
+      },
+    );
+    const dispatch = (type: string, event: Record<string, unknown>) => {
+      for (const fn of listeners.get(type) ?? []) {
+        (fn as (e: Record<string, unknown>) => void)(event);
+      }
+    };
+    return { engine, stages, localitySelects, dispatch };
+  }
+
+  function fakePack() {
+    const feature = (id: string, slug: string, name: string, lon: number, lat: number) => ({
+      type: "Feature" as const,
+      properties: { id, slug, name },
+      geometry: {
+        type: "Polygon" as const,
+        coordinates: [
+          [
+            [lon, lat],
+            [lon + 1, lat],
+            [lon + 1, lat + 1],
+            [lon, lat + 1],
+            [lon, lat],
+          ],
+        ],
+      },
+    });
+    const regions = [
+      {
+        id: "51001",
+        slug: "alpha-county",
+        name: "Alpha County",
+        feature: feature("51001", "alpha-county", "Alpha County", -79, 37),
+        datum: { id: "51001", slug: "alpha-county", name: "Alpha County", value: 5.3, context: {} },
+        centroid: [-78.5, 37.5] as const,
+        area: 0.0002,
+      },
+      {
+        id: "51003",
+        slug: "beta-county",
+        name: "Beta County",
+        feature: feature("51003", "beta-county", "Beta County", -78, 37),
+        datum: { id: "51003", slug: "beta-county", name: "Beta County", value: 6.0, context: {} },
+        centroid: [-77.5, 37.5] as const,
+        area: 0.0002,
+      },
+    ];
+    return regions;
+  }
+
+  it("enter/exit region transitions stage and regionMix; exit restores flat", async () => {
+    const { REGION_PACKS, regionDatasetById } = await import("../src/lib/regions");
+    const pack = REGION_PACKS[0]!;
+    const { engine, stages } = makeRegionEngine();
+    engine.mount();
+    engine.enterRegion(pack, fakePack() as never, regionDatasetById(pack, "sales-tax"));
+    let snap = engine.getSnapshot();
+    expect(snap.stage).toBe("region");
+    expect(snap.regionMix).toBe(1);
+    expect(snap.regionId).toBe("virginia");
+    expect(snap.regionCount).toBe(2);
+    expect(snap.scale).toBeGreaterThan(100);
+    engine.exitRegion();
+    snap = engine.getSnapshot();
+    expect(snap.stage).toBe("flat");
+    expect(snap.regionMix).toBe(0);
+    expect(stages).toEqual(["region", "flat"]);
+    engine.destroy();
+  });
+
+  it("region drag pans by delta with bounds; click homes; Esc exits", async () => {
+    const { REGION_PACKS, regionDatasetById } = await import("../src/lib/regions");
+    const pack = REGION_PACKS[0]!;
+    const { engine, dispatch, localitySelects } = makeRegionEngine();
+    engine.mount();
+    engine.enterRegion(pack, fakePack() as never, regionDatasetById(pack, "sales-tax"));
+    const before = engine.getSnapshot().translate;
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    dispatch("pointermove", { pointerId: 1, clientX: 640, clientY: 430 });
+    dispatch("pointerup", { pointerId: 1, clientX: 640, clientY: 430 });
+    const after = engine.getSnapshot().translate;
+    expect(after[0] - before[0]).toBeCloseTo(40, 0);
+    expect(after[1] - before[1]).toBeCloseTo(30, 0);
+    expect(localitySelects).toEqual([]);
+    // Click center of the fitted two-county pack selects a locality.
+    engine.enterRegion(pack, fakePack() as never, regionDatasetById(pack, "sales-tax"), null, true);
+    dispatch("pointerdown", { pointerId: 2, clientX: 450, clientY: 400 });
+    dispatch("pointerup", { pointerId: 2, clientX: 450, clientY: 400 });
+    expect(localitySelects.length).toBe(1);
+    expect(engine.getSnapshot().selectedLocalitySlug).not.toBeNull();
+    dispatch("keydown", { key: "Escape", preventDefault: () => undefined });
+    expect(engine.getSnapshot().stage).toBe("flat");
+    engine.destroy();
+  });
+
+  it("gesture mid-enter snap-completes regionMix", async () => {
+    const { REGION_PACKS, regionDatasetById } = await import("../src/lib/regions");
+    const pack = REGION_PACKS[0]!;
+    const { engine, dispatch } = makeRegionEngine(false);
+    engine.mount();
+    engine.enterRegion(pack, fakePack() as never, regionDatasetById(pack, "sales-tax"));
+    expect(engine.getSnapshot().regionMix).toBeLessThan(0.1);
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    expect(engine.getSnapshot().regionMix).toBe(1);
+    expect(engine.getSnapshot().stage).toBe("region");
+    engine.destroy();
+  });
+});

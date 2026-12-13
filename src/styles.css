@@ -670,3 +670,79 @@ body {
     transition: none !important;
   }
 }
+
+/* ------------------------------------------------------------ breadcrumb */
+
+.breadcrumb {
+  position: absolute;
+  left: 20px;
+  top: 76px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  font-size: 13.5px;
+  z-index: 10;
+}
+.breadcrumb button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.breadcrumb button:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+.breadcrumb [aria-current="page"] {
+  font-weight: 650;
+}
+
+/* Region detail card sits below the breadcrumb in the left column. */
+.breadcrumb ~ .detail-card {
+  top: 128px;
+  max-height: calc(100dvh - 128px - 340px);
+}
+
+.detail-card a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .top-bar {
+    flex-wrap: wrap;
+  }
+  .top-bar-actions {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .breadcrumb {
+    left: 14px;
+    top: 158px;
+    font-size: 12.5px;
+    max-width: calc(100vw - 28px);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .breadcrumb ~ .detail-card {
+    top: auto;
+    max-height: calc(100dvh - 118px - 76px);
+  }
+  .controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dataset-picker {
+    overflow-x: auto;
+  }
+}

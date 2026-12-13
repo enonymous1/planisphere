@@ -1,20 +1,20 @@
-import { DATASETS, type DatasetId } from "../lib/datasets";
-
 /**
- * Dataset selector: a segmented control over the registry. Buttons with
- * aria-pressed (not a tablist — switching recolors the same view, it
- * does not swap panels).
+ * Dataset selector: a segmented control over a registry (world or
+ * region pack). Buttons with aria-pressed (not a tablist — switching
+ * recolors the same view, it does not swap panels).
  */
 export function DatasetPicker({
+  options,
   activeId,
   onChange,
 }: {
-  activeId: DatasetId;
-  onChange: (id: DatasetId) => void;
+  options: readonly { id: string; shortLabel: string }[];
+  activeId: string;
+  onChange: (id: string) => void;
 }) {
   return (
     <div className="dataset-picker" role="group" aria-label="Dataset">
-      {DATASETS.map((dataset) => (
+      {options.map((dataset) => (
         <button
           key={dataset.id}
           type="button"

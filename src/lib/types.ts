@@ -9,7 +9,7 @@ export type Rotation = readonly [lambda: number, phi: number, gamma: number];
 /** Unit quaternion [w, x, y, z] used for versor (rigid-sphere) dragging. */
 export type Quaternion = readonly [w: number, x: number, y: number, z: number];
 
-export type Stage = "idle" | "globe" | "flat";
+export type Stage = "idle" | "globe" | "flat" | "region";
 
 export type ThemeMode = "light" | "dark" | "auto";
 export type ResolvedTheme = "light" | "dark";
@@ -58,5 +58,68 @@ export interface Country {
   datum: DatasetRow | null;
   centroid: LonLat;
   /** Spherical area in steradians; label priority. */
+  area: number;
+}
+
+/** One locality/region row in a region-pack dataset file. */
+export interface RegionRow {
+  id: string;
+  slug: string;
+  name: string;
+  value: number;
+  context: Record<string, number | null>;
+}
+
+export interface RegionDatasetFile {
+  metadata: {
+    pack: string;
+    dataset: string;
+    title: string;
+    indicator: string;
+    year: number;
+    source: string;
+    sourceUrl: string;
+    license: string;
+    note: string;
+  };
+  regions: RegionRow[];
+  noData: { id: string; slug: string; name: string }[];
+}
+
+export interface RegionProperties {
+  id: string;
+  slug: string;
+  name: string;
+}
+
+export type RegionFeature = Feature<Geometry, RegionProperties>;
+
+export interface RegionGeometryFile {
+  metadata: {
+    pack: string;
+    label: string;
+    parentCountryId: string;
+    parentCountryLabel: string;
+    projection: {
+      type: string;
+      parallels: [number, number];
+      originLatitude: number;
+      centralMeridian: number;
+    };
+    source: string;
+    regionCount: number;
+  };
+  type: "FeatureCollection";
+  features: RegionFeature[];
+}
+
+/** A region geometry joined with its datum (null = explicit no-data). */
+export interface Region {
+  id: string;
+  slug: string;
+  name: string;
+  feature: RegionFeature;
+  datum: RegionRow | null;
+  centroid: LonLat;
   area: number;
 }

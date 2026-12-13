@@ -1,0 +1,134 @@
+fips,slug,name,type
+51001,accomack-county,Accomack County,county
+51003,albemarle-county,Albemarle County,county
+51510,alexandria-city,Alexandria City,city
+51005,alleghany-county,Alleghany County,county
+51007,amelia-county,Amelia County,county
+51009,amherst-county,Amherst County,county
+51011,appomattox-county,Appomattox County,county
+51013,arlington-county,Arlington County,county
+51015,augusta-county,Augusta County,county
+51017,bath-county,Bath County,county
+51019,bedford-county,Bedford County,county
+51021,bland-county,Bland County,county
+51023,botetourt-county,Botetourt County,county
+51520,bristol-city,Bristol City,city
+51025,brunswick-county,Brunswick County,county
+51027,buchanan-county,Buchanan County,county
+51029,buckingham-county,Buckingham County,county
+51530,buena-vista-city,Buena Vista City,city
+51031,campbell-county,Campbell County,county
+51033,caroline-county,Caroline County,county
+51035,carroll-county,Carroll County,county
+51036,charles-city-county,Charles City County,county
+51037,charlotte-county,Charlotte County,county
+51540,charlottesville-city,Charlottesville City,city
+51550,chesapeake-city,Chesapeake City,city
+51041,chesterfield-county,Chesterfield County,county
+51043,clarke-county,Clarke County,county
+51570,colonial-heights-city,Colonial Heights City,city
+51580,covington-city,Covington City,city
+51045,craig-county,Craig County,county
+51047,culpeper-county,Culpeper County,county
+51049,cumberland-county,Cumberland County,county
+51590,danville-city,Danville City,city
+51051,dickenson-county,Dickenson County,county
+51053,dinwiddie-county,Dinwiddie County,county
+51595,emporia-city,Emporia City,city
+51057,essex-county,Essex County,county
+51600,fairfax-city,Fairfax City,city
+51059,fairfax-county,Fairfax County,county
+51610,falls-church-city,Falls Church City,city
+51061,fauquier-county,Fauquier County,county
+51063,floyd-county,Floyd County,county
+51065,fluvanna-county,Fluvanna County,county
+51620,franklin-city,Franklin City,city
+51067,franklin-county,Franklin County,county
+51069,frederick-county,Frederick County,county
+51630,fredericksburg-city,Fredericksburg City,city
+51640,galax-city,Galax City,city
+51071,giles-county,Giles County,county
+51073,gloucester-county,Gloucester County,county
+51075,goochland-county,Goochland County,county
+51077,grayson-county,Grayson County,county
+51079,greene-county,Greene County,county
+51081,greensville-county,Greensville County,county
+51083,halifax-county,Halifax County,county
+51650,hampton-city,Hampton City,city
+51085,hanover-county,Hanover County,county
+51660,harrisonburg-city,Harrisonburg City,city
+51087,henrico-county,Henrico County,county
+51089,henry-county,Henry County,county
+51091,highland-county,Highland County,county
+51670,hopewell-city,Hopewell City,city
+51093,isle-of-wight-county,Isle of Wight County,county
+51095,james-city-county,James City County,county
+51099,king-george-county,King George County,county
+51101,king-william-county,King William County,county
+51097,king-and-queen-county,King and Queen County,county
+51103,lancaster-county,Lancaster County,county
+51105,lee-county,Lee County,county
+51678,lexington-city,Lexington City,city
+51107,loudoun-county,Loudoun County,county
+51109,louisa-county,Louisa County,county
+51111,lunenburg-county,Lunenburg County,county
+51680,lynchburg-city,Lynchburg City,city
+51113,madison-county,Madison County,county
+51683,manassas-city,Manassas City,city
+51685,manassas-park-city,Manassas Park City,city
+51690,martinsville-city,Martinsville City,city
+51115,mathews-county,Mathews County,county
+51117,mecklenburg-county,Mecklenburg County,county
+51119,middlesex-county,Middlesex County,county
+51121,montgomery-county,Montgomery County,county
+51125,nelson-county,Nelson County,county
+51127,new-kent-county,New Kent County,county
+51700,newport-news-city,Newport News City,city
+51710,norfolk-city,Norfolk City,city
+51131,northampton-county,Northampton County,county
+51133,northumberland-county,Northumberland County,county
+51720,norton-city,Norton City,city
+51135,nottoway-county,Nottoway County,county
+51137,orange-county,Orange County,county
+51139,page-county,Page County,county
+51141,patrick-county,Patrick County,county
+51730,petersburg-city,Petersburg City,city
+51143,pittsylvania-county,Pittsylvania County,county
+51735,poquoson-city,Poquoson City,city
+51740,portsmouth-city,Portsmouth City,city
+51145,powhatan-county,Powhatan County,county
+51147,prince-edward-county,Prince Edward County,county
+51149,prince-george-county,Prince George County,county
+51153,prince-william-county,Prince William County,county
+51155,pulaski-county,Pulaski County,county
+51750,radford-city,Radford City,city
+51157,rappahannock-county,Rappahannock County,county
+51760,richmond-city,Richmond City,city
+51159,richmond-county,Richmond County,county
+51770,roanoke-city,Roanoke City,city
+51161,roanoke-county,Roanoke County,county
+51163,rockbridge-county,Rockbridge County,county
+51165,rockingham-county,Rockingham County,county
+51167,russell-county,Russell County,county
+51775,salem-city,Salem City,city
+51169,scott-county,Scott County,county
+51171,shenandoah-county,Shenandoah County,county
+51173,smyth-county,Smyth County,county
+51175,southampton-county,Southampton County,county
+51177,spotsylvania-county,Spotsylvania County,county
+51179,stafford-county,Stafford County,county
+51790,staunton-city,Staunton City,city
+51800,suffolk-city,Suffolk City,city
+51181,surry-county,Surry County,county
+51183,sussex-county,Sussex County,county
+51185,tazewell-county,Tazewell County,county
+51810,virginia-beach-city,Virginia Beach City,city
+51187,warren-county,Warren County,county
+51191,washington-county,Washington County,county
+51820,waynesboro-city,Waynesboro City,city
+51193,westmoreland-county,Westmoreland County,county
+51830,williamsburg-city,Williamsburg City,city
+51840,winchester-city,Winchester City,city
+51195,wise-county,Wise County,county
+51197,wythe-county,Wythe County,county
+51199,york-county,York County,county

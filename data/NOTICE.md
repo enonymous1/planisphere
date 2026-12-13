@@ -46,3 +46,36 @@ features carry no ISO numeric id in world-atlas; they render as no-data.
 
 The build script uses the `world-countries` 5.1.0 package (dev-only,
 not shipped) to map World Bank ISO3 codes to ISO 3166-1 numeric ids.
+
+## Region packs — Virginia drill-down (v0.3.0)
+
+`data/regions/virginia/` holds the committed source extracts and
+`public/data/regions/virginia-*.json` the lazy runtime files built by
+`scripts/build-region-packs.mjs` (see `docs/region-packs.md`). All
+three metrics cover 133/133 localities with no no-data rows.
+
+- **Boundaries** (`geometry.geojson`): U.S. Census Bureau Cartographic
+  Boundary Files 2025 (`cb_2025_us_county_500k`), via the companion
+  virginia-sales-tax-map project. Public domain.
+- **Combined sales tax rate** (`sales-tax.csv`): Virginia Tax, via
+  virginia-sales-tax-map `data/rates.csv`, checked 2026-12-09,
+  effective 2026-01-01. Public (Commonwealth of Virginia).
+  <https://www.tax.virginia.gov/retail-sales-and-use-tax>
+- **Required income, 1 adult and 0 children** (`make-it.csv`):
+  Economic Policy Institute. 2026. Family Budget Calculator (2025
+  dollars), family type `1p0c`, via virginia-make-it-map
+  `data/epi_budgets.csv`. Changes from the original: Virginia rows
+  only, one household type, columns renamed. **EPI-derived data is
+  licensed CC BY-NC-SA 4.0** (see `LICENSE-CC-BY-NC-SA-4.0.txt` in
+  this directory), per EPI's published terms for non-commercial use
+  with attribution. This site is non-commercial: no ads, paywall, or
+  sponsor solicitation. The EPI-derived data is not relicensed under
+  MIT; the code and the other datasets keep their own terms.
+  <https://www.epi.org/resources/budget/>
+- **Average weekly wage, place of work** (`wages.csv`): U.S. Bureau
+  of Labor Statistics, Quarterly Census of Employment and Wages,
+  2025 annual average, via virginia-opportunities-map
+  `data/qcew_locality.csv`. BLS material is in the public domain;
+  citation requested. Mean wage for jobs located in the locality
+  (place of work, not residence), covered employment only.
+  <https://www.bls.gov/cew/>

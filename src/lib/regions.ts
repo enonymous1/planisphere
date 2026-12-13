@@ -1,0 +1,230 @@
+import {
+  formatCount,
+  formatPercentRate,
+  formatPercentRateOrDash,
+  formatUsd,
+  formatUsdOrDash,
+} from "./scale";
+import type { RegionRow } from "./types";
+
+/**
+ * Region-pack registry — the drill-down seam (v0.3.0).
+ *
+ * A pack is a subnational choropleth hanging off one parent country:
+ * lazy geometry + one lazy file per dataset under public/data/regions/,
+ * built from committed source extracts by scripts/build-region-packs.mjs
+ * (see docs/region-packs.md). Everything pack/dataset-specific lives in
+ * these descriptors, mirroring src/lib/datasets.ts: legend, detail card,
+ * data table, search sublabels, subtitle, aria labels, and engine fill
+ * read from the active descriptor. Adding a pack (another state's
+ * counties, another country's admin-1 regions) is a data directory plus
+ * a descriptor entry — no engine surgery.
+ */
+
+export type RegionPackId = "virginia";
+export type RegionDatasetId = "sales-tax" | "make-it" | "wages";
+
+export interface RegionContextField {
+  key: string;
+  label: string;
+  format: (value: number | null) => string;
+}
+
+export interface RegionDatasetDescriptor {
+  id: RegionDatasetId;
+  title: string;
+  shortLabel: string;
+  subtitle: string;
+  legendTitle: string;
+  unit: string;
+  year: number;
+  /** Same-origin file under public/data/regions/. */
+  file: string;
+  source: {
+    name: string;
+    indicator: string;
+    license: string;
+    url: string;
+  };
+  /** Honest bins for this metric; may be fewer than the world's 8. */
+  thresholds: readonly number[];
+  /** Exact bin labels when thresholds sit between discrete values. */
+  legendBinLabels?: readonly string[];
+  formatValue: (value: number) => string;
+  formatShort: (value: number) => string;
+  formatEdge: (value: number) => string;
+  contextFields: readonly RegionContextField[];
+  tableSourceNote: string;
+  /** Link out to the full companion map for this metric. */
+  companion: { label: string; url: string };
+}
+
+export interface RegionPackDescriptor {
+  id: RegionPackId;
+  label: string;
+  parentCountryId: string;
+  parentCountryLabel: string;
+  /** Search/drill affordance copy. */
+  drillLabel: string;
+  geometryFile: string;
+  idProperty: string;
+  nameProperty: string;
+  slugProperty: string;
+  projection: {
+    type: "albers";
+    parallels: readonly [number, number];
+    originLatitude: number;
+    centralMeridian: number;
+  };
+  datasets: readonly RegionDatasetDescriptor[];
+  defaultDatasetId: RegionDatasetId;
+}
+
+export const REGION_PACKS: readonly RegionPackDescriptor[] = [
+  {
+    id: "virginia",
+    label: "Virginia",
+    parentCountryId: "840",
+    parentCountryLabel: "United States of America",
+    drillLabel: "Drill into Virginia",
+    geometryFile: "virginia-geometry.json",
+    idProperty: "id",
+    nameProperty: "name",
+    slugProperty: "slug",
+    projection: {
+      type: "albers",
+      parallels: [37.0, 39.5],
+      originLatitude: 37.8,
+      centralMeridian: -78.5,
+    },
+    defaultDatasetId: "sales-tax",
+    datasets: [
+      {
+        id: "sales-tax",
+        title: "Combined sales tax rate",
+        shortLabel: "Sales tax",
+        subtitle: "Virginia localities · combined sales tax rate",
+        legendTitle: "Combined rate",
+        unit: "combined rate",
+        year: 2026,
+        file: "virginia-sales-tax.json",
+        source: {
+          name: "Virginia Tax",
+          indicator: "combined state + local + regional rate",
+          license: "Public (Commonwealth of Virginia)",
+          url: "https://www.tax.virginia.gov/retail-sales-and-use-tax",
+        },
+        // Only four distinct combined rates exist (5.3/6.0/6.3/7.0);
+        // thresholds sit between them so each bin is one real rate.
+        thresholds: [5.65, 6.15, 6.65],
+        legendBinLabels: ["5.3%", "6.0%", "6.3%", "7.0%"],
+        formatValue: formatPercentRate,
+        formatShort: formatPercentRate,
+        formatEdge: formatPercentRate,
+        contextFields: [
+          { key: "state_rate", label: "State rate", format: formatPercentRateOrDash },
+          { key: "local_rate", label: "Local rate", format: formatPercentRateOrDash },
+          { key: "regional_rate", label: "Regional rate", format: formatPercentRateOrDash },
+          { key: "grocery_rate", label: "Grocery rate", format: formatPercentRateOrDash },
+        ],
+        tableSourceNote:
+          "Source: Virginia Tax combined rates via the Virginia sales-tax map (checked 2026-12-09, effective 2026-01-01). Boundaries: U.S. Census Bureau cartographic boundary files (public domain).",
+        companion: {
+          label: "Open the Virginia sales-tax map",
+          url: "https://enonymous1.github.io/virginia-sales-tax-map/",
+        },
+      },
+      {
+        id: "make-it",
+        title: "Required income (1 adult, 0 children)",
+        shortLabel: "Make-it income",
+        subtitle: "Virginia localities · required income, 1 adult, 0 children",
+        legendTitle: "Required income / year",
+        unit: "per year (2025 dollars)",
+        year: 2026,
+        file: "virginia-make-it.json",
+        source: {
+          name: "Economic Policy Institute. 2026. Family Budget Calculator",
+          indicator: "family type 1p0c total (2025 dollars)",
+          license: "CC BY-NC-SA 4.0",
+          url: "https://www.epi.org/resources/budget/",
+        },
+        thresholds: [45000, 50000, 55000, 65000],
+        formatValue: formatUsd,
+        formatShort: formatUsd,
+        formatEdge: (value) => `$${(value / 1000).toLocaleString("en-US")}k`,
+        contextFields: [
+          { key: "housing", label: "Housing", format: formatUsdOrDash },
+          { key: "food", label: "Food", format: formatUsdOrDash },
+          { key: "transportation", label: "Transportation", format: formatUsdOrDash },
+          { key: "health_care", label: "Health care", format: formatUsdOrDash },
+          { key: "taxes", label: "Taxes", format: formatUsdOrDash },
+        ],
+        tableSourceNote:
+          "Source: Economic Policy Institute. 2026. Family Budget Calculator (2025 dollars), 1 adult and 0 children, via the Virginia make-it map. EPI-derived data licensed CC BY-NC-SA 4.0; not relicensed under MIT. Boundaries: U.S. Census Bureau (public domain).",
+        companion: {
+          label: "Open the Virginia make-it map",
+          url: "https://enonymous1.github.io/virginia-make-it-map/",
+        },
+      },
+      {
+        id: "wages",
+        title: "Average weekly wage (place of work)",
+        shortLabel: "Weekly wage",
+        subtitle: "Virginia localities · average weekly wage, place of work",
+        legendTitle: "Average weekly wage",
+        unit: "per week, mean, place of work",
+        year: 2025,
+        file: "virginia-wages.json",
+        source: {
+          name: "U.S. Bureau of Labor Statistics, QCEW",
+          indicator: "average weekly wage, annual average",
+          license: "Public domain (BLS); citation requested",
+          url: "https://www.bls.gov/cew/",
+        },
+        thresholds: [900, 1000, 1100, 1300],
+        formatValue: formatUsd,
+        formatShort: (value) => `${formatUsd(value)}/wk`,
+        formatEdge: formatUsd,
+        contextFields: [
+          { key: "employment", label: "Covered employment", format: formatCount },
+          { key: "establishments", label: "Establishments", format: formatCount },
+          { key: "avg_annual_pay", label: "Average annual pay", format: formatUsdOrDash },
+        ],
+        tableSourceNote:
+          "Source: U.S. Bureau of Labor Statistics, Quarterly Census of Employment and Wages, 2025 annual average (place of work, not residence), via the Virginia opportunities map. Boundaries: U.S. Census Bureau (public domain).",
+        companion: {
+          label: "Open the Virginia opportunities map",
+          url: "https://enonymous1.github.io/virginia-opportunities-map/",
+        },
+      },
+    ],
+  },
+];
+
+export function regionPackById(id: string | null | undefined): RegionPackDescriptor | null {
+  return REGION_PACKS.find((pack) => pack.id === id) ?? null;
+}
+
+export function regionPackForCountry(countryId: string | null): RegionPackDescriptor | null {
+  if (!countryId) return null;
+  return REGION_PACKS.find((pack) => pack.parentCountryId === countryId) ?? null;
+}
+
+export function regionDatasetById(
+  pack: RegionPackDescriptor,
+  id: string | null | undefined,
+): RegionDatasetDescriptor {
+  return pack.datasets.find((d) => d.id === id) ?? pack.datasets[0]!;
+}
+
+export function isRegionDatasetId(
+  pack: RegionPackDescriptor,
+  value: string | null | undefined,
+): value is RegionDatasetId {
+  return pack.datasets.some((d) => d.id === value);
+}
+
+export function regionContextValue(row: RegionRow, field: RegionContextField): number | null {
+  return row.context[field.key] ?? null;
+}

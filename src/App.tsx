@@ -1,16 +1,42 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { DataTable } from "./components/DataTable";
+import { DataTable, type DataTableRow } from "./components/DataTable";
 import { DatasetPicker } from "./components/DatasetPicker";
 import { DetailCard } from "./components/DetailCard";
 import { Legend } from "./components/Legend";
-import { SearchCombobox } from "./components/SearchCombobox";
+import { RegionDetailCard } from "./components/RegionDetailCard";
+import { SearchCombobox, type SearchItem } from "./components/SearchCombobox";
 import { ThemePicker } from "./components/ThemePicker";
 import { GlobeEngine } from "./engine/GlobeEngine";
-import { fetchDataset, fetchGeometry, joinCountries } from "./lib/data";
-import { datasetById, type DatasetId } from "./lib/datasets";
+import {
+  fetchDataset,
+  fetchGeometry,
+  fetchRegionDataset,
+  fetchRegionGeometry,
+  joinCountries,
+  joinRegions,
+} from "./lib/data";
+import { contextValue, DATASETS, datasetById, type DatasetId } from "./lib/datasets";
+import {
+  REGION_PACKS,
+  regionContextValue,
+  regionDatasetById,
+  regionPackById,
+  regionPackForCountry,
+  type RegionDatasetId,
+  type RegionPackDescriptor,
+} from "./lib/regions";
 import { initialState, reducer } from "./lib/state";
 import { readStoredThemeMode, resolveTheme, storeThemeMode } from "./lib/theme";
-import type { Country, CountryFeature, DatasetFile, Stage, ThemeMode } from "./lib/types";
+import type {
+  Country,
+  CountryFeature,
+  DatasetFile,
+  Region,
+  RegionDatasetFile,
+  RegionGeometryFile,
+  Stage,
+  ThemeMode,
+} from "./lib/types";
 import { parseUrlState, replaceUrlState } from "./lib/urlState";
 
 declare global {
@@ -24,20 +50,23 @@ const HINTS: Record<Stage, string> = {
   idle: "Drag to rotate · click to expand",
   globe: "Drag to rotate · click a country to center it · double-click to unroll",
   flat: "Drag to pan · scroll to zoom · click a country to center it",
+  region: "Drag to pan · scroll to zoom · click a locality to center it · Esc for world",
 };
 
 export function App() {
   const [initialUrl] = useState(() => parseUrlState(window.location.search));
-  const [state, dispatch] = useReducer(
-    reducer,
-    undefined,
-    () =>
-      initialState(
-        readStoredThemeMode(window.localStorage),
-        initialUrl.stage,
-        initialUrl.countryId,
-        initialUrl.datasetId,
-      ),
+  const [state, dispatch] = useReducer(reducer, undefined, () =>
+    initialState(
+      readStoredThemeMode(window.localStorage),
+      initialUrl.stage,
+      initialUrl.countryId,
+      initialUrl.datasetId,
+      {
+        regionId: initialUrl.regionId,
+        regionDatasetId: initialUrl.regionDatasetId,
+        selectedLocalitySlug: initialUrl.localitySlug,
+      },
+    ),
   );
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches,
@@ -46,6 +75,8 @@ export function App() {
   const [dataset, setDataset] = useState<DatasetFile | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [engineReady, setEngineReady] = useState(0);
+  const [regions, setRegions] = useState<Region[]>([]);
+  const [regionDataset, setRegionDataset] = useState<RegionDatasetFile | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GlobeEngine | null>(null);
@@ -55,12 +86,18 @@ export function App() {
   const countriesRef = useRef<Country[]>([]);
   const datasetIdRef = useRef(state.datasetId);
   datasetIdRef.current = state.datasetId;
+  const regionGeometryRef = useRef(new Map<string, RegionGeometryFile>());
+  const regionDatasetFilesRef = useRef(new Map<string, RegionDatasetFile>());
   const descriptor = datasetById(state.datasetId);
+  const activePack = regionPackById(state.regionId);
+  const regionDescriptor = activePack
+    ? regionDatasetById(activePack, state.regionDatasetId)
+    : null;
+  const drillPack = regionPackForCountry(state.selectedId);
   const resolvedTheme = resolveTheme(state.themeMode, systemDark);
   const resolvedThemeRef = useRef(resolvedTheme);
   resolvedThemeRef.current = resolvedTheme;
 
-  // System theme tracking for Auto mode.
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
@@ -68,7 +105,6 @@ export function App() {
     return () => media.removeEventListener("change", onChange);
   }, []);
 
-  // Apply theme to document + engine.
   useEffect(() => {
     document.documentElement.dataset.theme = resolvedTheme;
     document.documentElement.dataset.themeMode = state.themeMode;
@@ -97,9 +133,53 @@ export function App() {
     return joinCountries(features, data, countriesRef.current);
   }, [loadDatasetFile]);
 
-  // Engine lifecycle. StrictMode mounts, destroys, and remounts this
-  // effect in dev; GlobeEngine mount/destroy are idempotent and
-  // symmetric, so the second mount is a clean start.
+  const loadRegionPack = useCallback(
+    async (pack: RegionPackDescriptor, datasetId: RegionDatasetId) => {
+      const descriptorForPack = regionDatasetById(pack, datasetId);
+      let geometry = regionGeometryRef.current.get(pack.id);
+      if (!geometry) {
+        geometry = await fetchRegionGeometry(pack);
+        regionGeometryRef.current.set(pack.id, geometry);
+      }
+      const key = `${pack.id}/${descriptorForPack.id}`;
+      let file = regionDatasetFilesRef.current.get(key);
+      if (!file) {
+        file = await fetchRegionDataset(descriptorForPack);
+        regionDatasetFilesRef.current.set(key, file);
+      }
+      return { geometry, file, descriptor: descriptorForPack, joined: joinRegions(geometry, file) };
+    },
+    [],
+  );
+
+  const enterPack = useCallback(
+    async (
+      pack: RegionPackDescriptor,
+      datasetId: RegionDatasetId,
+      localitySlug: string | null = null,
+      instant = false,
+    ) => {
+      try {
+        const loaded = await loadRegionPack(pack, datasetId);
+        setRegions(loaded.joined);
+        setRegionDataset(loaded.file);
+        dispatch({ type: "enterRegion", packId: pack.id, datasetId });
+        dispatch({ type: "select", id: pack.parentCountryId });
+        dispatch({ type: "selectLocality", slug: localitySlug });
+        engineRef.current?.enterRegion(
+          pack,
+          loaded.joined,
+          loaded.descriptor,
+          localitySlug,
+          instant,
+        );
+      } catch (error: unknown) {
+        setLoadError(error instanceof Error ? error.message : "Failed to load region pack");
+      }
+    },
+    [loadRegionPack],
+  );
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -110,6 +190,8 @@ export function App() {
         onSelect: (id) => dispatch({ type: "select", id }),
         onHover: (id) => dispatch({ type: "hover", id }),
         onDetailLoaded: () => dispatch({ type: "detailLoaded" }),
+        onSelectLocality: (slug) => dispatch({ type: "selectLocality", slug }),
+        onHoverLocality: (slug) => dispatch({ type: "hoverLocality", slug }),
       },
       {
         reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -128,12 +210,9 @@ export function App() {
       if (engineRef.current === engine) engineRef.current = null;
       if (window.planisphere === engine) delete window.planisphere;
     };
-    // initialUrl/loadDetail are stable by construction.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // First-load data: 110m geometry + active dataset, same-origin only.
-  // The other dataset file loads lazily on first switch.
   useEffect(() => {
     let cancelled = false;
     Promise.all([fetchGeometry("110m"), loadDatasetFile(initialUrl.datasetId)])
@@ -153,23 +232,25 @@ export function App() {
     return () => {
       cancelled = true;
     };
-    // initialUrl/loadDatasetFile are stable by construction.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Push geometry into the engine; honor a deep-linked country once.
   const deepLinkApplied = useRef(false);
   useEffect(() => {
     if (!engineRef.current || countries.length === 0) return;
     engineRef.current.setCountries(countries);
-    if (initialUrl.countryId && !deepLinkApplied.current) {
+    if (initialUrl.regionId && !deepLinkApplied.current) {
+      deepLinkApplied.current = true;
+      const pack = regionPackById(initialUrl.regionId);
+      if (pack) {
+        void enterPack(pack, initialUrl.regionDatasetId, initialUrl.localitySlug, true);
+      }
+    } else if (initialUrl.countryId && !deepLinkApplied.current) {
       deepLinkApplied.current = true;
       engineRef.current.focusCountry(initialUrl.countryId, true);
     }
-  }, [countries, engineReady, initialUrl.countryId]);
+  }, [countries, engineReady, initialUrl, enterPack]);
 
-  // Dataset switch: re-join both geometry tiers against the new
-  // dataset and let the engine crossfade the fills.
   const appliedDatasetRef = useRef(initialUrl.datasetId);
   useEffect(() => {
     if (state.datasetId === appliedDatasetRef.current) return;
@@ -198,19 +279,62 @@ export function App() {
     };
   }, [state.datasetId, countries.length, loadDatasetFile]);
 
-  // Selection highlight sync (search/table/detail close paths).
+  // Region metric switch: lazy-load the dataset file, re-join, crossfade.
+  const appliedRegionDatasetRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (state.stage !== "region" || !activePack || !regionDescriptor) return;
+    const key = `${activePack.id}/${regionDescriptor.id}`;
+    if (appliedRegionDatasetRef.current === key) return;
+    if (regions.length === 0) {
+      appliedRegionDatasetRef.current = key;
+      return;
+    }
+    let cancelled = false;
+    loadRegionPack(activePack, regionDescriptor.id)
+      .then((loaded) => {
+        if (cancelled) return;
+        appliedRegionDatasetRef.current = key;
+        setRegions(loaded.joined);
+        setRegionDataset(loaded.file);
+        engineRef.current?.setRegionDataset(loaded.descriptor, loaded.joined);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          setLoadError(error instanceof Error ? error.message : "Failed to load region dataset");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+    // regions.length gates first entry; identity changes are handled by key.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.stage, state.regionDatasetId, activePack?.id, regions.length, loadRegionPack]);
+
   useEffect(() => {
     engineRef.current?.setSelected(state.selectedId);
   }, [state.selectedId, engineReady]);
 
-  // Deep-link URL, replaceState only.
+  useEffect(() => {
+    engineRef.current?.setSelectedLocality(state.selectedLocalitySlug);
+  }, [state.selectedLocalitySlug, engineReady]);
+
   useEffect(() => {
     replaceUrlState({
       stage: state.stage,
       countryId: state.selectedId,
       datasetId: state.datasetId,
+      regionId: state.regionId,
+      localitySlug: state.selectedLocalitySlug,
+      regionDatasetId: state.regionDatasetId,
     });
-  }, [state.stage, state.selectedId, state.datasetId]);
+  }, [
+    state.stage,
+    state.selectedId,
+    state.datasetId,
+    state.regionId,
+    state.selectedLocalitySlug,
+    state.regionDatasetId,
+  ]);
 
   const selectedCountry = useMemo(
     () => countries.find((c) => c.id != null && c.id === state.selectedId) ?? null,
@@ -219,6 +343,14 @@ export function App() {
   const hoverCountry = useMemo(
     () => countries.find((c) => c.id != null && c.id === state.hoverId) ?? null,
     [countries, state.hoverId],
+  );
+  const selectedRegion = useMemo(
+    () => regions.find((r) => r.slug === state.selectedLocalitySlug) ?? null,
+    [regions, state.selectedLocalitySlug],
+  );
+  const hoverRegion = useMemo(
+    () => regions.find((r) => r.slug === state.hoverLocalitySlug) ?? null,
+    [regions, state.hoverLocalitySlug],
   );
 
   const selectAndFocus = useCallback((id: string) => {
@@ -231,8 +363,79 @@ export function App() {
     storeThemeMode(window.localStorage, mode);
   }, []);
 
-  const canvasLabel =
-    state.stage === "idle"
+  const inRegion = state.stage === "region" && activePack != null && regionDescriptor != null;
+
+  const searchItems: SearchItem[] = useMemo(() => {
+    if (inRegion && regionDescriptor) {
+      return regions.map((region) => ({
+        id: region.slug,
+        name: region.name,
+        sublabel: region.datum ? regionDescriptor.formatShort(region.datum.value) : "no data",
+      }));
+    }
+    const countryItems = countries
+      .filter((c) => c.id != null)
+      .map((country) => ({
+        id: country.id!,
+        name: country.name,
+        sublabel: country.datum ? descriptor.formatShort(country.datum.value) : "no data",
+      }));
+    const packItems = REGION_PACKS.map((pack) => ({
+      id: `region:${pack.id}`,
+      name: pack.label,
+      sublabel: pack.drillLabel.toLowerCase(),
+    }));
+    return [...packItems, ...countryItems];
+  }, [inRegion, regionDescriptor, regions, countries, descriptor]);
+
+  const onSearchSelect = useCallback(
+    (id: string) => {
+      if (id.startsWith("region:")) {
+        const pack = regionPackById(id.slice("region:".length));
+        if (pack) void enterPack(pack, state.regionDatasetId);
+        return;
+      }
+      if (state.stage === "region") {
+        dispatch({ type: "selectLocality", slug: id });
+        engineRef.current?.focusLocality(id);
+        return;
+      }
+      selectAndFocus(id);
+    },
+    [enterPack, selectAndFocus, state.regionDatasetId, state.stage],
+  );
+
+  const tableRows: DataTableRow[] = useMemo(() => {
+    if (inRegion && regionDescriptor) {
+      return regions.map((region) => ({
+        id: region.slug,
+        name: region.name,
+        value: region.datum?.value ?? null,
+        valueText: region.datum ? regionDescriptor.formatValue(region.datum.value) : "No data",
+        contextText: regionDescriptor.contextFields.map((field) =>
+          field.format(region.datum ? regionContextValue(region.datum, field) : null),
+        ),
+        contextSort: region.datum
+          ? regionContextValue(region.datum, regionDescriptor.contextFields[0]!)
+          : null,
+      }));
+    }
+    return countries.map((country) => ({
+      id: country.id,
+      name: country.name,
+      value: country.datum?.value ?? null,
+      valueText: country.datum ? descriptor.formatValue(country.datum.value) : "No data",
+      contextText: descriptor.contextFields.map((field) =>
+        field.format(country.datum ? contextValue(country.datum, field) : null),
+      ),
+      contextSort: country.datum?.population ?? null,
+    }));
+  }, [inRegion, regionDescriptor, regions, countries, descriptor]);
+
+  const subtitle = inRegion && regionDescriptor ? regionDescriptor.subtitle : descriptor.subtitle;
+  const canvasLabel = inRegion && activePack && regionDescriptor
+    ? `${activePack.label} locality map of ${regionDescriptor.title.toLowerCase()}, ${regionDescriptor.year}. Arrow keys pan, plus and minus zoom, Escape returns to the world map. Use the locality search or data table for exact values.`
+    : state.stage === "idle"
       ? `Globe of the Earth showing ${descriptor.title.toLowerCase()} when expanded. Drag or use arrow keys to rotate it, press Enter to expand it, then unroll it into a flat map.`
       : state.stage === "globe"
         ? `Expanded globe colored by ${descriptor.title.toLowerCase()}, ${descriptor.year}. Arrow keys rotate, plus and minus zoom, Enter unrolls into a flat map, Escape collapses.`
@@ -251,19 +454,47 @@ export function App() {
       <header className="top-bar">
         <div className="wordmark">
           <span className="wordmark-name">planisphere</span>
-          <span className="wordmark-sub">{descriptor.subtitle}</span>
+          <span className="wordmark-sub">{subtitle}</span>
         </div>
         <div className="top-bar-actions">
-          <DatasetPicker
-            activeId={state.datasetId}
-            onChange={(id) => dispatch({ type: "dataset", id })}
-          />
-          {state.stage !== "idle" && countries.length > 0 && (
-            <SearchCombobox descriptor={descriptor} countries={countries} onSelect={selectAndFocus} />
+          {inRegion && activePack && regionDescriptor ? (
+            <DatasetPicker
+              options={activePack.datasets}
+              activeId={regionDescriptor.id}
+              onChange={(id) => dispatch({ type: "regionDataset", id: id as RegionDatasetId })}
+            />
+          ) : (
+            <DatasetPicker
+              options={DATASETS}
+              activeId={state.datasetId}
+              onChange={(id) => dispatch({ type: "dataset", id: id as DatasetId })}
+            />
+          )}
+          {state.stage !== "idle" && (countries.length > 0 || regions.length > 0) && (
+            <SearchCombobox
+              label={inRegion ? "Search localities" : "Search countries and regions"}
+              placeholder={inRegion ? "Search localities…" : "Search countries…"}
+              items={searchItems}
+              onSelect={onSearchSelect}
+            />
           )}
           <ThemePicker mode={state.themeMode} onChange={onThemeMode} />
         </div>
       </header>
+
+      {inRegion && activePack && (
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <button type="button" onClick={() => engineRef.current?.exitRegion()}>
+            World
+          </button>
+          <span aria-hidden="true">›</span>
+          <button type="button" onClick={() => engineRef.current?.exitRegion()}>
+            {activePack.parentCountryLabel}
+          </button>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">{activePack.label}</span>
+        </nav>
+      )}
 
       {loadError && (
         <div className="load-error" role="alert">
@@ -271,25 +502,74 @@ export function App() {
         </div>
       )}
 
-      {state.stage !== "idle" && dataset && (
-        <Legend descriptor={descriptor} dataset={dataset} theme={resolvedTheme} />
-      )}
-
-      {selectedCountry && state.stage !== "idle" && (
-        <DetailCard
-          descriptor={descriptor}
-          country={selectedCountry}
-          onClose={() => dispatch({ type: "select", id: null })}
+      {inRegion && regionDescriptor && regionDataset ? (
+        <Legend
+          title={regionDescriptor.title}
+          legendTitle={regionDescriptor.legendTitle}
+          year={regionDescriptor.year}
+          thresholds={regionDescriptor.thresholds}
+          binLabels={regionDescriptor.legendBinLabels}
+          formatEdge={regionDescriptor.formatEdge}
+          values={regionDataset.regions.map((r) => r.value)}
+          noDataCount={regionDataset.noData.length}
+          theme={resolvedTheme}
         />
+      ) : (
+        state.stage !== "idle" &&
+        dataset && (
+          <Legend
+            title={descriptor.title}
+            legendTitle={descriptor.legendTitle}
+            year={descriptor.year}
+            thresholds={descriptor.thresholds}
+            formatEdge={descriptor.formatEdge}
+            values={dataset.countries.map((c) => c.value)}
+            noDataCount={dataset.noData.length}
+            theme={resolvedTheme}
+          />
+        )
       )}
 
-      {state.tableOpen && countries.length > 0 && (
+      {inRegion && activePack && regionDescriptor && selectedRegion ? (
+        <RegionDetailCard
+          pack={activePack}
+          descriptor={regionDescriptor}
+          region={selectedRegion}
+          onClose={() => dispatch({ type: "selectLocality", slug: null })}
+        />
+      ) : (
+        selectedCountry &&
+        state.stage !== "idle" &&
+        state.stage !== "region" && (
+          <DetailCard
+            descriptor={descriptor}
+            country={selectedCountry}
+            onClose={() => dispatch({ type: "select", id: null })}
+          />
+        )
+      )}
+
+      {state.tableOpen && (countries.length > 0 || regions.length > 0) && (
         <DataTable
-          descriptor={descriptor}
-          countries={countries}
-          selectedId={state.selectedId}
+          title={
+            inRegion && activePack && regionDescriptor
+              ? `${regionDescriptor.title} by locality (${regionDescriptor.year})`
+              : `${descriptor.title} by country (${descriptor.year})`
+          }
+          nameLabel={inRegion ? "Locality" : "Country"}
+          valueLabel={inRegion && regionDescriptor ? regionDescriptor.legendTitle : descriptor.legendTitle}
+          contextLabels={
+            inRegion && regionDescriptor
+              ? regionDescriptor.contextFields.map((f) => f.label)
+              : descriptor.contextFields.map((f) => f.label)
+          }
+          rows={tableRows}
+          selectedId={inRegion ? state.selectedLocalitySlug : state.selectedId}
+          sourceNote={
+            inRegion && regionDescriptor ? regionDescriptor.tableSourceNote : descriptor.tableSourceNote
+          }
           onSelect={(id) => {
-            selectAndFocus(id);
+            onSearchSelect(id);
             dispatch({ type: "toggleTable", open: false });
           }}
           onClose={() => dispatch({ type: "toggleTable", open: false })}
@@ -297,13 +577,23 @@ export function App() {
       )}
 
       <div className="bottom-bar">
-        {hoverCountry && state.stage !== "idle" && (
+        {inRegion && hoverRegion && regionDescriptor ? (
           <div className="hover-chip" aria-hidden="true">
-            {hoverCountry.name}
-            {hoverCountry.datum
-              ? ` · ${descriptor.formatShort(hoverCountry.datum.value)}`
+            {hoverRegion.name}
+            {hoverRegion.datum
+              ? ` · ${regionDescriptor.formatShort(hoverRegion.datum.value)}`
               : " · no data"}
           </div>
+        ) : (
+          hoverCountry &&
+          state.stage !== "idle" && (
+            <div className="hover-chip" aria-hidden="true">
+              {hoverCountry.name}
+              {hoverCountry.datum
+                ? ` · ${descriptor.formatShort(hoverCountry.datum.value)}`
+                : " · no data"}
+            </div>
+          )
         )}
         <p className="hint">{HINTS[state.stage]}</p>
         <nav className="controls" aria-label="Map controls">
@@ -325,6 +615,20 @@ export function App() {
           {state.stage === "flat" && (
             <button type="button" className="control primary" onClick={() => engineRef.current?.rollUp()}>
               Roll up
+            </button>
+          )}
+          {state.stage === "region" && (
+            <button type="button" className="control primary" onClick={() => engineRef.current?.exitRegion()}>
+              Back to world
+            </button>
+          )}
+          {(state.stage === "globe" || state.stage === "flat") && drillPack && (
+            <button
+              type="button"
+              className="control"
+              onClick={() => void enterPack(drillPack, state.regionDatasetId)}
+            >
+              {drillPack.drillLabel}
             </button>
           )}
           <button

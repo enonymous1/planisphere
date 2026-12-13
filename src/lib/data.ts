@@ -2,7 +2,16 @@ import { geoArea, geoCentroid } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { DatasetDescriptor } from "./datasets";
-import type { Country, CountryFeature, DatasetFile, DatasetRow } from "./types";
+import type { RegionDatasetDescriptor, RegionPackDescriptor } from "./regions";
+import type {
+  Country,
+  CountryFeature,
+  DatasetFile,
+  DatasetRow,
+  Region,
+  RegionDatasetFile,
+  RegionGeometryFile,
+} from "./types";
 
 /**
  * Geometry/data loading and the runtime join. All fetches are same-origin
@@ -81,4 +90,76 @@ export function unmatchedDatasetRows(
 ): DatasetRow[] {
   const ids = new Set(features.map((f) => normalizeId(f.id)).filter(Boolean));
   return dataset.countries.filter((c) => !ids.has(c.id));
+}
+
+
+export async function fetchRegionGeometry(
+  pack: RegionPackDescriptor,
+): Promise<RegionGeometryFile> {
+  const res = await fetch(dataUrl(`regions/${pack.geometryFile}`));
+  if (!res.ok) throw new Error(`${pack.geometryFile}: HTTP ${res.status}`);
+  return (await res.json()) as RegionGeometryFile;
+}
+
+export async function fetchRegionDataset(
+  descriptor: RegionDatasetDescriptor,
+): Promise<RegionDatasetFile> {
+  const res = await fetch(dataUrl(`regions/${descriptor.file}`));
+  if (!res.ok) throw new Error(`${descriptor.file}: HTTP ${res.status}`);
+  return (await res.json()) as RegionDatasetFile;
+}
+
+/** Join pack geometry to a dataset by region id; no row = no-data. */
+export function joinRegions(
+  geometry: RegionGeometryFile,
+  dataset: RegionDatasetFile,
+): Region[] {
+  const byId = new Map(dataset.regions.map((row) => [row.id, row]));
+  return geometry.features.map((feature) => {
+    const centroid = geoCentroid(feature);
+    return {
+      id: feature.properties.id,
+      slug: feature.properties.slug,
+      name: feature.properties.name,
+      feature,
+      datum: byId.get(feature.properties.id) ?? null,
+      centroid: [centroid[0], centroid[1]],
+      area: geoArea(feature),
+    };
+  });
+}
+
+/**
+ * Validate a committed pack dataset against its geometry. Returns
+ * human-readable problems; empty means the join is exact: every value
+ * row matches geometry, every geometry feature has a value or an
+ * explicit no-data entry, and the two lists are disjoint. The build
+ * script enforces this at data-prep time; this runtime check is
+ * unit-tested against the committed files so they cannot drift.
+ */
+export function validateRegionJoin(
+  geometry: RegionGeometryFile,
+  dataset: RegionDatasetFile,
+): string[] {
+  const problems: string[] = [];
+  const geometryIds = new Set(geometry.features.map((f) => f.properties.id));
+  const valueIds = new Set<string>();
+  for (const row of dataset.regions) {
+    if (!geometryIds.has(row.id)) problems.push(`value row ${row.id} matches no geometry`);
+    if (valueIds.has(row.id)) problems.push(`duplicate value row ${row.id}`);
+    valueIds.add(row.id);
+    if (!Number.isFinite(row.value)) problems.push(`value row ${row.id} is not finite`);
+  }
+  const noDataIds = new Set<string>();
+  for (const entry of dataset.noData) {
+    if (!geometryIds.has(entry.id)) problems.push(`no-data row ${entry.id} matches no geometry`);
+    if (valueIds.has(entry.id)) problems.push(`region ${entry.id} is both value and no-data`);
+    noDataIds.add(entry.id);
+  }
+  for (const id of geometryIds) {
+    if (!valueIds.has(id) && !noDataIds.has(id)) {
+      problems.push(`geometry ${id} has neither value nor explicit no-data`);
+    }
+  }
+  return problems;
 }

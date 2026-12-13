@@ -27,6 +27,8 @@ const BUDGETS = {
   geometry110Gzip: 48 * 1024,
   geometry50Gzip: 280 * 1024,
   datasetGzip: 10 * 1024,
+  regionGeometryGzip: 96 * 1024,
+  regionDatasetGzip: 10 * 1024,
 };
 
 if (!existsSync(DIST)) {
@@ -46,6 +48,10 @@ const geo110 = gzipSize(join(DIST, "data/countries-110m.json"));
 const geo50 = gzipSize(join(DIST, "data/countries-50m.json"));
 const dataset = gzipSize(join(DIST, "data/population-density.json"));
 const datasetGdp = gzipSize(join(DIST, "data/gdp-per-capita.json"));
+const regionGeometry = gzipSize(join(DIST, "data/regions/virginia-geometry.json"));
+const regionSalesTax = gzipSize(join(DIST, "data/regions/virginia-sales-tax.json"));
+const regionMakeIt = gzipSize(join(DIST, "data/regions/virginia-make-it.json"));
+const regionWages = gzipSize(join(DIST, "data/regions/virginia-wages.json"));
 
 const rows = [
   ["initial JS+CSS (gzip)", initial, BUDGETS.initialJsCssGzip],
@@ -53,6 +59,10 @@ const rows = [
   ["countries-50m.json (gzip, lazy)", geo50, BUDGETS.geometry50Gzip],
   ["population-density.json (gzip)", dataset, BUDGETS.datasetGzip],
   ["gdp-per-capita.json (gzip, lazy on switch)", datasetGdp, BUDGETS.datasetGzip],
+  ["virginia-geometry.json (gzip, lazy on drill-in)", regionGeometry, BUDGETS.regionGeometryGzip],
+  ["virginia-sales-tax.json (gzip, lazy)", regionSalesTax, BUDGETS.regionDatasetGzip],
+  ["virginia-make-it.json (gzip, lazy)", regionMakeIt, BUDGETS.regionDatasetGzip],
+  ["virginia-wages.json (gzip, lazy)", regionWages, BUDGETS.regionDatasetGzip],
 ];
 
 let failed = false;
@@ -71,6 +81,11 @@ const allowed = [
   "https://github.com/enonymous1/planisphere",
   // Dataset source links (documentation only, never fetched).
   "https://data.worldbank.org/indicator/",
+  // Region-pack source/companion links (documentation only, never fetched).
+  "https://www.tax.virginia.gov/",
+  "https://www.epi.org/",
+  "https://www.bls.gov/",
+  "https://enonymous1.github.io/virginia-",
   "https://react.dev/errors/",
 ];
 const textFiles = [

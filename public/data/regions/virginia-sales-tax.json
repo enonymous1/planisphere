@@ -1,0 +1,1745 @@
+{
+ "metadata": {
+  "pack": "virginia",
+  "dataset": "sales-tax",
+  "indicator": "combined_rate",
+  "license": "Public (Commonwealth of Virginia)",
+  "note": "Combined state + local + regional + additional local rate, percent. Grocery rate is separate context.",
+  "source": "Virginia Tax, via virginia-sales-tax-map/data/rates.csv (checked 2026-12-09; effective 2026-01-01)",
+  "sourceUrl": "https://www.tax.virginia.gov/retail-sales-and-use-tax",
+  "title": "Combined sales tax rate by Virginia locality",
+  "year": 2026
+ },
+ "regions": [
+  {
+   "id": "51001",
+   "slug": "accomack-county",
+   "name": "Accomack County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51003",
+   "slug": "albemarle-county",
+   "name": "Albemarle County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51510",
+   "slug": "alexandria-city",
+   "name": "Alexandria City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51005",
+   "slug": "alleghany-county",
+   "name": "Alleghany County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51007",
+   "slug": "amelia-county",
+   "name": "Amelia County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51009",
+   "slug": "amherst-county",
+   "name": "Amherst County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51011",
+   "slug": "appomattox-county",
+   "name": "Appomattox County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51013",
+   "slug": "arlington-county",
+   "name": "Arlington County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51015",
+   "slug": "augusta-county",
+   "name": "Augusta County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51017",
+   "slug": "bath-county",
+   "name": "Bath County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51019",
+   "slug": "bedford-county",
+   "name": "Bedford County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51021",
+   "slug": "bland-county",
+   "name": "Bland County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51023",
+   "slug": "botetourt-county",
+   "name": "Botetourt County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51520",
+   "slug": "bristol-city",
+   "name": "Bristol City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51025",
+   "slug": "brunswick-county",
+   "name": "Brunswick County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51027",
+   "slug": "buchanan-county",
+   "name": "Buchanan County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51029",
+   "slug": "buckingham-county",
+   "name": "Buckingham County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51530",
+   "slug": "buena-vista-city",
+   "name": "Buena Vista City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51031",
+   "slug": "campbell-county",
+   "name": "Campbell County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51033",
+   "slug": "caroline-county",
+   "name": "Caroline County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51035",
+   "slug": "carroll-county",
+   "name": "Carroll County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51036",
+   "slug": "charles-city-county",
+   "name": "Charles City County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51037",
+   "slug": "charlotte-county",
+   "name": "Charlotte County",
+   "value": 6.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51540",
+   "slug": "charlottesville-city",
+   "name": "Charlottesville City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51550",
+   "slug": "chesapeake-city",
+   "name": "Chesapeake City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51041",
+   "slug": "chesterfield-county",
+   "name": "Chesterfield County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51043",
+   "slug": "clarke-county",
+   "name": "Clarke County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51570",
+   "slug": "colonial-heights-city",
+   "name": "Colonial Heights City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51580",
+   "slug": "covington-city",
+   "name": "Covington City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51045",
+   "slug": "craig-county",
+   "name": "Craig County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51047",
+   "slug": "culpeper-county",
+   "name": "Culpeper County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51049",
+   "slug": "cumberland-county",
+   "name": "Cumberland County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51590",
+   "slug": "danville-city",
+   "name": "Danville City",
+   "value": 6.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51051",
+   "slug": "dickenson-county",
+   "name": "Dickenson County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51053",
+   "slug": "dinwiddie-county",
+   "name": "Dinwiddie County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51595",
+   "slug": "emporia-city",
+   "name": "Emporia City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51057",
+   "slug": "essex-county",
+   "name": "Essex County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51600",
+   "slug": "fairfax-city",
+   "name": "Fairfax City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51059",
+   "slug": "fairfax-county",
+   "name": "Fairfax County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51610",
+   "slug": "falls-church-city",
+   "name": "Falls Church City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51061",
+   "slug": "fauquier-county",
+   "name": "Fauquier County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51063",
+   "slug": "floyd-county",
+   "name": "Floyd County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51065",
+   "slug": "fluvanna-county",
+   "name": "Fluvanna County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51620",
+   "slug": "franklin-city",
+   "name": "Franklin City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51067",
+   "slug": "franklin-county",
+   "name": "Franklin County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51069",
+   "slug": "frederick-county",
+   "name": "Frederick County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51630",
+   "slug": "fredericksburg-city",
+   "name": "Fredericksburg City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51640",
+   "slug": "galax-city",
+   "name": "Galax City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51071",
+   "slug": "giles-county",
+   "name": "Giles County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51073",
+   "slug": "gloucester-county",
+   "name": "Gloucester County",
+   "value": 6.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51075",
+   "slug": "goochland-county",
+   "name": "Goochland County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51077",
+   "slug": "grayson-county",
+   "name": "Grayson County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51079",
+   "slug": "greene-county",
+   "name": "Greene County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51081",
+   "slug": "greensville-county",
+   "name": "Greensville County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51083",
+   "slug": "halifax-county",
+   "name": "Halifax County",
+   "value": 6.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51650",
+   "slug": "hampton-city",
+   "name": "Hampton City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51085",
+   "slug": "hanover-county",
+   "name": "Hanover County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51660",
+   "slug": "harrisonburg-city",
+   "name": "Harrisonburg City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51087",
+   "slug": "henrico-county",
+   "name": "Henrico County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51089",
+   "slug": "henry-county",
+   "name": "Henry County",
+   "value": 6.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51091",
+   "slug": "highland-county",
+   "name": "Highland County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51670",
+   "slug": "hopewell-city",
+   "name": "Hopewell City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51093",
+   "slug": "isle-of-wight-county",
+   "name": "Isle of Wight County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51095",
+   "slug": "james-city-county",
+   "name": "James City County",
+   "value": 7,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51097",
+   "slug": "king-and-queen-county",
+   "name": "King and Queen County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51099",
+   "slug": "king-george-county",
+   "name": "King George County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51101",
+   "slug": "king-william-county",
+   "name": "King William County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51103",
+   "slug": "lancaster-county",
+   "name": "Lancaster County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51105",
+   "slug": "lee-county",
+   "name": "Lee County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51678",
+   "slug": "lexington-city",
+   "name": "Lexington City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51107",
+   "slug": "loudoun-county",
+   "name": "Loudoun County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51109",
+   "slug": "louisa-county",
+   "name": "Louisa County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51111",
+   "slug": "lunenburg-county",
+   "name": "Lunenburg County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51680",
+   "slug": "lynchburg-city",
+   "name": "Lynchburg City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51113",
+   "slug": "madison-county",
+   "name": "Madison County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51683",
+   "slug": "manassas-city",
+   "name": "Manassas City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51685",
+   "slug": "manassas-park-city",
+   "name": "Manassas Park City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51690",
+   "slug": "martinsville-city",
+   "name": "Martinsville City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51115",
+   "slug": "mathews-county",
+   "name": "Mathews County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51117",
+   "slug": "mecklenburg-county",
+   "name": "Mecklenburg County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51119",
+   "slug": "middlesex-county",
+   "name": "Middlesex County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51121",
+   "slug": "montgomery-county",
+   "name": "Montgomery County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51125",
+   "slug": "nelson-county",
+   "name": "Nelson County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51127",
+   "slug": "new-kent-county",
+   "name": "New Kent County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51700",
+   "slug": "newport-news-city",
+   "name": "Newport News City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51710",
+   "slug": "norfolk-city",
+   "name": "Norfolk City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51131",
+   "slug": "northampton-county",
+   "name": "Northampton County",
+   "value": 6.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51133",
+   "slug": "northumberland-county",
+   "name": "Northumberland County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51720",
+   "slug": "norton-city",
+   "name": "Norton City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51135",
+   "slug": "nottoway-county",
+   "name": "Nottoway County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51137",
+   "slug": "orange-county",
+   "name": "Orange County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51139",
+   "slug": "page-county",
+   "name": "Page County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51141",
+   "slug": "patrick-county",
+   "name": "Patrick County",
+   "value": 6.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51730",
+   "slug": "petersburg-city",
+   "name": "Petersburg City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51143",
+   "slug": "pittsylvania-county",
+   "name": "Pittsylvania County",
+   "value": 6.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51735",
+   "slug": "poquoson-city",
+   "name": "Poquoson City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51740",
+   "slug": "portsmouth-city",
+   "name": "Portsmouth City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51145",
+   "slug": "powhatan-county",
+   "name": "Powhatan County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51147",
+   "slug": "prince-edward-county",
+   "name": "Prince Edward County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51149",
+   "slug": "prince-george-county",
+   "name": "Prince George County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51153",
+   "slug": "prince-william-county",
+   "name": "Prince William County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51155",
+   "slug": "pulaski-county",
+   "name": "Pulaski County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51750",
+   "slug": "radford-city",
+   "name": "Radford City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51157",
+   "slug": "rappahannock-county",
+   "name": "Rappahannock County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51760",
+   "slug": "richmond-city",
+   "name": "Richmond City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51159",
+   "slug": "richmond-county",
+   "name": "Richmond County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51770",
+   "slug": "roanoke-city",
+   "name": "Roanoke City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51161",
+   "slug": "roanoke-county",
+   "name": "Roanoke County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51163",
+   "slug": "rockbridge-county",
+   "name": "Rockbridge County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51165",
+   "slug": "rockingham-county",
+   "name": "Rockingham County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51167",
+   "slug": "russell-county",
+   "name": "Russell County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51775",
+   "slug": "salem-city",
+   "name": "Salem City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51169",
+   "slug": "scott-county",
+   "name": "Scott County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51171",
+   "slug": "shenandoah-county",
+   "name": "Shenandoah County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51173",
+   "slug": "smyth-county",
+   "name": "Smyth County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51175",
+   "slug": "southampton-county",
+   "name": "Southampton County",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51177",
+   "slug": "spotsylvania-county",
+   "name": "Spotsylvania County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51179",
+   "slug": "stafford-county",
+   "name": "Stafford County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51790",
+   "slug": "staunton-city",
+   "name": "Staunton City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51800",
+   "slug": "suffolk-city",
+   "name": "Suffolk City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51181",
+   "slug": "surry-county",
+   "name": "Surry County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51183",
+   "slug": "sussex-county",
+   "name": "Sussex County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51185",
+   "slug": "tazewell-county",
+   "name": "Tazewell County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51810",
+   "slug": "virginia-beach-city",
+   "name": "Virginia Beach City",
+   "value": 6,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51187",
+   "slug": "warren-county",
+   "name": "Warren County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51191",
+   "slug": "washington-county",
+   "name": "Washington County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51820",
+   "slug": "waynesboro-city",
+   "name": "Waynesboro City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51193",
+   "slug": "westmoreland-county",
+   "name": "Westmoreland County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51830",
+   "slug": "williamsburg-city",
+   "name": "Williamsburg City",
+   "value": 7,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51840",
+   "slug": "winchester-city",
+   "name": "Winchester City",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51195",
+   "slug": "wise-county",
+   "name": "Wise County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51197",
+   "slug": "wythe-county",
+   "name": "Wythe County",
+   "value": 5.3,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0,
+    "additional_local_rate": 0,
+    "grocery_rate": 1
+   }
+  },
+  {
+   "id": "51199",
+   "slug": "york-county",
+   "name": "York County",
+   "value": 7,
+   "context": {
+    "state_rate": 4.3,
+    "local_rate": 1,
+    "regional_rate": 0.7,
+    "additional_local_rate": 1,
+    "grocery_rate": 1
+   }
+  }
+ ],
+ "noData": []
+}
