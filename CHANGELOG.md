@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.2 — 2026-12-12
+
+- **Click-to-home at every stage.** Clicking/tapping a country on
+  the expanded globe now selects it and rotates its centroid to
+  center (preserving your zoom, unless zoomed well below the
+  expanded default); on the flat map it pans/zooms to frame it —
+  the same homing the initial click and search selection already
+  did, through the one shared `focusCountry` path. Ocean clicks
+  only deselect, drags never home, and double-click unroll
+  snap-completes the home so the morph starts centered on the
+  clicked country. Hint text updated to say so.
+
 ## v0.2.1 — 2026-12-12
 
 - **Windows CI fix.** The dataset-copy grep guard compared

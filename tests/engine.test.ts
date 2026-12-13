@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GlobeEngine } from "../src/engine/GlobeEngine";
 import { datasetById } from "../src/lib/datasets";
-import type { Stage } from "../src/lib/types";
+import { createMorphProjection } from "../src/lib/projection";
+import type { Country, Stage } from "../src/lib/types";
 
 /**
  * StrictMode guard: mount/destroy must be idempotent and symmetric.
@@ -66,12 +67,13 @@ describe("GlobeEngine lifecycle", () => {
   function makeEngine(reducedMotion = true) {
     const { canvas, listeners } = stubCanvas();
     const stages: Stage[] = [];
+    const selects: (string | null)[] = [];
     const loadDetail = vi.fn(async () => []);
     const engine = new GlobeEngine(
       canvas,
       {
         onStageChange: (stage) => stages.push(stage),
-        onSelect: () => undefined,
+        onSelect: (id) => selects.push(id),
         onHover: () => undefined,
         onDetailLoaded: () => undefined,
       },
@@ -82,7 +84,7 @@ describe("GlobeEngine lifecycle", () => {
         (fn as (e: Record<string, unknown>) => void)(event);
       }
     };
-    return { engine, listeners, stages, loadDetail, dispatch };
+    return { engine, listeners, stages, selects, loadDetail, dispatch };
   }
 
   it("mount is idempotent: no duplicate listeners", () => {
@@ -398,6 +400,188 @@ describe("GlobeEngine lifecycle", () => {
     expect(engine.getSnapshot().rotation[0]).toBeCloseTo(28, 6);
     dispatch("keydown", { key: "ArrowUp", preventDefault: () => undefined });
     expect(engine.getSnapshot().rotation[1]).toBeCloseTo(-10, 6);
+    engine.destroy();
+  });
+
+  /**
+   * Click-to-home (v0.2.2): clicking a country at globe or flat
+   * stage selects it and re-orients to its centroid, like the
+   * initial click and search selection. Ocean clicks only deselect;
+   * drags never home.
+   */
+  function boxCountry(
+    id: string,
+    centroid: [number, number],
+    area: number,
+  ): Country {
+    const [lon, lat] = centroid;
+    // Ring winding matters: geoContains reads the interior on the
+    // right of travel, so this order makes the box the interior
+    // (the reverse would contain everything except the box).
+    const ring: [number, number][] = [
+      [lon - 10, lat - 10],
+      [lon - 10, lat + 10],
+      [lon + 10, lat + 10],
+      [lon + 10, lat - 10],
+      [lon - 10, lat - 10],
+    ];
+    return {
+      id,
+      name: `Country ${id}`,
+      feature: {
+        type: "Feature",
+        id,
+        properties: { name: `Country ${id}` },
+        geometry: { type: "Polygon", coordinates: [ring] },
+      },
+      datum: null,
+      centroid,
+      area,
+    };
+  }
+
+  const countryA = () => boxCountry("001", [-20, 18], 0.02);
+  const countryB = () => boxCountry("002", [30, 40], 0.02);
+
+  function projectAt(
+    morph: number,
+    scale: number,
+    rotation: [number, number, number],
+    translate: [number, number],
+    lonLat: [number, number],
+  ): [number, number] {
+    const projection = createMorphProjection(morph);
+    projection.rotate(rotation);
+    projection.scale(scale);
+    projection.translate(translate);
+    const point = projection(lonLat);
+    if (!point) throw new Error("projection returned null");
+    return [point[0], point[1]];
+  }
+
+  function clickAt(
+    dispatch: (type: string, event: Record<string, unknown>) => void,
+    [x, y]: [number, number],
+  ) {
+    dispatch("pointerdown", { pointerId: 1, clientX: x, clientY: y });
+    dispatch("pointerup", { pointerId: 1, clientX: x, clientY: y });
+  }
+
+  it("globe click homes to the country, preserving user zoom", () => {
+    const { engine, dispatch, selects } = makeEngine();
+    engine.mount();
+    engine.setCountries([countryA(), countryB()]);
+    engine.expand();
+    // Zoom in first: homing must not reset the user's scale.
+    dispatch("wheel", { deltaY: -120, preventDefault: () => undefined });
+    const zoomedScale = engine.getSnapshot().scale;
+    expect(zoomedScale).toBeGreaterThan(340);
+    const point = projectAt(
+      0,
+      zoomedScale,
+      [20, -18, 0],
+      [600, 400],
+      [30, 40],
+    );
+    clickAt(dispatch, point);
+    expect(selects).toEqual(["002"]);
+    // Centroid centered: rotation is [-lon, -lat, 0].
+    expect(engine.getSnapshot().rotation[0]).toBeCloseTo(-30, 6);
+    expect(engine.getSnapshot().rotation[1]).toBeCloseTo(-40, 6);
+    expect(engine.getSnapshot().scale).toBeCloseTo(zoomedScale, 6);
+    // Re-clicking the centered country is idempotent (no drift).
+    clickAt(dispatch, [600, 400]);
+    expect(engine.getSnapshot().rotation[0]).toBeCloseTo(-30, 6);
+    expect(engine.getSnapshot().rotation[1]).toBeCloseTo(-40, 6);
+    expect(engine.getSnapshot().scale).toBeCloseTo(zoomedScale, 6);
+    engine.destroy();
+  });
+
+  it("flat click homes: centroid centered at zoomForArea zoom", () => {
+    const { engine, dispatch, selects } = makeEngine();
+    engine.mount();
+    engine.setCountries([countryA(), countryB()]);
+    engine.expand();
+    engine.unroll();
+    const fitScale = engine.getSnapshot().scale;
+    const point = projectAt(1, fitScale, [20, 0, 0], [600, 400], [30, 40]);
+    clickAt(dispatch, point);
+    expect(selects).toEqual(["002"]);
+    const snap = engine.getSnapshot();
+    // area 0.02 -> zoomForArea 2.4
+    expect(snap.scale / fitScale).toBeCloseTo(2.4, 6);
+    const centered = projectAt(
+      1,
+      snap.scale,
+      [snap.rotation[0], 0, 0],
+      snap.translate,
+      [30, 40],
+    );
+    expect(centered[0]).toBeCloseTo(600, 4);
+    expect(centered[1]).toBeCloseTo(400, 4);
+    engine.destroy();
+  });
+
+  it("ocean click deselects without moving the view", () => {
+    const { engine, dispatch, selects } = makeEngine();
+    engine.mount();
+    engine.setCountries([countryA(), countryB()]);
+    engine.expand();
+    engine.focusCountry("002");
+    const before = engine.getSnapshot();
+    // Open ocean south-west of the centered country.
+    const point = projectAt(
+      0,
+      before.scale,
+      [before.rotation[0], before.rotation[1], 0],
+      [600, 400],
+      [-40, -20],
+    );
+    clickAt(dispatch, point);
+    expect(selects).toEqual([null]);
+    expect(engine.getSnapshot().rotation).toEqual(before.rotation);
+    expect(engine.getSnapshot().scale).toBe(before.scale);
+    engine.destroy();
+  });
+
+  it("drag starting on a country rotates, never homes", () => {
+    const { engine, dispatch, selects } = makeEngine();
+    engine.mount();
+    engine.setCountries([countryA(), countryB()]);
+    engine.expand();
+    const point = projectAt(0, 340, [20, -18, 0], [600, 400], [30, 40]);
+    dispatch("pointerdown", { pointerId: 1, clientX: point[0], clientY: point[1] });
+    dispatch("pointermove", {
+      pointerId: 1,
+      clientX: point[0] + 80,
+      clientY: point[1] + 40,
+      pointerType: "mouse",
+    });
+    dispatch("pointerup", {
+      pointerId: 1,
+      clientX: point[0] + 80,
+      clientY: point[1] + 40,
+    });
+    expect(selects).toEqual([]);
+    // Not homed: rotation is not B's centroid rotation.
+    expect(engine.getSnapshot().rotation[0]).not.toBeCloseTo(-30, 1);
+    engine.destroy();
+  });
+
+  it("double-click unrolls centered on the clicked country", () => {
+    const { engine, dispatch } = makeEngine(false);
+    engine.mount();
+    engine.setCountries([countryA(), countryB()]);
+    engine.expand();
+    // Snap-complete the expand tween so geometry is settled.
+    dispatch("wheel", { deltaY: 0, preventDefault: () => undefined });
+    const point = projectAt(0, 340, [20, -18, 0], [600, 400], [30, 40]);
+    clickAt(dispatch, point);
+    // Homing tween is running; double-click must snap it complete
+    // and unroll centered there, not mid-slerp.
+    dispatch("dblclick", {});
+    expect(engine.getSnapshot().stage).toBe("flat");
+    expect(engine.getSnapshot().rotation[0]).toBeCloseTo(-30, 6);
     engine.destroy();
   });
 });

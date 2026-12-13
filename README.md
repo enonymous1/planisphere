@@ -38,15 +38,18 @@ the map rolls itself back into a globe.
   dataset's choropleth; drag to rotate freely (versor/quaternion
   dragging with inertia — the sphere moves as one rigid body);
   wheel/pinch to zoom; country labels fade in as continent labels
-  fade out (front-facing, footprint-checked, collision-suppressed).
+  fade out (front-facing, footprint-checked, collision-suppressed);
+  click any country to select it and rotate it to center (your zoom
+  is preserved).
 - **Datasets:** population density and GDP per capita (both World
   Bank, 2023), switchable from the top bar with a per-country color
   crossfade. The registry in `src/lib/datasets.ts` is the modular
   seam — see "Adding a dataset" below.
 - **Unrolled map:** the projection itself morphs from orthographic to
   Equal Earth while expanding to the viewport; pan/zoom; country
-  labels by zoom tier with collision suppression; click a country for
-  its value, population, and land area.
+  labels by zoom tier with collision suppression; click a country to
+  pan/zoom it to center and see its value, population, and land area.
+  Clicking open ocean only deselects — the view never jumps away.
 - **Roll up:** zoom out past the threshold or press **Roll up** and
   the morph reverses smoothly back into a globe.
 - **Deep links:** `?view=globe`, `?data=gdp&view=flat&country=840`

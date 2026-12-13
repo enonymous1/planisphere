@@ -22,8 +22,8 @@ declare global {
 
 const HINTS: Record<Stage, string> = {
   idle: "Drag to rotate · click to expand",
-  globe: "Drag to rotate · scroll to zoom · double-click to unroll",
-  flat: "Drag to pan · scroll to zoom · click a country",
+  globe: "Drag to rotate · click a country to center it · double-click to unroll",
+  flat: "Drag to pan · scroll to zoom · click a country to center it",
 };
 
 export function App() {

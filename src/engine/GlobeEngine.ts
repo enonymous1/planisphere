@@ -244,6 +244,7 @@ export class GlobeEngine {
     morph: number;
     colorMix: number;
     scale: number;
+    translate: [number, number];
     rotation: [number, number, number];
     detailLoaded: boolean;
     datasetId: DatasetId;
@@ -255,6 +256,7 @@ export class GlobeEngine {
       morph: this.view.morph,
       colorMix: this.view.colorMix,
       scale: this.view.scale,
+      translate: [...this.view.translate],
       rotation: [lambda, phi, gamma],
       detailLoaded: this.countries50 != null,
       datasetId: this.dataset.id,
@@ -323,6 +325,10 @@ export class GlobeEngine {
 
   unroll(): void {
     if (this.stage === "flat") return;
+    // Double-click unroll: the first click starts homing to the
+    // clicked country; snap that home complete so the morph starts
+    // centered on it instead of wherever the slerp had reached.
+    this.finishTween();
     this.setStage("flat");
     this.flatZoom = 1;
     // Fetch the 50m tier when the morph lands, not when it starts:
@@ -346,6 +352,12 @@ export class GlobeEngine {
     this.animateTo(this.stageView("idle"), 900);
   }
 
+  /**
+   * Home to a country: select it and animate the view so its centroid
+   * centers. The one implementation behind search selection, table
+   * selection, deep links, and (v0.2.2) clicking a country at globe
+   * or flat stage.
+   */
   focusCountry(id: string, instant = false): void {
     const country = this.currentCountries().find((c) => c.id === id);
     if (!country) return;
@@ -354,7 +366,10 @@ export class GlobeEngine {
       const zoom = zoomForArea(country.area);
       this.flatZoom = zoom;
       const target = this.stageView("flat");
-      // Pan so the centroid lands at viewport center.
+      // Pan so the centroid lands at viewport center. Deliberately
+      // not clampPan-bounded: centering a northern country at
+      // zoomForArea zoom legitimately leaves empty space past the
+      // map's top edge, and search-focus has always centered exactly.
       const projection = this.projectionFor({ ...target, translate: [0, 0] });
       const projected = projection([country.centroid[0], country.centroid[1]]);
       if (projected) {
@@ -365,8 +380,16 @@ export class GlobeEngine {
       }
       this.animateTo(target, instant ? 0 : 900);
     } else {
+      const wasGlobe = this.stage === "globe";
       if (this.stage === "idle") this.setStage("globe");
       const target = this.stageView("globe");
+      // Preserve the user's globe zoom when homing from the globe
+      // stage; only raise it to the expanded default if they had
+      // zoomed well below it, where a centered country is too small
+      // to read. From idle, stageView already gives the default.
+      if (wasGlobe) {
+        target.scale = Math.max(this.view.scale, this.globeScale() * 0.9);
+      }
       target.quaternion = quaternionFromRotation([
         -country.centroid[0],
         -country.centroid[1],
@@ -1005,9 +1028,16 @@ export class GlobeEngine {
           this.selectedId = country.id;
           this.callbacks.onSelect(country.id);
         }
+      } else if (country?.id) {
+        // Click-to-home (v0.2.2): same behavior as the initial
+        // click and as search selection — select and re-orient to
+        // the country, via the shared focusCountry path.
+        this.callbacks.onSelect(country.id);
+        this.focusCountry(country.id);
       } else {
-        this.selectedId = country?.id ?? null;
-        this.callbacks.onSelect(this.selectedId);
+        // Ocean click: deselect only, never yank the view away.
+        this.selectedId = null;
+        this.callbacks.onSelect(null);
         this.dirty = true;
         this.startLoop();
       }
@@ -1171,12 +1201,20 @@ export class GlobeEngine {
 
   private clampPan(): void {
     if (this.stage !== "flat") return;
-    const halfW = FLAT_HALF_WIDTH * this.view.scale;
-    const halfH = this.view.scale;
+    this.view.translate = this.clampTranslate(this.view.translate, this.view.scale);
+  }
+
+  /** Flat-map pan bounds for a translate at a given scale. */
+  private clampTranslate(
+    translate: [number, number],
+    scale: number,
+  ): [number, number] {
+    const halfW = FLAT_HALF_WIDTH * scale;
+    const halfH = scale;
     const margin = 80;
-    this.view.translate = [
-      clamp(this.view.translate[0], this.width - halfW - margin, halfW + margin),
-      clamp(this.view.translate[1], this.height - halfH - margin, halfH + margin),
+    return [
+      clamp(translate[0], this.width - halfW - margin, halfW + margin),
+      clamp(translate[1], this.height - halfH - margin, halfH + margin),
     ];
   }
 
