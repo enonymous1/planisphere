@@ -143,6 +143,28 @@ export interface RegionOverlayFile {
   shields: RegionOverlayShield[];
 }
 
+export interface RegionContextProperties {
+  id: string;
+  name: string;
+}
+
+export type RegionContextFeature = Feature<Geometry, RegionContextProperties>;
+
+/** Neighboring-area context polygons (orientation only, never data). */
+export interface RegionContextFile {
+  metadata: {
+    pack: string;
+    title: string;
+    source: string;
+    sourceUrl: string;
+    license: string;
+    note: string;
+    featureCount: number;
+  };
+  type: "FeatureCollection";
+  features: RegionContextFeature[];
+}
+
 /** A region geometry joined with its datum (null = explicit no-data). */
 export interface Region {
   id: string;
@@ -152,4 +174,6 @@ export interface Region {
   datum: RegionRow | null;
   centroid: LonLat;
   area: number;
+  /** Geographic bounds [[west, south], [east, north]]; label fit test. */
+  bounds: [[number, number], [number, number]];
 }

@@ -71,10 +71,15 @@ itself back into a globe.
   the flat world with the USA selected. Drill-in/out follows a
   camera path — home centered on the USA first if needed, then pan
   to Virginia while zooming (reverse on exit). Locality labels are
-  footprint-aware (~29 at desktop fit zoom, not just the nine
-  largest counties), Richmond (capital) and Washington, DC carry
-  star markers, and interstate routes with shields draw as an
-  orientation overlay. Packs are data-source-open:
+  bounds-aware: every locality whose name fits within its projected
+  bounds at a readable size is labeled first (82 of 133 at
+  1440×900 fit zoom, 92 at 1920×1080), overflow labels fill only
+  collision-free space. Richmond (capital) and Washington, DC carry
+  star markers, interstate routes with shields draw as an
+  orientation overlay (clipped to the drawn geography), and the
+  neighboring states (MD, WV, KY, TN, NC, DC) render muted behind
+  Virginia with state-name labels for context — no data, never
+  selectable. Packs are data-source-open:
   see [`docs/region-packs.md`](docs/region-packs.md).
 - **Roll up:** zoom out past the threshold or press **Roll up** and
   the morph reverses smoothly back into a globe.
@@ -242,7 +247,7 @@ data directory plus a descriptor — [`docs/region-packs.md`](docs/region-packs.
 
 ## Bundle
 
-Measured v0.3.1 production build, enforced by
+Measured v0.3.2 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 

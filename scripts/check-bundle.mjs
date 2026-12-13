@@ -30,6 +30,7 @@ const BUDGETS = {
   regionGeometryGzip: 96 * 1024,
   regionDatasetGzip: 10 * 1024,
   regionOverlayGzip: 32 * 1024,
+  regionContextGzip: 40 * 1024,
 };
 
 if (!existsSync(DIST)) {
@@ -54,6 +55,7 @@ const regionSalesTax = gzipSize(join(DIST, "data/regions/virginia-sales-tax.json
 const regionMakeIt = gzipSize(join(DIST, "data/regions/virginia-make-it.json"));
 const regionWages = gzipSize(join(DIST, "data/regions/virginia-wages.json"));
 const regionInterstates = gzipSize(join(DIST, "data/regions/virginia-interstates.json"));
+const regionContext = gzipSize(join(DIST, "data/regions/virginia-context.json"));
 
 const rows = [
   ["initial JS+CSS (gzip)", initial, BUDGETS.initialJsCssGzip],
@@ -66,6 +68,7 @@ const rows = [
   ["virginia-make-it.json (gzip, lazy)", regionMakeIt, BUDGETS.regionDatasetGzip],
   ["virginia-wages.json (gzip, lazy)", regionWages, BUDGETS.regionDatasetGzip],
   ["virginia-interstates.json (gzip, lazy on drill-in)", regionInterstates, BUDGETS.regionOverlayGzip],
+  ["virginia-context.json (gzip, lazy on drill-in)", regionContext, BUDGETS.regionContextGzip],
 ];
 
 let failed = false;

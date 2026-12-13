@@ -80,6 +80,18 @@ three metrics cover 133/133 localities with no no-data rows.
   (place of work, not residence), covered employment only.
   <https://www.bls.gov/cew/>
 
+- **Neighboring-state context** (`context.geojson` →
+  `public/data/regions/virginia-context.json`): U.S. Census Bureau
+  Cartographic Boundary Files 2025 (`cb_2025_us_state_500k`,
+  1:500,000, shoreline-clipped), retrieved 2026-12-13 from
+  <https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_state_500k.zip>
+  (upstream zip sha256
+  `9cbfe171dad1555e11770c981d8f4db9e687a65c86f5bdae684eeb487e2e9b80`).
+  Maryland, West Virginia, Kentucky, Tennessee, North Carolina, and
+  the District of Columbia only; Douglas-Peucker simplified at
+  0.0025 degrees, coordinates rounded to 4 decimals. Public domain
+  with acknowledgment. Orientation only — context polygons carry no
+  data value and are never selectable.
 - **Interstate overlay** (`interstates.geojson` →
   `public/data/regions/virginia-interstates.json`): U.S. Census
   Bureau TIGER/Line 2025 primary roads

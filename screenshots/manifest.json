@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T08:12:13.187Z",
-  "commit": "ca29ae74c77b76c87256f430586df281452d32d9",
+  "generated": "2026-12-13T08:33:46.085Z",
+  "commit": "879242953b6bac42b33b21d153dface04ba87f85",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
@@ -150,10 +150,10 @@
       "colorMix": 1,
       "labelCounts": {
         "continent": 0,
-        "country": 29
+        "country": 82
       },
       "markerCount": 2,
-      "shieldCount": 8
+      "shieldCount": 4
     },
     {
       "file": "screenshots/mobile-region-dark.png",
@@ -167,7 +167,7 @@
       "colorMix": 1,
       "labelCounts": {
         "continent": 0,
-        "country": 4
+        "country": 6
       },
       "markerCount": 2,
       "shieldCount": 0
@@ -211,32 +211,20 @@
   ],
   "transition": {
     "samples": [
-      0,
-      0.002,
-      0.005,
-      0.011,
-      0.021,
-      0.036,
-      0.056,
-      0.083,
-      0.116,
-      0.159,
-      0.229,
-      0.294,
-      0.37,
-      0.888,
-      0.921,
-      0.939,
-      0.96,
-      0.976,
-      0.984,
-      0.992,
-      0.997,
-      0.999,
+      0.004,
+      0.013,
+      0.033,
+      0.069,
+      0.111,
+      0.202,
+      0.284,
+      0.414,
+      0.996,
+      0.998,
       1,
       1
     ],
-    "intermediateCount": 14,
+    "intermediateCount": 6,
     "monotonic": true
   },
   "checks": {
@@ -250,7 +238,7 @@
     "resetView": {
       "stage": "idle",
       "rotation": [
-        20.9,
+        21,
         -18,
         0
       ],
@@ -279,76 +267,68 @@
           "scale": 512,
           "center": [
             -103.6,
+            44.8
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 527,
+          "center": [
+            -103.3,
             44.7
           ]
         },
         {
           "regionMix": 0,
-          "scale": 512,
+          "scale": 584,
           "center": [
-            -103.6,
-            44.8
+            -102.5,
+            44.5
           ]
         },
         {
           "regionMix": 0,
-          "scale": 513,
+          "scale": 641,
           "center": [
-            -103.6,
-            44.8
+            -101.8,
+            44.3
           ]
         },
         {
           "regionMix": 0,
-          "scale": 594,
+          "scale": 1184,
           "center": [
-            -102.4,
-            44.4
+            -96.8,
+            42.9
           ]
         },
         {
           "regionMix": 0,
-          "scale": 686,
+          "scale": 1786,
           "center": [
-            -101.2,
-            44.1
+            -93.5,
+            41.9
           ]
         },
         {
-          "regionMix": 0,
-          "scale": 976,
+          "regionMix": 0.01,
+          "scale": 2288,
           "center": [
-            -98.3,
-            43.3
+            -91.4,
+            41.4
           ]
         },
         {
-          "regionMix": 0,
-          "scale": 1715,
-          "center": [
-            -93.8,
-            42
-          ]
-        },
-        {
-          "regionMix": 0.03,
-          "scale": 2494,
-          "center": [
-            -90.7,
-            41.2
-          ]
-        },
-        {
-          "regionMix": 0.65,
-          "scale": 5727,
+          "regionMix": 0.73,
+          "scale": 6324,
           "center": [
             -79.5,
             38
           ]
         },
         {
-          "regionMix": 0.91,
-          "scale": 8273,
+          "regionMix": 0.94,
+          "scale": 8768,
           "center": [
             -79.5,
             38
@@ -356,7 +336,7 @@
         },
         {
           "regionMix": 0.99,
-          "scale": 10355,
+          "scale": 10425,
           "center": [
             -79.5,
             38
@@ -364,7 +344,15 @@
         },
         {
           "regionMix": 1,
-          "scale": 11284,
+          "scale": 11004,
+          "center": [
+            -79.5,
+            38
+          ]
+        },
+        {
+          "regionMix": 1,
+          "scale": 11273,
           "center": [
             -79.5,
             38

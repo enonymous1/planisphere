@@ -248,6 +248,61 @@ describe("region locality labels", () => {
     expect(placed.map((p) => p.text)).toContain("Tiny");
   });
 
+  it("within-bounds tier: label fits projected bounds around centroid", () => {
+    // project() maps 1 degree = 10px. Bounds 12 degrees wide = 120px
+    // room; "Fits" at 10.5px measures ~22px. Bounds 1 degree wide
+    // gives 10px room: same name cannot fit within bounds.
+    const wide = {
+      slug: "fits-county",
+      name: "Fits County",
+      centroid: [0, 0] as const,
+      area: 0.000001,
+      bounds: [[-6, -2], [6, 2]] as const,
+    };
+    const narrow = {
+      slug: "spills-county",
+      name: "Spills County",
+      centroid: [20, 0] as const,
+      area: 0.000001,
+      bounds: [[19.5, -2], [20.5, 2]] as const,
+    };
+    const candidates = regionLabelCandidates([wide, narrow], project, options);
+    const fits = candidates.find((c) => c.text === "Fits");
+    expect(fits?.tier).toBe("within");
+    expect(fits!.priority).toBeGreaterThan(1e6);
+    // Spills is neither within bounds nor footprint/floor eligible.
+    expect(candidates.find((c) => c.text === "Spills")).toBeUndefined();
+  });
+
+  it("within-bounds label is never suppressed by an overflow label", () => {
+    const within = {
+      slug: "fits-county",
+      name: "Fits County",
+      centroid: [0, 0] as const,
+      area: 0.000001,
+      bounds: [[-6, -2], [6, 2]] as const,
+    };
+    // Huge area (overflow tier, top area priority) at nearly the
+    // same spot, but bounds too narrow for its name.
+    const overflow = {
+      slug: "huge-county",
+      name: "Huge County",
+      centroid: [0.5, 0] as const,
+      area: 0.001,
+      bounds: [[0, -2], [1, 2]] as const,
+    };
+    const candidates = regionLabelCandidates([overflow, within], project, options);
+    expect(candidates.find((c) => c.text === "Huge")?.tier).toBe("overflow");
+    const placed = placeLabels(candidates, measure);
+    expect(placed.map((p) => p.text)).toContain("Fits");
+    expect(placed.map((p) => p.text)).not.toContain("Huge");
+  });
+
+  it("font never shrinks below 10px to force a fit", () => {
+    const candidates = regionLabelCandidates(regions, project, { ...options, fontSize: 7 });
+    for (const candidate of candidates) expect(candidate.fontSize).toBe(10);
+  });
+
   it("right-anchored labels collide on their true box", () => {
     const placed = placeLabels(
       [

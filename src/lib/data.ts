@@ -1,8 +1,9 @@
-import { geoArea, geoCentroid } from "d3-geo";
+import { geoArea, geoBounds, geoCentroid } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { DatasetDescriptor } from "./datasets";
 import type {
+  RegionContextDescriptor,
   RegionDatasetDescriptor,
   RegionOverlayDescriptor,
   RegionPackDescriptor,
@@ -13,6 +14,7 @@ import type {
   DatasetFile,
   DatasetRow,
   Region,
+  RegionContextFile,
   RegionDatasetFile,
   RegionGeometryFile,
   RegionOverlayFile,
@@ -130,6 +132,7 @@ export function joinRegions(
       datum: byId.get(feature.properties.id) ?? null,
       centroid: [centroid[0], centroid[1]],
       area: geoArea(feature),
+      bounds: geoBounds(feature),
     };
   });
 }
@@ -165,6 +168,38 @@ export function validateRegionJoin(
     if (!valueIds.has(id) && !noDataIds.has(id)) {
       problems.push(`geometry ${id} has neither value nor explicit no-data`);
     }
+  }
+  return problems;
+}
+
+export async function fetchRegionContext(
+  descriptor: RegionContextDescriptor,
+): Promise<RegionContextFile> {
+  const res = await fetch(dataUrl(`regions/${descriptor.file}`));
+  if (!res.ok) throw new Error(`${descriptor.file}: HTTP ${res.status}`);
+  return (await res.json()) as RegionContextFile;
+}
+
+/**
+ * Validate a committed context file: features unique with id/name and
+ * polygon geometry, metadata count honest. The build script enforces
+ * this (plus expected-feature and winding checks) at data-prep time;
+ * this guards the committed file.
+ */
+export function validateRegionContext(context: RegionContextFile): string[] {
+  const problems: string[] = [];
+  const ids = new Set<string>();
+  for (const feature of context.features) {
+    const { id, name } = feature.properties;
+    if (!id || !name) problems.push("context feature missing id/name");
+    if (ids.has(id)) problems.push(`duplicate context id ${id}`);
+    ids.add(id);
+    if (feature.geometry.type !== "Polygon" && feature.geometry.type !== "MultiPolygon") {
+      problems.push(`context ${id} is not a polygon geometry`);
+    }
+  }
+  if (context.metadata.featureCount !== context.features.length) {
+    problems.push("metadata featureCount does not match features");
   }
   return problems;
 }

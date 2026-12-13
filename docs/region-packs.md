@@ -51,7 +51,16 @@ a descriptor entry, not engine surgery.
    shield onto its route, failing loud past ~0.05 degrees; the
    runtime draws lines above fills and below labels/stars, shields
    collision-arbitrated below locality labels, tier 1 at fit zoom,
-   tiers 2/3 as the view zooms in).
+   tiers 2/3 as the view zooms in) and `context` (muted
+   neighboring-area polygons behind the pack: a GeoJSON extract of
+   Polygon/MultiPolygon features with id/name properties, a
+   `context` entry in `pack.config.json` with metadata/license and
+   an `expected` id list the builder validates fail-loud, and a
+   descriptor entry with file, curated label anchors
+   `{name, lon, lat}`, and source. Context renders below fills,
+   overlays clip to context + pack, labels are muted and
+   collision-arbitrated below locality labels; never data, never
+   picked).
    Legend, detail card, data table, search, breadcrumb, deep links
    (`?region=<pack>&locality=<slug>&rdata=<dataset>`), and the
    drill affordance on the parent country pick it up from the
@@ -82,9 +91,18 @@ a descriptor entry, not engine surgery.
   an interstate overlay — Census TIGER/Line 2025 primary roads
   (public domain), interstates only, clipped to Virginia plus a
   small margin, 19 routes / 28 shields. Locality labels are
-  footprint-aware (name fits the locality's on-screen footprint, or
-  the old area floor at phone fit zoom), so fit zoom labels ~29
-  localities on desktop instead of the nine largest counties.
+  bounds-aware (v0.3.2): a locality whose measured name fits
+  within its projected bounds around its centroid at >=10px is
+  guaranteed a label first (factor 1.0, no overflow allowance —
+  the bounds rectangle already grants slack); the v0.3.1 footprint
+  rule then fills collision-free space. Fit zoom labels 82/133
+  localities at 1440x900 and 92/133 at 1920x1080 (was 29/49),
+  6 at 390x844 (was 4).
   Drill-in/out follows a camera path: home centered on the parent
   country first if needed, then pan the geographic center to the
   pack while zooming (reverse on exit).
+- Context (v0.3.2): neighboring states MD/WV/KY/TN/NC + DC from
+  Census cartographic boundary files 2025 (`cb_2025_us_state_500k`,
+  public domain), muted below the lowest choropleth bin in both
+  themes, state-name labels (DC omitted — its star labels it),
+  interstates clipped to context + Virginia.

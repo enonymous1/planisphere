@@ -94,6 +94,25 @@ export interface RegionOverlayDescriptor {
   };
 }
 
+/**
+ * Neighboring-area context layer (v0.3.2): muted polygons around the
+ * pack (e.g. bordering states) so the pack does not float in blank
+ * background and overlay lines have somewhere to run. Lazy geometry
+ * built from a committed extract; label anchors are curated lon/lat
+ * inside each context area. Orientation only — never selectable,
+ * never in search/table, carries no data value.
+ */
+export interface RegionContextDescriptor {
+  /** Same-origin file under public/data/regions/. */
+  file: string;
+  labels: readonly { name: string; lon: number; lat: number }[];
+  source: {
+    name: string;
+    license: string;
+    url: string;
+  };
+}
+
 export interface RegionPackDescriptor {
   id: RegionPackId;
   label: string;
@@ -113,6 +132,7 @@ export interface RegionPackDescriptor {
   };
   markers?: readonly RegionMarkerDescriptor[];
   overlays?: readonly RegionOverlayDescriptor[];
+  context?: RegionContextDescriptor;
   datasets: readonly RegionDatasetDescriptor[];
   defaultDatasetId: RegionDatasetId;
 }
@@ -160,6 +180,24 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
         },
       },
     ],
+    context: {
+      file: "virginia-context.json",
+      // Curated anchors inside each neighboring state, placed to be
+      // visible in the pack fit framing; DC is omitted (its star
+      // marker already labels it).
+      labels: [
+        { name: "MARYLAND", lon: -76.85, lat: 39.05 },
+        { name: "WEST VIRGINIA", lon: -80.7, lat: 38.75 },
+        { name: "KENTUCKY", lon: -82.9, lat: 37.85 },
+        { name: "TENNESSEE", lon: -81.9, lat: 36.2 },
+        { name: "NORTH CAROLINA", lon: -78.2, lat: 35.95 },
+      ],
+      source: {
+        name: "U.S. Census Bureau Cartographic Boundary Files 2025 (cb_2025_us_state_500k)",
+        license: "Public domain (Census Bureau); acknowledgment requested",
+        url: "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_state_500k.zip",
+      },
+    },
     datasets: [
       {
         id: "sales-tax",

@@ -34,6 +34,7 @@ import type {
   LonLat,
   Quaternion,
   Region,
+  RegionContextFile,
   RegionOverlayFile,
   ResolvedTheme,
   Stage,
@@ -132,6 +133,9 @@ interface Palette {
   shieldBorder: string;
   shieldText: string;
   marker: string;
+  contextFill: string;
+  contextBorder: string;
+  contextLabel: string;
 }
 
 const PALETTES: Record<ResolvedTheme, Palette> = {
@@ -152,6 +156,9 @@ const PALETTES: Record<ResolvedTheme, Palette> = {
     shieldBorder: "rgba(255,255,255,0.55)",
     shieldText: "#ffffff",
     marker: "#f5b544",
+    contextFill: "#0e1319",
+    contextBorder: "rgba(255,255,255,0.16)",
+    contextLabel: "#7d8896",
   },
   light: {
     background: "#ffffff",
@@ -170,6 +177,9 @@ const PALETTES: Record<ResolvedTheme, Palette> = {
     shieldBorder: "rgba(0,0,0,0.5)",
     shieldText: "#111111",
     marker: "#b45309",
+    contextFill: "#f4f5f7",
+    contextBorder: "rgba(0,0,0,0.14)",
+    contextLabel: "#8a939e",
   },
 };
 
@@ -224,6 +234,7 @@ export class GlobeEngine {
   private regions: Region[] = [];
   private regionDataset: RegionDatasetDescriptor | null = null;
   private regionOverlays: RegionOverlayFile[] = [];
+  private regionContext: RegionContextFile | null = null;
   private regionZoom = 1;
   private regionUnitBounds: [[number, number], [number, number]] | null = null;
   private selectedLocalitySlug: string | null = null;
@@ -237,6 +248,7 @@ export class GlobeEngine {
   private lastLabelCounts = { continent: 0, country: 0 };
   private lastMarkerCount = 0;
   private lastShieldCount = 0;
+  private lastRegionLabelTiers = { within: 0, overflow: 0 };
 
   private pointers = new Map<number, { x: number; y: number }>();
   private dragStart: { x: number; y: number; time: number; moved: boolean } | null = null;
@@ -336,6 +348,8 @@ export class GlobeEngine {
     regionCount: number;
     markerCount: number;
     shieldCount: number;
+    contextCount: number;
+    regionLabelTiers: { within: number; overflow: number };
     /** Geographic center of the current camera (region layer when drilled). */
     viewCenter: [number, number] | null;
   } {
@@ -357,6 +371,8 @@ export class GlobeEngine {
       regionCount: this.regions.length,
       markerCount: this.lastMarkerCount,
       shieldCount: this.lastShieldCount,
+      contextCount: this.regionContext?.features.length ?? 0,
+      regionLabelTiers: { ...this.lastRegionLabelTiers },
       viewCenter: this.viewCenter(),
     };
   }
@@ -610,6 +626,7 @@ export class GlobeEngine {
     localitySlug: string | null = null,
     instant = false,
     overlays: RegionOverlayFile[] = [],
+    context: RegionContextFile | null = null,
   ): void {
     this.finishTween();
     const fromCenter = this.viewCenter();
@@ -619,6 +636,7 @@ export class GlobeEngine {
     this.regions = regions;
     this.regionDataset = descriptor;
     this.regionOverlays = overlays;
+    this.regionContext = context;
     this.regionUnitBounds = this.computeRegionUnitBounds();
     this.selectedLocalitySlug = localitySlug;
     this.setStage("region");
@@ -1323,6 +1341,21 @@ export class GlobeEngine {
       ? Math.min(1, (performance.now() - this.colorTransition.start) / COLOR_TRANSITION_MS)
       : 1;
     ctx.globalAlpha = alpha;
+    // Neighboring-area context (v0.3.2): muted polygons below every
+    // data layer. Fill sits visually below the lowest choropleth bin
+    // in both themes (dark #0e1319 vs bin #16202a; light #f4f5f7 vs
+    // bin #eef1f4) so context never reads as a data value.
+    if (this.regionContext) {
+      ctx.fillStyle = palette.contextFill;
+      ctx.strokeStyle = palette.contextBorder;
+      ctx.lineWidth = 0.8;
+      for (const feature of this.regionContext.features) {
+        ctx.beginPath();
+        path(feature);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
     ctx.strokeStyle = palette.border;
     ctx.lineWidth = 0.55;
     for (const region of this.regions) {
@@ -1371,6 +1404,15 @@ export class GlobeEngine {
     // below outlines/labels/stars. Casing pass then road pass, width
     // by zoom tier. Picking never sees them (pickRegion is geometry).
     const effectiveZoom = this.view.regionScale / Math.max(1e-9, this.regionFitScale());
+    // Clip roads to the drawn geography (context + pack) so corridors
+    // end at the context edge instead of wandering into background.
+    ctx.save();
+    ctx.beginPath();
+    if (this.regionContext) {
+      for (const feature of this.regionContext.features) path(feature);
+    }
+    for (const region of this.regions) path(region.feature);
+    ctx.clip();
     for (const overlay of this.regionOverlays) {
       const roadWidth = effectiveZoom >= 4 ? 2.4 : effectiveZoom >= 2 ? 1.6 : 1.1;
       for (const [style, width] of [
@@ -1395,6 +1437,8 @@ export class GlobeEngine {
         ctx.stroke();
       }
     }
+    ctx.restore();
+    ctx.globalAlpha = alpha;
     outline(this.hoverLocalitySlug, palette.hover, 1.2);
     outline(this.selectedLocalitySlug, palette.selected, 2);
 
@@ -1452,6 +1496,27 @@ export class GlobeEngine {
       });
     }
 
+    // Context area names: muted, letter-spaced, priority below
+    // locality labels and shields. Phone fit view skips them (the
+    // anchors sit near the frame edges there); zooming in shows them.
+    for (const label of this.regionPack?.context?.labels ?? []) {
+      if (this.width < 560 && effectiveZoom < 1.4) continue;
+      const point = projection([label.lon, label.lat]);
+      if (!point) continue;
+      if (point[0] < 0 || point[0] > this.width) continue;
+      if (point[1] < 0 || point[1] > this.height) continue;
+      candidates.push({
+        text: spaced(label.name),
+        x: point[0],
+        y: point[1],
+        priority: 1e-6,
+        fontSize: 11,
+        alpha,
+        weight: 600,
+        kind: "context",
+      });
+    }
+
     // Route shields by tier: primaries at fit zoom, auxiliaries as
     // the view zooms in. Priority sits below locality labels.
     for (const overlay of this.regionOverlays) {
@@ -1483,6 +1548,7 @@ export class GlobeEngine {
     let localityCount = 0;
     let markerCount = 0;
     let shieldCount = 0;
+    const tierCounts = { within: 0, overflow: 0 };
     for (const label of placed) {
       ctx.font = `${label.weight ?? 500} ${label.fontSize}px system-ui, sans-serif`;
       ctx.globalAlpha = alpha * 0.95;
@@ -1503,12 +1569,15 @@ export class GlobeEngine {
         continue;
       }
       if (label.kind === "marker") markerCount += 1;
-      else localityCount += 1;
+      else if (label.kind === "locality") {
+        localityCount += 1;
+        if (label.tier) tierCounts[label.tier] += 1;
+      }
       ctx.textAlign = label.anchor === "left" || label.anchor === "right" ? label.anchor : "center";
       ctx.lineWidth = 3.5;
       ctx.strokeStyle = palette.labelHalo;
       ctx.strokeText(label.text, label.x, label.y);
-      ctx.fillStyle = palette.label;
+      ctx.fillStyle = label.kind === "context" ? palette.contextLabel : palette.label;
       ctx.fillText(label.text, label.x, label.y);
     }
     // Stars above labels so the glyph is never buried.
@@ -1528,6 +1597,7 @@ export class GlobeEngine {
     this.lastLabelCounts = { continent: 0, country: localityCount };
     this.lastMarkerCount = markerCount;
     this.lastShieldCount = shieldCount;
+    this.lastRegionLabelTiers = tierCounts;
   }
 
   private renderLabels(projection: GeoProjection, palette: Palette): void {

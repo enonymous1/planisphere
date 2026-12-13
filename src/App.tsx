@@ -12,6 +12,7 @@ import {
   fetchGeometry,
   fetchRegionDataset,
   fetchRegionGeometry,
+  fetchRegionContext,
   fetchRegionOverlay,
   joinCountries,
   joinRegions,
@@ -35,6 +36,7 @@ import type {
   Region,
   RegionDatasetFile,
   RegionGeometryFile,
+  RegionContextFile,
   RegionOverlayFile,
   Stage,
   ThemeMode,
@@ -91,6 +93,7 @@ export function App() {
   const regionGeometryRef = useRef(new Map<string, RegionGeometryFile>());
   const regionDatasetFilesRef = useRef(new Map<string, RegionDatasetFile>());
   const regionOverlaysRef = useRef(new Map<string, RegionOverlayFile[]>());
+  const regionContextRef = useRef(new Map<string, RegionContextFile | null>());
   const descriptor = datasetById(state.datasetId);
   const activePack = regionPackById(state.regionId);
   const regionDescriptor = activePack
@@ -157,12 +160,18 @@ export function App() {
         );
         regionOverlaysRef.current.set(pack.id, overlays);
       }
+      let context = regionContextRef.current.get(pack.id);
+      if (context === undefined) {
+        context = pack.context ? await fetchRegionContext(pack.context) : null;
+        regionContextRef.current.set(pack.id, context);
+      }
       return {
         geometry,
         file,
         descriptor: descriptorForPack,
         joined: joinRegions(geometry, file),
         overlays,
+        context,
       };
     },
     [],
@@ -189,6 +198,7 @@ export function App() {
           localitySlug,
           instant,
           loaded.overlays,
+          loaded.context,
         );
       } catch (error: unknown) {
         setLoadError(error instanceof Error ? error.message : "Failed to load region pack");
@@ -456,8 +466,11 @@ export function App() {
           .map((m) => (m.kind === "capital" ? `${m.name}, the capital` : m.name))
           .join(" and ")} for orientation.`
       : "";
+  const contextNote = activePack?.context
+    ? " Neighboring areas are shown muted for context and carry no data."
+    : "";
   const canvasLabel = inRegion && activePack && regionDescriptor
-    ? `${activePack.label} locality map of ${regionDescriptor.title.toLowerCase()}, ${regionDescriptor.year}. Arrow keys pan, plus and minus zoom, Escape returns to the world map. Use the locality search or data table for exact values.${markerNote}`
+    ? `${activePack.label} locality map of ${regionDescriptor.title.toLowerCase()}, ${regionDescriptor.year}. Arrow keys pan, plus and minus zoom, Escape returns to the world map. Use the locality search or data table for exact values.${markerNote}${contextNote}`
     : state.stage === "idle"
       ? `Globe of the Earth showing ${descriptor.title.toLowerCase()} when expanded. Drag or use arrow keys to rotate it, press R to reset the view, press Enter to expand it, then unroll it into a flat map.`
       : state.stage === "globe"

@@ -11,6 +11,9 @@
  * fail the build — and emits same-origin lazy files:
  *   public/data/regions/<pack>-geometry.json
  *   public/data/regions/<pack>-<dataset>.json
+ *   public/data/regions/<pack>-context.json    (optional neighboring-
+ *     area context polygons: GeoJSON Polygon/MultiPolygon features
+ *     with id/name properties, validated against an expected list)
  *   public/data/regions/<pack>-<overlay>.json  (optional line overlays:
  *     GeoJSON LineString/MultiLineString features with a route property
  *     plus curated shield anchors in pack.config.json, snapped onto
@@ -219,6 +222,60 @@ export function buildOverlay(config, overlay, geojson) {
   };
 }
 
+/** Validate + normalize one context extract. Pure; unit-tested. */
+export function buildContext(config, context, geojson) {
+  if (!Array.isArray(geojson.features)) fail(`${config.id}/context: no features array`);
+  const idProperty = context.idProperty ?? "id";
+  const nameProperty = context.nameProperty ?? "name";
+  const seen = new Set();
+  const features = geojson.features.map((feature) => {
+    const id = String(feature.properties?.[idProperty] ?? "");
+    const name = String(feature.properties?.[nameProperty] ?? "");
+    if (!id || !name) fail(`${config.id}/context: feature missing ${idProperty}/${nameProperty}`);
+    if (seen.has(id)) fail(`${config.id}/context: duplicate context id ${id}`);
+    seen.add(id);
+    const geometry = feature.geometry ?? {};
+    if (geometry.type !== "Polygon" && geometry.type !== "MultiPolygon") {
+      fail(`${config.id}/context: ${id} (${name}) is not a polygon geometry`);
+    }
+    const checkCoords = (value) => {
+      if (typeof value === "number") return;
+      if (!Array.isArray(value) || value.length === 0) {
+        fail(`${config.id}/context: ${id} (${name}) has empty coordinates`);
+      }
+      if (typeof value[0] === "number") {
+        const [lon, lat] = value;
+        if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) {
+          fail(`${config.id}/context: ${id} (${name}) coordinate out of range`);
+        }
+        return;
+      }
+      value.forEach(checkCoords);
+    };
+    checkCoords(geometry.coordinates);
+    const normalized = normalizeWinding(geometry);
+    return {
+      type: "Feature",
+      properties: { id, name },
+      geometry: { type: normalized.type, coordinates: roundCoords(normalized.coordinates) },
+    };
+  });
+  for (const expected of context.expected ?? []) {
+    if (!seen.has(String(expected))) {
+      fail(`${config.id}/context: expected context feature ${expected} missing`);
+    }
+  }
+  if (context.expected && seen.size !== context.expected.length) {
+    fail(`${config.id}/context: ${seen.size} features, expected ${context.expected.length}`);
+  }
+  features.sort((a, b) => a.properties.name.localeCompare(b.properties.name));
+  return {
+    metadata: { pack: config.id, ...context.metadata, featureCount: features.length },
+    type: "FeatureCollection",
+    features,
+  };
+}
+
 function buildPack(dirName) {
   const dir = join(PACKS_DIR, dirName);
   const config = JSON.parse(readFileSync(join(dir, "pack.config.json"), "utf8"));
@@ -324,6 +381,16 @@ function buildPack(dirName) {
     );
   }
   console.log(`OK ${config.id} geometry: ${features.length} regions`);
+
+  if (config.context) {
+    const geojson = JSON.parse(readFileSync(join(dir, config.context.file), "utf8"));
+    const payload = buildContext(config, config.context, geojson);
+    writeFileSync(
+      join(OUT_DIR, `${config.id}-context.json`),
+      JSON.stringify(payload) + "\n",
+    );
+    console.log(`OK ${config.id}/context: ${payload.features.length} context polygons`);
+  }
 
   for (const overlay of config.overlays ?? []) {
     const geojson = JSON.parse(readFileSync(join(dir, overlay.file), "utf8"));

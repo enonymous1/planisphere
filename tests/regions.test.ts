@@ -1,14 +1,20 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, sep } from "node:path";
 import { describe, expect, it } from "vitest";
-import { joinRegions, validateRegionJoin, validateRegionOverlay } from "../src/lib/data";
+import {
+  joinRegions,
+  validateRegionContext,
+  validateRegionJoin,
+  validateRegionOverlay,
+} from "../src/lib/data";
 import {
   REGION_PACKS,
   regionDatasetById,
   regionPackForCountry,
 } from "../src/lib/regions";
-import { binColorFor, valueBin } from "../src/lib/scale";
+import { binColorFor, RAMPS, relativeLuminance, valueBin } from "../src/lib/scale";
 import type {
+  RegionContextFile,
   RegionDatasetFile,
   RegionGeometryFile,
   RegionOverlayFile,
@@ -243,5 +249,113 @@ describe("region markers and interstate overlay", () => {
     ).toThrow();
     const snapped = builder.nearestOnLines([[[-77.5, 38.2], [-77.3, 38.4]]], [-77.4, 38.3]);
     expect(snapped.distance).toBeLessThan(0.01);
+  });
+});
+
+describe("neighboring-state context layer", () => {
+  const pack = REGION_PACKS[0]!;
+
+  it("descriptor carries context file, labels, and Census source", () => {
+    expect(pack.context?.file).toBe("virginia-context.json");
+    expect(pack.context?.labels.map((l) => l.name)).toEqual([
+      "MARYLAND",
+      "WEST VIRGINIA",
+      "KENTUCKY",
+      "TENNESSEE",
+      "NORTH CAROLINA",
+    ]);
+    for (const label of pack.context!.labels) {
+      expect(Number.isFinite(label.lon)).toBe(true);
+      expect(Number.isFinite(label.lat)).toBe(true);
+    }
+    expect(pack.context?.source.name).toContain("cb_2025_us_state_500k");
+    expect(pack.context?.source.license).toContain("Public domain");
+  });
+
+  it("committed context validates: six neighbors, metadata honest", () => {
+    const context = JSON.parse(
+      readFileSync(join(ROOT, "public/data/regions", pack.context!.file), "utf8"),
+    ) as RegionContextFile;
+    expect(validateRegionContext(context)).toEqual([]);
+    expect(context.features.map((f) => f.properties.id).sort()).toEqual([
+      "11",
+      "21",
+      "24",
+      "37",
+      "47",
+      "54",
+    ]);
+    expect(context.metadata.pack).toBe(pack.id);
+    expect(context.metadata.license).toContain("Public domain");
+    // Context is orientation only: no slug/value keys to pick or join.
+    for (const feature of context.features) {
+      expect(Object.keys(feature.properties).sort()).toEqual(["id", "name"]);
+    }
+  });
+
+  it("context fill sits visually below the lowest choropleth bin", () => {
+    // Palette values in GlobeEngine; dark context darker than the
+    // lowest dark bin, light context paler than the lowest light bin.
+    expect(relativeLuminance("#0e1319")).toBeLessThan(relativeLuminance(RAMPS.dark[0]!));
+    expect(relativeLuminance("#f4f5f7")).toBeGreaterThan(relativeLuminance(RAMPS.light[0]!));
+    // And still distinguishable from the page background.
+    expect(relativeLuminance("#0e1319")).toBeGreaterThan(relativeLuminance("#000000"));
+    expect(relativeLuminance("#f4f5f7")).toBeLessThan(relativeLuminance("#ffffff"));
+  });
+
+  it("builder context validation fails loud on drift", async () => {
+    // @ts-expect-error plain .mjs build script, no type declarations
+    const builder = await import("../scripts/build-region-packs.mjs");
+    const config = { id: "test-pack" };
+    const context = {
+      idProperty: "geoid",
+      nameProperty: "name",
+      expected: ["24"],
+      metadata: { title: "t", source: "s", sourceUrl: "u", license: "l", note: "n" },
+    };
+    const square = [
+      [-77, 38],
+      [-76, 38],
+      [-76, 39],
+      [-77, 39],
+      [-77, 38],
+    ];
+    const geojson = {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: { geoid: "24", name: "Maryland" },
+          geometry: { type: "Polygon", coordinates: [square] },
+        },
+      ],
+    };
+    const built = builder.buildContext(config, context, geojson);
+    expect(built.features).toHaveLength(1);
+    expect(built.metadata.featureCount).toBe(1);
+    // Missing expected feature fails.
+    expect(() =>
+      builder.buildContext(config, { ...context, expected: ["24", "54"] }, geojson),
+    ).toThrow();
+    // Duplicate id fails.
+    expect(() =>
+      builder.buildContext(config, context, {
+        ...geojson,
+        features: [...geojson.features, ...geojson.features],
+      }),
+    ).toThrow();
+    // Non-polygon fails.
+    expect(() =>
+      builder.buildContext(config, context, {
+        type: "FeatureCollection",
+        features: [
+          {
+            type: "Feature",
+            properties: { geoid: "24", name: "Maryland" },
+            geometry: { type: "LineString", coordinates: [[-77, 38], [-76, 39]] },
+          },
+        ],
+      }),
+    ).toThrow();
   });
 });

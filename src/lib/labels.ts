@@ -18,7 +18,9 @@ export interface LabelCandidate {
   /** Canvas font weight; default 500. */
   weight?: number;
   /** Region-view label class, for draw style and counts. */
-  kind?: "locality" | "marker" | "shield";
+  kind?: "locality" | "marker" | "shield" | "context";
+  /** Locality fit tier: label inside locality bounds, or overflow fill. */
+  tier?: "within" | "overflow";
 }
 
 export interface PlacedLabel extends LabelCandidate {
@@ -163,25 +165,36 @@ export interface RegionLabelInput {
   centroid: readonly [number, number];
   /** Spherical area in steradians; priority and footprint estimate. */
   area: number;
+  /** Geographic bounds [[west, south], [east, north]], when known. */
+  bounds?: readonly [readonly [number, number], readonly [number, number]];
 }
 
 /**
  * Locality-label candidates for a drill-down region pack, as a pure
  * function so the eligibility rules are unit-testable without a canvas.
  *
- * v0.3.0 used an area floor alone, which at fit zoom admitted only the
- * nine largest localities — most of the pack sat blank even
- * though its counties were 60-100px wide on desktop. Eligibility is
- * now footprint-aware: a locality earns a candidate when its shortened
- * name roughly fits its on-screen footprint (equivalent-square side
- * sqrt(area) * scale, factor 0.6 of cartographic overflow), OR when it
- * clears the old zoom-tier area floor. The floor is the mobile safety
- * net: at phone fit zoom the footprint test alone admits almost
- * nothing (labels stay 10.5px while the map shrinks), so the floor
- * keeps the largest localities labeled there exactly as before, and
- * the footprint term takes over as the viewport or zoom grows.
- * Selected/hovered localities are always candidates at top priority.
- * Collision suppression happens afterwards in placeLabels.
+ * Two tiers (v0.3.2, Justin: every locality whose name fits within
+ * its bounds and stays readable should be labeled at fit view):
+ *
+ * 1. Within-bounds tier — guaranteed first. The label, measured at
+ *    the chosen font (never shrunk below 10px to force a fit), must
+ *    fit inside the locality's projected bounds around its centroid:
+ *    measured width <= twice the smaller centroid-to-edge distance
+ *    horizontally, font height likewise vertically. Factor 1.0, no
+ *    overflow allowance: bounds are a rectangle around an irregular
+ *    polygon, so the rectangle already grants slack the polygon does
+ *    not have; any further factor would spill labels into neighbors.
+ * 2. Overflow tier — the v0.3.1 footprint rule fills remaining space:
+ *    name roughly fits the on-screen footprint (equivalent-square
+ *    side sqrt(area) * scale, factor 0.6), OR clears the zoom-tier
+ *    area floor (the phone-fit safety net that keeps the largest
+ *    localities labeled when the map shrinks but labels stay 10.5px).
+ *
+ * Priority encodes the guarantee: forced (selected/hover) > markers
+ * (engine-side) > within-bounds > overflow, area order inside each
+ * tier — so collision arbitration in placeLabels can never suppress
+ * a within-bounds label in favor of an overflow one. Density stays
+ * at least v0.3.1 level because tier 2 is exactly the old rule.
  */
 export function regionLabelCandidates(
   regions: readonly RegionLabelInput[],
@@ -196,7 +209,8 @@ export function regionLabelCandidates(
     forcedSlugs?: ReadonlySet<string>;
   },
 ): LabelCandidate[] {
-  const { scale, zoom, fontSize, alpha, measure, viewport } = options;
+  const { scale, zoom, alpha, measure, viewport } = options;
+  const fontSize = Math.max(10, options.fontSize);
   const minArea = zoom >= 4 ? 0.000002 : zoom >= 2 ? 0.00001 : 0.00004;
   const candidates: LabelCandidate[] = [];
   for (const region of regions) {
@@ -206,8 +220,25 @@ export function regionLabelCandidates(
     if (point[1] < -20 || point[1] > viewport.height + 20) continue;
     const text = region.name.replace(/ (County|City)$/, "");
     const forced = options.forcedSlugs?.has(region.slug) ?? false;
-    if (!forced && region.area < minArea) {
-      const width = measure(text, fontSize);
+    const width = measure(text, fontSize);
+    let within = false;
+    if (region.bounds) {
+      const [[west, south], [east, north]] = region.bounds;
+      const corners = [
+        project([west, south]),
+        project([east, south]),
+        project([west, north]),
+        project([east, north]),
+      ];
+      if (corners.every((c) => c != null)) {
+        const xs = corners.map((c) => c![0]);
+        const ys = corners.map((c) => c![1]);
+        const roomX = 2 * Math.min(point[0] - Math.min(...xs), Math.max(...xs) - point[0]);
+        const roomY = 2 * Math.min(point[1] - Math.min(...ys), Math.max(...ys) - point[1]);
+        within = width <= roomX && fontSize <= roomY;
+      }
+    }
+    if (!forced && !within && region.area < minArea) {
       const footprint = 0.6 * Math.sqrt(region.area) * scale;
       if (width > footprint) continue;
     }
@@ -215,11 +246,10 @@ export function regionLabelCandidates(
       text,
       x: point[0],
       y: point[1],
-      // Forced labels outrank markers and every locality; area order
-      // is preserved among the rest.
-      priority: forced ? 1e9 + region.area : region.area,
+      priority: forced ? 1e9 + region.area : within ? 1e6 + region.area : region.area,
       fontSize,
       alpha,
+      tier: within ? "within" : "overflow",
     });
   }
   return candidates;

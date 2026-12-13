@@ -1,4 +1,24 @@
 {
+ "context": {
+  "expected": [
+   "11",
+   "21",
+   "24",
+   "37",
+   "47",
+   "54"
+  ],
+  "file": "context.geojson",
+  "idProperty": "geoid",
+  "metadata": {
+   "license": "Public domain (Census Bureau); acknowledgment requested",
+   "note": "Neighboring states (MD, WV, KY, TN, NC) plus District of Columbia, muted context only; no data value. Douglas-Peucker simplified at 0.0025 degrees, coordinates rounded to 4 decimals. Retrieved 2026-12-13; upstream zip sha256 9cbfe171dad1555e11770c981d8f4db9e687a65c86f5bdae684eeb487e2e9b80.",
+   "source": "U.S. Census Bureau Cartographic Boundary Files 2025 (cb_2025_us_state_500k, 1:500,000, shoreline-clipped)",
+   "sourceUrl": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_state_500k.zip",
+   "title": "Neighboring states (context)"
+  },
+  "nameProperty": "name"
+ },
  "datasets": [
   {
    "contextColumns": [
