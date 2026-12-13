@@ -8,10 +8,13 @@
  * or a system Chrome), and writes:
  *   screenshots/desktop-{dark,light}.png   idle globe, 1440x900
  *   screenshots/mobile-{dark,light}.png    idle globe, 390x844
+ *   screenshots/desktop-globe-dark.png     expanded colored globe
  *   screenshots/desktop-flat-dark.png      unrolled choropleth + detail
+ *   screenshots/desktop-flat-gdp-dark.png  GDP dataset, unrolled
  *   screenshots/transition-mid.png         mid-unroll frame
- *   screenshots/manifest.json              shots, commit, axe results,
- *                                          transition samples
+ *   screenshots/manifest.json              shots (with label counts),
+ *                                          commit, axe results,
+ *                                          transition samples, checks
  *
  * Axe runs on idle and flat views in both themes and FAILS the script
  * on any violation. The unroll transition is sampled through
@@ -163,6 +166,7 @@ async function main() {
     shots: [],
     axe: [],
     transition: null,
+    checks: {},
   };
   let failures = 0;
 
@@ -173,11 +177,25 @@ async function main() {
       { name: "mobile-dark", width: 390, height: 844, scheme: "dark", url: base },
       { name: "mobile-light", width: 390, height: 844, scheme: "light", url: base },
       {
+        name: "desktop-globe-dark",
+        width: 1440,
+        height: 900,
+        scheme: "dark",
+        url: `${base}?view=globe&country=840`,
+      },
+      {
         name: "desktop-flat-dark",
         width: 1440,
         height: 900,
         scheme: "dark",
         url: `${base}?view=flat&country=840`,
+      },
+      {
+        name: "desktop-flat-gdp-dark",
+        width: 1440,
+        height: 900,
+        scheme: "dark",
+        url: `${base}?data=gdp&view=flat&country=840`,
       },
     ];
     for (const spec of shotSpecs) {
@@ -199,8 +217,21 @@ async function main() {
       }
       const file = `screenshots/${spec.name}.png`;
       await page.screenshot({ path: join(ROOT, file) });
-      manifest.shots.push({ file, width: spec.width, height: spec.height, theme: spec.scheme });
-      console.log(`shot ${file}`);
+      const snapshot = await page.evaluate(() => window.planisphere.getSnapshot());
+      manifest.shots.push({
+        file,
+        width: spec.width,
+        height: spec.height,
+        theme: spec.scheme,
+        stage: snapshot.stage,
+        datasetId: snapshot.datasetId,
+        colorMix: snapshot.colorMix,
+        labelCounts: snapshot.labelCounts,
+      });
+      console.log(
+        `shot ${file} stage=${snapshot.stage} data=${snapshot.datasetId} ` +
+          `labels continent=${snapshot.labelCounts.continent} country=${snapshot.labelCounts.country}`,
+      );
       if (spec.name.startsWith("desktop")) {
         failures += await runAxe(page, spec.name, manifest.axe);
       }
@@ -251,6 +282,69 @@ async function main() {
       { timeout: 5000 },
     );
     console.log("roll-up returned morph to 0");
+
+    // Idle drag rotates in place without expanding (v0.2.0).
+    await page.getByRole("button", { name: "Collapse" }).click();
+    await page.waitForFunction(
+      () => window.planisphere.getSnapshot().stage === "idle",
+      null,
+      { timeout: 5000 },
+    );
+    await page.waitForTimeout(1100);
+    const beforeDrag = await page.evaluate(() => window.planisphere.getSnapshot());
+    await page.mouse.move(720, 450);
+    await page.mouse.down();
+    await page.mouse.move(800, 410, { steps: 12 });
+    await page.mouse.up();
+    await page.waitForTimeout(150);
+    const afterDrag = await page.evaluate(() => window.planisphere.getSnapshot());
+    manifest.checks.idleDrag = {
+      stageBefore: beforeDrag.stage,
+      stageAfter: afterDrag.stage,
+      scaleBefore: beforeDrag.scale,
+      scaleAfter: afterDrag.scale,
+      rotationChanged:
+        Math.abs(afterDrag.rotation[0] - beforeDrag.rotation[0]) > 1 ||
+        Math.abs(afterDrag.rotation[1] - beforeDrag.rotation[1]) > 1,
+    };
+    console.log(`idle drag check: ${JSON.stringify(manifest.checks.idleDrag)}`);
+    if (
+      afterDrag.stage !== "idle" ||
+      Math.abs(afterDrag.scale - beforeDrag.scale) > 0.01 ||
+      !manifest.checks.idleDrag.rotationChanged
+    ) {
+      console.error("FAIL idle drag expanded or did not rotate");
+      failures += 1;
+    }
+
+    // Dataset switch on the expanded globe: colors, legend, URL.
+    await page.getByRole("button", { name: "Expand globe" }).click();
+    await page.waitForTimeout(1200);
+    await page.getByRole("button", { name: "GDP / capita" }).click();
+    await page.waitForTimeout(900);
+    const switched = await page.evaluate(() => ({
+      snapshot: window.planisphere.getSnapshot(),
+      legend: document.querySelector(".legend h2")?.textContent ?? "",
+      url: window.location.search,
+      subtitle: document.querySelector(".wordmark-sub")?.textContent ?? "",
+    }));
+    manifest.checks.datasetSwitch = {
+      datasetId: switched.snapshot.datasetId,
+      stage: switched.snapshot.stage,
+      colorMix: switched.snapshot.colorMix,
+      legend: switched.legend.trim(),
+      url: switched.url,
+      subtitle: switched.subtitle,
+    };
+    console.log(`dataset switch check: ${JSON.stringify(manifest.checks.datasetSwitch)}`);
+    if (
+      switched.snapshot.datasetId !== "gdp" ||
+      !switched.legend.includes("GDP per capita") ||
+      !switched.url.includes("data=gdp")
+    ) {
+      console.error("FAIL dataset switch did not update legend/URL");
+      failures += 1;
+    }
     await context.close();
   } finally {
     await browser.close();

@@ -1,13 +1,19 @@
 import { describe, expect, it } from "vitest";
+import { datasetById } from "../src/lib/datasets";
 import {
   BIN_COUNT,
   RAMPS,
   binColor,
   binLabel,
-  densityBin,
   formatDensity,
+  formatUsd,
   relativeLuminance,
+  valueBin,
 } from "../src/lib/scale";
+
+const density = datasetById("density");
+const gdp = datasetById("gdp");
+const densityBin = (v: number | null | undefined) => valueBin(v, density.thresholds);
 
 describe("density bins", () => {
   it("no-data is -1, never bin 0", () => {
@@ -29,19 +35,37 @@ describe("density bins", () => {
     expect(densityBin(19000)).toBe(7); // Monaco, top bin, no washout
   });
 
-  it("labels cover every bin plus no-data", () => {
-    expect(binLabel(-1)).toBe("No data");
-    expect(binLabel(0)).toBe("< 1");
-    expect(binLabel(BIN_COUNT - 1)).toContain("≥");
-    for (let bin = 0; bin < BIN_COUNT; bin += 1) {
-      expect(binLabel(bin).length).toBeGreaterThan(0);
+  it("labels cover every bin plus no-data, per dataset", () => {
+    for (const descriptor of [density, gdp]) {
+      expect(binLabel(-1, descriptor.thresholds, descriptor.formatEdge)).toBe("No data");
+      for (let bin = 0; bin < BIN_COUNT; bin += 1) {
+        expect(
+          binLabel(bin, descriptor.thresholds, descriptor.formatEdge).length,
+        ).toBeGreaterThan(0);
+      }
     }
+    expect(binLabel(0, density.thresholds, density.formatEdge)).toBe("< 1");
+    expect(binLabel(BIN_COUNT - 1, density.thresholds, density.formatEdge)).toContain("≥");
+    expect(binLabel(0, gdp.thresholds, gdp.formatEdge)).toBe("< $1k");
+    expect(binLabel(BIN_COUNT - 1, gdp.thresholds, gdp.formatEdge)).toBe("≥ $80k");
+  });
+
+  it("gdp bins: outliers share the top bin, no washout", () => {
+    const bin = (v: number) => valueBin(v, gdp.thresholds);
+    expect(bin(250)).toBe(0); // Burundi
+    expect(bin(999)).toBe(0);
+    expect(bin(1000)).toBe(1);
+    expect(bin(7897)).toBe(3); // median-ish
+    expect(bin(82587)).toBe(7); // USA
+    expect(bin(256800)).toBe(7); // Monaco
   });
 
   it("formatting keeps small densities readable", () => {
     expect(formatDensity(0.031)).toBe("0.031");
     expect(formatDensity(36.2)).toBe("36.2");
     expect(formatDensity(19000)).toBe("19,000");
+    expect(formatUsd(82586.78)).toBe("$82,587");
+    expect(formatUsd(249.8)).toBe("$250");
   });
 });
 

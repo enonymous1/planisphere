@@ -5,14 +5,20 @@ import {
   geoPath,
   type GeoProjection,
 } from "d3-geo";
-import { CONTINENT_LABELS, placeLabels, type LabelCandidate } from "../lib/labels";
+import {
+  CONTINENT_LABELS,
+  globeLabelCandidates,
+  placeLabels,
+  type LabelCandidate,
+} from "../lib/labels";
+import type { DatasetDescriptor, DatasetId } from "../lib/datasets";
 import {
   createMorphProjection,
   easeInOutCubic,
   FLAT_HALF_WIDTH,
   interpolateLogScale,
 } from "../lib/projection";
-import { binColor, densityBin } from "../lib/scale";
+import { binColor, valueBin } from "../lib/scale";
 import type { Country, LonLat, Quaternion, ResolvedTheme, Stage } from "../lib/types";
 import {
   cartesian,
@@ -49,12 +55,20 @@ export interface EngineOptions {
   reducedMotion: boolean;
   theme: ResolvedTheme;
   initialStage: Stage;
+  initialDataset: DatasetDescriptor;
   /** Lazy 50m geometry tier, fetched only when the unroll starts. */
   loadDetail: () => Promise<Country[]>;
 }
 
 interface ViewState {
   morph: number;
+  /**
+   * Choropleth color mix: 0 = monochrome land (idle), 1 = full dataset
+   * colors (expanded globe and flat). Animated by the same tween as
+   * scale/morph, so expanding crossfades color in, collapsing
+   * crossfades it out, and unrolling is geometry-only.
+   */
+  colorMix: number;
   quaternion: Quaternion;
   scale: number;
   translate: [number, number];
@@ -90,7 +104,7 @@ const PALETTES: Record<ResolvedTheme, Palette> = {
     graticule: "rgba(255,255,255,0.13)",
     sphereStroke: "rgba(255,255,255,0.38)",
     label: "#ffffff",
-    labelHalo: "rgba(0,0,0,0.65)",
+    labelHalo: "rgba(0,0,0,0.82)",
     selected: "#f5b544",
     hover: "rgba(255,255,255,0.85)",
   },
@@ -102,7 +116,7 @@ const PALETTES: Record<ResolvedTheme, Palette> = {
     graticule: "rgba(0,0,0,0.12)",
     sphereStroke: "rgba(0,0,0,0.32)",
     label: "#111111",
-    labelHalo: "rgba(255,255,255,0.7)",
+    labelHalo: "rgba(255,255,255,0.88)",
     selected: "#b45309",
     hover: "rgba(0,0,0,0.8)",
   },
@@ -111,6 +125,10 @@ const PALETTES: Record<ResolvedTheme, Palette> = {
 const GRATICULE = geoGraticule10();
 const UNROLL_ZOOM_THRESHOLD = 1.55;
 const ROLLUP_ZOOM_THRESHOLD = 0.82;
+/** Idle auto-rotation resumes this long after the last interaction. */
+const AUTO_ROTATE_RESUME_MS = 3000;
+/** Dataset-switch color crossfade duration. */
+const COLOR_TRANSITION_MS = 600;
 
 export class GlobeEngine {
   private canvas: HTMLCanvasElement;
@@ -136,6 +154,12 @@ export class GlobeEngine {
   private selectedId: string | null = null;
   private hoverId: string | null = null;
   private theme: ResolvedTheme;
+  private dataset: DatasetDescriptor;
+  /** Previous dataset's bin per country id, during a switch crossfade. */
+  private colorTransition: { fromBins: Map<string, number>; start: number } | null = null;
+  private lastInteractionAt = -Infinity;
+  private autoRotateTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastLabelCounts = { continent: 0, country: 0 };
 
   private pointers = new Map<number, { x: number; y: number }>();
   private dragStart: { x: number; y: number; time: number; moved: boolean } | null = null;
@@ -156,9 +180,11 @@ export class GlobeEngine {
     this.callbacks = callbacks;
     this.options = options;
     this.theme = options.theme;
+    this.dataset = options.initialDataset;
     this.stage = options.initialStage;
     this.view = {
       morph: options.initialStage === "flat" ? 1 : 0,
+      colorMix: options.initialStage === "idle" ? 0 : 1,
       quaternion: quaternionFromRotation([20, -18, 0]),
       scale: 160,
       translate: [400, 300],
@@ -202,6 +228,8 @@ export class GlobeEngine {
     this.resizeObserver = null;
     if (this.rafId != null) cancelAnimationFrame(this.rafId);
     this.rafId = null;
+    if (this.autoRotateTimer != null) clearTimeout(this.autoRotateTimer);
+    this.autoRotateTimer = null;
     this.tween = null;
     this.inertia = null;
     this.pointers.clear();
@@ -214,17 +242,23 @@ export class GlobeEngine {
   getSnapshot(): {
     stage: Stage;
     morph: number;
+    colorMix: number;
     scale: number;
     rotation: [number, number, number];
     detailLoaded: boolean;
+    datasetId: DatasetId;
+    labelCounts: { continent: number; country: number };
   } {
     const [lambda, phi, gamma] = rotationFromQuaternion(this.view.quaternion);
     return {
       stage: this.stage,
       morph: this.view.morph,
+      colorMix: this.view.colorMix,
       scale: this.view.scale,
       rotation: [lambda, phi, gamma],
       detailLoaded: this.countries50 != null,
+      datasetId: this.dataset.id,
+      labelCounts: { ...this.lastLabelCounts },
     };
   }
 
@@ -238,6 +272,36 @@ export class GlobeEngine {
 
   setCountries(countries: Country[]): void {
     this.countries110 = countries;
+    this.boundsCache.clear();
+    this.dirty = true;
+    this.startLoop();
+  }
+
+  /**
+   * Switch the active dataset: swap joined countries (both geometry
+   * tiers) and crossfade each country's fill from its old bin color to
+   * its new one over COLOR_TRANSITION_MS. Instant under reduced motion
+   * or while idle (colorMix 0 — nothing colored to crossfade).
+   */
+  setDataset(
+    descriptor: DatasetDescriptor,
+    countries110: Country[],
+    countries50: Country[] | null,
+  ): void {
+    if (descriptor.id !== this.dataset.id && !this.options.reducedMotion && this.view.colorMix > 0) {
+      const fromBins = new Map<string, number>();
+      for (const country of this.countries110) {
+        if (country.id) {
+          fromBins.set(country.id, valueBin(country.datum?.value, this.dataset.thresholds));
+        }
+      }
+      this.colorTransition = { fromBins, start: performance.now() };
+    } else {
+      this.colorTransition = null;
+    }
+    this.dataset = descriptor;
+    this.countries110 = countries110;
+    if (countries50) this.countries50 = countries50;
     this.boundsCache.clear();
     this.dirty = true;
     this.startLoop();
@@ -333,15 +397,28 @@ export class GlobeEngine {
   private stageView(stage: Stage): ViewState {
     const center: [number, number] = [this.width / 2, this.height / 2];
     if (stage === "idle") {
-      return { morph: 0, quaternion: this.view.quaternion, scale: this.idleScale(), translate: center };
+      return {
+        morph: 0,
+        colorMix: 0,
+        quaternion: this.view.quaternion,
+        scale: this.idleScale(),
+        translate: center,
+      };
     }
     if (stage === "globe") {
-      return { morph: 0, quaternion: this.view.quaternion, scale: this.globeScale(), translate: center };
+      return {
+        morph: 0,
+        colorMix: 1,
+        quaternion: this.view.quaternion,
+        scale: this.globeScale(),
+        translate: center,
+      };
     }
     // Flat: keep the current center longitude, level the poles.
     const [lambda] = rotationFromQuaternion(this.view.quaternion);
     return {
       morph: 1,
+      colorMix: 1,
       quaternion: quaternionFromRotation([lambda, 0, 0]),
       scale: this.flatFitScale() * this.flatZoom,
       translate: center,
@@ -460,6 +537,7 @@ export class GlobeEngine {
       const { from, to } = this.tween;
       this.view = {
         morph: from.morph + eased * (to.morph - from.morph),
+        colorMix: from.colorMix + eased * (to.colorMix - from.colorMix),
         quaternion: slerp(from.quaternion, to.quaternion, eased),
         scale: interpolateLogScale(from.scale, to.scale, eased),
         translate: [
@@ -491,6 +569,7 @@ export class GlobeEngine {
       this.stage === "idle" &&
       !this.options.reducedMotion &&
       this.pointers.size === 0 &&
+      now - this.lastInteractionAt >= AUTO_ROTATE_RESUME_MS &&
       (typeof document === "undefined" || !document.hidden)
     ) {
       // Slow idle rotation: one revolution in about two minutes.
@@ -505,7 +584,28 @@ export class GlobeEngine {
       this.dirty = true;
       active = true;
     }
+    if (this.colorTransition) {
+      if (now - this.colorTransition.start >= COLOR_TRANSITION_MS) {
+        this.colorTransition = null;
+      }
+      this.dirty = true;
+      active = true;
+    }
     return active;
+  }
+
+  /** Note user interaction: pauses idle auto-rotation, arms its resume. */
+  private noteInteraction(): void {
+    this.lastInteractionAt = performance.now();
+    if (this.autoRotateTimer != null) clearTimeout(this.autoRotateTimer);
+    this.autoRotateTimer = null;
+    if (this.stage === "idle" && !this.options.reducedMotion && this.mounted) {
+      this.autoRotateTimer = setTimeout(() => {
+        this.autoRotateTimer = null;
+        this.dirty = true;
+        this.startLoop();
+      }, AUTO_ROTATE_RESUME_MS + 50);
+    }
   }
 
   private resize(initial = false): void {
@@ -522,7 +622,12 @@ export class GlobeEngine {
       if (this.stage === "flat" && this.flatZoom > 1 && !initial) {
         this.view.scale = target.scale;
       } else if (initial) {
-        this.view = { ...target, quaternion: this.view.quaternion, morph: this.view.morph };
+        this.view = {
+          ...target,
+          quaternion: this.view.quaternion,
+          morph: this.view.morph,
+          colorMix: this.view.colorMix,
+        };
       } else {
         this.view.scale = target.scale;
         this.view.translate = target.translate;
@@ -566,29 +671,38 @@ export class GlobeEngine {
       ctx.globalAlpha = 1;
     }
 
-    // Countries: monochrome land cross-fading into the choropleth.
+    // Countries: monochrome land at idle, dataset choropleth once
+    // expanded (colorMix), crossfading per-country on dataset switch.
     // Fill and border share one path pass — re-projecting every polygon
     // a second time for borders was the frame budget.
     const countries = this.currentCountries();
+    const colorMix = this.view.colorMix;
+    const switchT = this.colorTransition
+      ? Math.min(1, (performance.now() - this.colorTransition.start) / COLOR_TRANSITION_MS)
+      : 1;
     ctx.strokeStyle = palette.border;
     ctx.lineWidth = morph > 0.5 ? 0.55 : 0.4;
     for (const country of countries) {
       ctx.beginPath();
       path(country.feature);
-      const bin = densityBin(country.datum?.density);
-      // Color leads the geometry slightly (morph^0.75): the legend
-      // switches to flat at unroll start, so density should read
-      // early in the morph rather than only at the end.
-      ctx.fillStyle = mixHex(palette.land, binColor(bin, this.theme), Math.pow(morph, 0.75));
+      const bin = valueBin(country.datum?.value, this.dataset.thresholds);
+      let color = binColor(bin, this.theme);
+      if (this.colorTransition && country.id) {
+        const fromBin = this.colorTransition.fromBins.get(country.id);
+        if (fromBin != null && fromBin !== bin) {
+          color = mixHex(binColor(fromBin, this.theme), color, easeInOutCubic(switchT));
+        }
+      }
+      ctx.fillStyle = mixHex(palette.land, color, colorMix);
       ctx.fill();
       // Hatch only once settled flat: path.bounds re-projects the
       // feature, and Antarctica's bounds span the whole map.
-      if (bin < 0 && morph >= 0.98 && this.tween == null) {
+      if (bin < 0 && morph >= 0.98 && colorMix >= 0.98 && this.tween == null) {
         ctx.save();
         ctx.clip();
         ctx.strokeStyle =
           this.theme === "dark" ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.22)";
-        ctx.globalAlpha = morph;
+        ctx.globalAlpha = colorMix;
         ctx.lineWidth = 0.7;
         hatch(ctx, path.bounds(country.feature));
         ctx.restore();
@@ -634,31 +748,88 @@ export class GlobeEngine {
     const morph = this.view.morph;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
+    this.lastLabelCounts = { continent: 0, country: 0 };
 
-    if (morph < 0.45 && this.stage !== "idle") {
-      // Continent labels on the expanded globe, fading toward the limb.
+    if (morph < 0.45) {
+      // Globe labels. Continent names carry the idle globe (small,
+      // subtle, fading at the limb as auto-rotation carries them) and
+      // crossfade out as country labels fade in with expansion:
+      // continent fade runs over scaleRatio 0.7->0.95, country fade
+      // over 0.8->1.05, so the expanded globe (ratio 1) shows country
+      // labels only. Both fades are scale-driven, so collapse
+      // reverses them.
+      const scaleRatio = this.view.scale / this.globeScale();
+      const morphFade = 1 - morph / 0.45;
+      const continentFade = (1 - clamp((scaleRatio - 0.7) / 0.25, 0, 1)) * morphFade;
+      const countryFade = clamp((scaleRatio - 0.8) / 0.25, 0, 1) * morphFade;
       const [lambda, phi] = rotationFromQuaternion(this.view.quaternion);
       const center: LonLat = [-lambda, -phi];
-      const alpha = Math.min(1, this.view.scale / this.globeScale()) * (1 - morph / 0.45);
-      ctx.font = "600 11px system-ui, sans-serif";
-      for (const label of CONTINENT_LABELS) {
-        const facing = Math.cos(angularDistance(center, [label.lon, label.lat]));
-        if (facing < 0.25) continue;
-        const point = projection([label.lon, label.lat]);
-        if (!point) continue;
-        ctx.globalAlpha = alpha * Math.min(1, (facing - 0.25) / 0.45) * 0.85;
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = palette.labelHalo;
-        ctx.strokeText(spaced(label.name), point[0], point[1]);
-        ctx.fillStyle = palette.label;
-        ctx.fillText(spaced(label.name), point[0], point[1]);
+
+      if (continentFade > 0.02) {
+        const fontSize = clamp(this.view.scale / 20, 8.5, 11);
+        const baseAlpha = 0.85 * continentFade;
+        ctx.font = `600 ${fontSize}px system-ui, sans-serif`;
+        for (const label of CONTINENT_LABELS) {
+          const facing = Math.cos(angularDistance(center, [label.lon, label.lat]));
+          if (facing < 0.2) continue;
+          const point = projection([label.lon, label.lat]);
+          if (!point) continue;
+          const alpha = baseAlpha * Math.min(1, (facing - 0.2) / 0.5);
+          if (alpha < 0.03) continue;
+          ctx.globalAlpha = alpha;
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = palette.labelHalo;
+          ctx.strokeText(spaced(label.name), point[0], point[1]);
+          ctx.fillStyle = palette.label;
+          ctx.fillText(spaced(label.name), point[0], point[1]);
+          this.lastLabelCounts.continent += 1;
+        }
+        ctx.globalAlpha = 1;
       }
-      ctx.globalAlpha = 1;
+
+      if (countryFade > 0.02) {
+        const minArea =
+          scaleRatio >= 1.35 ? 0.0008 : scaleRatio >= 1.1 ? 0.0018 : scaleRatio >= 0.9 ? 0.0035 : 0.006;
+        const fontSize = scaleRatio >= 1.35 ? 12 : 11;
+        const measure = (text: string, size: number) => {
+          ctx.font = `500 ${size}px system-ui, sans-serif`;
+          return ctx.measureText(text).width;
+        };
+        const candidates = globeLabelCandidates(
+          this.currentCountries(),
+          center,
+          (lonLat) => projection([lonLat[0], lonLat[1]]),
+          {
+            scale: this.view.scale,
+            minArea,
+            fontSize,
+            fade: countryFade,
+            measure,
+            viewport: { width: this.width, height: this.height },
+          },
+        );
+        // Adaptive quality: fewer labels while the globe is moving
+        // fast (drag/inertia), full set when settled.
+        const movingFast = this.inertia != null || this.pointers.size > 0;
+        const placed = placeLabels(candidates, measure, movingFast ? 16 : 40);
+        for (const label of placed) {
+          ctx.font = `500 ${label.fontSize}px system-ui, sans-serif`;
+          ctx.globalAlpha = label.alpha * 0.95;
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = palette.labelHalo;
+          ctx.strokeText(label.text, label.x, label.y);
+          ctx.fillStyle = palette.label;
+          ctx.fillText(label.text, label.x, label.y);
+        }
+        ctx.globalAlpha = 1;
+        this.lastLabelCounts.country = placed.length;
+      }
       return;
     }
 
     if (morph > 0.8) {
-      // Country labels by zoom tier, area-prioritized, collision-skipped.
+      // Flat country labels by zoom tier, area-prioritized,
+      // collision-skipped (unchanged from v0.1.x).
       const zoom = this.flatZoom;
       const minArea = zoom >= 4 ? 0.00002 : zoom >= 2 ? 0.0002 : zoom >= 1.3 ? 0.001 : 0.004;
       const fontSize = zoom >= 3 ? 12.5 : 11;
@@ -685,13 +856,14 @@ export class GlobeEngine {
       for (const label of placed) {
         ctx.font = `500 ${label.fontSize}px system-ui, sans-serif`;
         ctx.globalAlpha = label.alpha * 0.92;
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 3.5;
         ctx.strokeStyle = palette.labelHalo;
         ctx.strokeText(label.text, label.x, label.y);
         ctx.fillStyle = palette.label;
         ctx.fillText(label.text, label.x, label.y);
       }
       ctx.globalAlpha = 1;
+      this.lastLabelCounts.country = placed.length;
     }
   }
 
@@ -731,6 +903,7 @@ export class GlobeEngine {
   // ---------------------------------------------------------- gestures
 
   private onPointerDown = (event: PointerEvent): void => {
+    this.noteInteraction();
     this.canvas.setPointerCapture?.(event.pointerId);
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     this.inertia = null;
@@ -788,21 +961,9 @@ export class GlobeEngine {
       this.clampPan();
     } else {
       // Versor rotation: rotate the sphere so the grabbed point follows
-      // the pointer. Idle drag also expands — grabbing the globe is
-      // intent. Snap the expand and re-grab at the new scale, or the
-      // expand tween would fight the drag for its whole duration and
-      // the grabbed point would be computed at the idle scale.
-      if (this.stage === "idle") {
-        this.expand();
-        this.finishTween();
-        const projection = this.projectionFor(this.view);
-        const inverted = projection.invert?.(this.localPoint(event));
-        this.lastDragPoint = inverted ? [inverted[0], inverted[1]] : null;
-        this.lastDragQuaternion = this.view.quaternion;
-        this.dirty = true;
-        this.startLoop();
-        return;
-      }
+      // the pointer. This includes the idle globe: dragging rotates it
+      // in place at idle scale without expanding (v0.2.0 — a click
+      // without drag is what expands).
       const projection = this.projectionFor({
         ...this.view,
         quaternion: this.lastDragQuaternion ?? this.view.quaternion,
@@ -852,6 +1013,7 @@ export class GlobeEngine {
       }
       return;
     }
+    this.noteInteraction();
     this.inertia = this.releaseInertia();
     if (this.inertia) {
       this.startLoop();
@@ -893,6 +1055,7 @@ export class GlobeEngine {
 
   private onWheel = (event: WheelEvent): void => {
     event.preventDefault();
+    this.noteInteraction();
     const factor = Math.exp(-event.deltaY * 0.0016);
     this.zoomBy(factor);
   };
@@ -903,6 +1066,7 @@ export class GlobeEngine {
   };
 
   private onKeyDown = (event: KeyboardEvent): void => {
+    this.noteInteraction();
     const rotateStep = 8;
     switch (event.key) {
       case "ArrowLeft":
@@ -925,8 +1089,8 @@ export class GlobeEngine {
           // Globe arrows match drag feel: the land moves the way the
           // arrow points. ArrowRight -> lambda up (center moves west),
           // ArrowUp -> phi up (center moves south), as a drag would.
-          const wasIdle = this.stage === "idle";
-          if (wasIdle) this.setStage("globe");
+          // From idle they rotate the small globe in place, like an
+          // idle drag; Enter/Space is what expands.
           const [lambda, phi, gamma] = rotationFromQuaternion(this.view.quaternion);
           const nextLambda =
             lambda +
@@ -937,9 +1101,8 @@ export class GlobeEngine {
             -85,
             85,
           );
-          const base = wasIdle ? this.stageView("globe") : this.view;
           this.animateTo(
-            { ...base, quaternion: quaternionFromRotation([nextLambda, nextPhi, gamma]) },
+            { ...this.view, quaternion: quaternionFromRotation([nextLambda, nextPhi, gamma]) },
             260,
           );
         }

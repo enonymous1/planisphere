@@ -1,35 +1,35 @@
 import { useMemo, useState } from "react";
-import { formatArea, formatDensity, formatPopulation } from "../lib/scale";
+import { contextValue, type DatasetDescriptor } from "../lib/datasets";
 import type { Country } from "../lib/types";
 
-type SortKey = "name" | "density" | "population";
+type SortKey = "name" | "value" | "population";
 
 /**
  * The non-visual alternative to the choropleth: every country and its
- * density in a sortable table. Also the honest way to read exact values
- * that color bins only approximate.
+ * value in a sortable table. Also the honest way to read exact values
+ * that color bins only approximate. Columns follow the active dataset.
  */
 export function DataTable({
+  descriptor,
   countries,
-  year,
   selectedId,
   onSelect,
   onClose,
 }: {
+  descriptor: DatasetDescriptor;
   countries: Country[];
-  year: number;
   selectedId: string | null;
   onSelect: (id: string) => void;
   onClose: () => void;
 }) {
-  const [sortKey, setSortKey] = useState<SortKey>("density");
+  const [sortKey, setSortKey] = useState<SortKey>("value");
   const [ascending, setAscending] = useState(false);
 
   const rows = useMemo(() => {
     const sorted = [...countries].sort((a, b) => {
       if (sortKey === "name") return a.name.localeCompare(b.name);
-      const av = sortKey === "density" ? a.datum?.density : a.datum?.population;
-      const bv = sortKey === "density" ? b.datum?.density : b.datum?.population;
+      const av = sortKey === "value" ? a.datum?.value : a.datum?.population;
+      const bv = sortKey === "value" ? b.datum?.value : b.datum?.population;
       if (av == null && bv == null) return a.name.localeCompare(b.name);
       if (av == null) return 1;
       if (bv == null) return -1;
@@ -59,9 +59,9 @@ export function DataTable({
   );
 
   return (
-    <section className="data-table-panel" aria-label="Population density data table">
+    <section className="data-table-panel" aria-label={`${descriptor.title} data table`}>
       <div className="data-table-header">
-        <h2>Population density by country ({year})</h2>
+        <h2>{descriptor.title} by country ({descriptor.year})</h2>
         <button type="button" className="detail-close" onClick={onClose} aria-label="Close data table">
           ×
         </button>
@@ -71,9 +71,12 @@ export function DataTable({
           <thead>
             <tr>
               <th scope="col">{sortButton("name", "Country")}</th>
-              <th scope="col">{sortButton("density", "People/km²")}</th>
-              <th scope="col">{sortButton("population", "Population")}</th>
-              <th scope="col">Land area</th>
+              <th scope="col">{sortButton("value", descriptor.legendTitle)}</th>
+              {descriptor.contextFields.map((field) => (
+                <th key={field.key} scope="col">
+                  {field.key === "population" ? sortButton("population", field.label) : field.label}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -88,18 +91,18 @@ export function DataTable({
                     country.name
                   )}
                 </th>
-                <td>{country.datum ? formatDensity(country.datum.density) : "No data"}</td>
-                <td>{formatPopulation(country.datum?.population ?? null)}</td>
-                <td>{formatArea(country.datum?.landAreaKm2 ?? null)}</td>
+                <td>{country.datum ? descriptor.formatValue(country.datum.value) : "No data"}</td>
+                {descriptor.contextFields.map((field) => (
+                  <td key={field.key}>
+                    {field.format(country.datum ? contextValue(country.datum, field) : null)}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="detail-source">
-        Source: World Bank EN.POP.DNST / SP.POP.TOTL / AG.LND.TOTL.K2, {year} (CC BY-4.0).
-        Boundaries: Natural Earth via world-atlas.
-      </p>
+      <p className="detail-source">{descriptor.tableSourceNote}</p>
     </section>
   );
 }

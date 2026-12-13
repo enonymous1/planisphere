@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { formatDensity } from "../lib/scale";
+import type { DatasetDescriptor } from "../lib/datasets";
 import type { Country } from "../lib/types";
 
 /**
@@ -8,9 +8,11 @@ import type { Country } from "../lib/types";
  * arrow-key navigation, Enter to select, Escape to close.
  */
 export function SearchCombobox({
+  descriptor,
   countries,
   onSelect,
 }: {
+  descriptor: DatasetDescriptor;
   countries: Country[];
   onSelect: (id: string) => void;
 }) {
@@ -101,7 +103,7 @@ export function SearchCombobox({
             >
               <span>{country.name}</span>
               <span className="search-density">
-                {country.datum ? `${formatDensity(country.datum.density)}/km²` : "no data"}
+                {country.datum ? descriptor.formatShort(country.datum.value) : "no data"}
               </span>
             </li>
           ))}

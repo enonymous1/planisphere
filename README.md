@@ -7,10 +7,11 @@
 **Live:** <https://enonymous1.github.io/planisphere/>
 
 A theme-aware black-or-white screen with a monochrome globe in the
-center. Click it and it grows; drag and it spins freely in your hand;
-keep zooming — or press **Unroll map** — and the globe *unrolls* into a
-flat choropleth of population density for every country. Zoom back out
-and the map rolls itself back into a globe.
+center. Drag it and it spins in place; click it and it grows into a
+choropleth globe — population density or GDP per capita, switchable in
+the top bar; keep zooming — or press **Unroll map** — and the globe
+*unrolls* into a flat choropleth of every country. Zoom back out and
+the map rolls itself back into a globe.
 
 ![planisphere idle globe, dark theme](screenshots/desktop-dark.png)
 
@@ -18,28 +19,39 @@ and the map rolls itself back into a globe.
 | --- | --- |
 | ![Desktop light](screenshots/desktop-light.png) | ![Mobile dark](screenshots/mobile-dark.png) |
 
-| Unrolled choropleth (deep link `?view=flat&country=840`) | Mid-unroll |
+| Expanded choropleth globe | Unrolled (deep link `?view=flat&country=840`) |
 | --- | --- |
-| ![Flat choropleth with United States detail card](screenshots/desktop-flat-dark.png) | ![Mid-transition frame](screenshots/transition-mid.png) |
+| ![Expanded globe colored by population density](screenshots/desktop-globe-dark.png) | ![Flat choropleth with United States detail card](screenshots/desktop-flat-dark.png) |
+
+| GDP per capita (`?data=gdp&view=flat&country=840`) | Mid-unroll |
+| --- | --- |
+| ![Flat GDP-per-capita choropleth](screenshots/desktop-flat-gdp-dark.png) | ![Mid-transition frame](screenshots/transition-mid.png) |
 
 ## What it does
 
-- **Idle:** near-empty screen, slowly rotating monochrome globe,
-  Light/Dark/Auto theme picker (Auto default, follows the OS live).
+- **Idle:** near-empty screen, slowly rotating monochrome globe with
+  continent labels, Light/Dark/Auto theme picker (Auto default,
+  follows the OS live). Drag to rotate it in place (auto-rotation
+  resumes ~3s after you let go); click to expand.
 - **Expanded globe:** click/tap to expand with the clicked point
-  rotating to center; drag to rotate freely (versor/quaternion
+  rotating to center, fill crossfading from monochrome to the active
+  dataset's choropleth; drag to rotate freely (versor/quaternion
   dragging with inertia — the sphere moves as one rigid body);
-  wheel/pinch to zoom; continent labels.
+  wheel/pinch to zoom; country labels fade in as continent labels
+  fade out (front-facing, footprint-checked, collision-suppressed).
+- **Datasets:** population density and GDP per capita (both World
+  Bank, 2023), switchable from the top bar with a per-country color
+  crossfade. The registry in `src/lib/datasets.ts` is the modular
+  seam — see "Adding a dataset" below.
 - **Unrolled map:** the projection itself morphs from orthographic to
-  Equal Earth while expanding to the viewport. Country borders and
-  the population-density choropleth fade in; pan/zoom; country labels
-  by zoom tier with collision suppression; click a country for its
-  density, population, and land area.
+  Equal Earth while expanding to the viewport; pan/zoom; country
+  labels by zoom tier with collision suppression; click a country for
+  its value, population, and land area.
 - **Roll up:** zoom out past the threshold or press **Roll up** and
   the morph reverses smoothly back into a globe.
-- **Deep links:** `?view=globe`, `?view=flat&country=840` (ISO numeric
-  id) land directly in that view; exploring updates the URL with
-  `replaceState`, never spamming history.
+- **Deep links:** `?view=globe`, `?data=gdp&view=flat&country=840`
+  (ISO numeric id) land directly in that view; exploring updates the
+  URL with `replaceState`, never spamming history.
 - **Accessible by construction:** full keyboard operation (arrows
   rotate/pan, `+`/`-` zoom, Enter expand/unroll, Esc roll up), a
   country search combobox, a sortable data table as the non-visual
@@ -62,7 +74,7 @@ flowchart LR
         Morph["Orthographic → Equal Earth<br/>projection interpolation"]
         Gestures["Versor drag · pinch/wheel<br/>inertia · picking · labels"]
     end
-    Data["Same-origin data files<br/>110m first load · 50m lazy<br/>density JSON"]
+    Data["Same-origin data files<br/>110m first load · 50m lazy<br/>dataset JSON (registry)"]
     UI --> State
     State -- "discrete commands<br/>(expand / unroll / focus)" --> Engine
     Engine -- "discrete events only<br/>(stage, select, hover)" --> State
@@ -128,39 +140,68 @@ capped at 2.
 
 ## Data and methodology
 
-- **Dataset:** World Bank World Development Indicators,
-  `EN.POP.DNST` (population density, people per sq. km of land area),
-  single reference year **2023**, plus `SP.POP.TOTL` and
-  `AG.LND.TOTL.K2` for the detail card. CC BY-4.0, attributed in-app.
-  Fetched at data-prep time by `scripts/build-data.mjs` and committed
-  as JSON/CSV; the runtime never calls the World Bank.
-- **Join validation:** the build script joins indicators to geometry
-  IDs and *fails* on unmatched rows. 213 countries have a 2023 value;
-  22 geometry features are explicit no-data (hatched, legend entry,
-  never zero). Gibraltar and Tuvalu have World Bank values but no
+Two datasets, one registry. Everything dataset-specific — copy,
+source/license, scale thresholds, formatters, detail-card context
+fields — lives in a typed descriptor in `src/lib/datasets.ts`; the
+legend, detail card, data table, search sublabels, wordmark subtitle,
+canvas `aria-label`, and engine fill all read from the active
+descriptor (a grep test guards against hard-coded dataset copy
+creeping back into components).
+
+| Dataset | Indicator | Coverage (2023) | No-data |
+| --- | --- | ---: | ---: |
+| Population density | `EN.POP.DNST` (people/sq. km) | 213 | 22 |
+| GDP per capita | `NY.GDP.PCAP.CD` (current US$) | 201 | 34 |
+
+- **Source:** World Bank World Development Indicators, single
+  reference year **2023** for both, plus `SP.POP.TOTL` and
+  `AG.LND.TOTL.K2` as detail-card context. CC BY-4.0, attributed
+  in-app. Fetched at data-prep time by `scripts/build-data.mjs` and
+  committed as JSON/CSV; the runtime never calls the World Bank. The
+  non-default dataset file (~7 KB gzip) loads lazily on first switch.
+- **Join validation:** the build script joins each indicator to
+  geometry IDs and *fails* on unmatched rows. No-data is explicit
+  (hatched flat, legend entry, never zero): density gaps are mostly
+  small territories plus Taiwan and Antarctica; GDP additionally
+  lacks North Korea, Cuba, Syria, Yemen, Eritrea, and South Sudan,
+  among others. Gibraltar and Tuvalu have World Bank values but no
   polygon at 1:50m scale — documented exceptions, not silent drops.
-  A unit test re-checks the committed files against each other.
-- **Color scale:** log-spaced bins (`<1, 1–3, 3–10, …, ≥1,000`).
-  Density spans five orders of magnitude (Greenland ~0.03/km², Monaco
-  ~19,000/km²); a linear scale would paint nearly every country one
-  color, and quantile bins would hide values behind ranks. Each legend
-  step is roughly a tripling, with country counts. Ramps are
-  monochrome-ink, luminance-monotonic in both themes (unit-tested).
+  Unit tests re-check both committed files against the geometry.
+- **Color scales:** log-spaced bins with round thresholds and legend
+  counts. Density `<1, 1–3, 3–10, …, ≥1,000` (roughly a tripling per
+  bin; Greenland ~0.03/km² to Monaco ~19,000/km²). GDP per capita
+  `<$1k, $1k–$2.5k, …, ≥$80k` (roughly a doubling per bin, 13–34
+  countries per bin; Burundi ~$250 to Monaco ~$257,000, with
+  Luxembourg, Qatar, Norway, and the USA sharing the top bin instead
+  of stretching the scale). A linear scale would paint nearly every
+  country one color; quantile bins would hide values behind ranks.
+  Ramps are monochrome-ink, luminance-monotonic in both themes
+  (unit-tested).
 - **Boundaries:** Natural Earth Admin-0 via world-atlas 2.0.2
   (public domain / ISC). Full provenance in
   [`data/NOTICE.md`](data/NOTICE.md).
 
+### Adding a dataset
+
+1. Add an entry to `DATASETS` in `scripts/build-data.mjs` and run
+   `npm run data:build` (fetch + join validation + JSON/CSV).
+2. Add a descriptor to `src/lib/datasets.ts` (7 log-spaced thresholds
+   = 8 shared bins, formatters, source/license).
+3. Done — selector, legend, card, table, search, and `?data=` deep
+   link pick it up from the registry.
+
 ## Bundle
 
-Measured v0.1.1 production build, enforced by
+Measured v0.2.0 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 
 | Payload | Gzip | Budget |
 | --- | ---: | ---: |
-| Initial JS + CSS | ≈93.0 KB | 115 KB |
+| Initial JS + CSS | 95,180 B | 115 KB |
 | `countries-110m.json` (first load) | 38,423 B | 48 KB |
-| `population-density.json` | 7,270 B | 10 KB |
+| `population-density.json` (first load) | 7,267 B | 10 KB |
+| `gdp-per-capita.json` (lazy, on switch) | 7,069 B | 10 KB |
 | `countries-50m.json` (lazy, on unroll) | 232,879 B | 280 KB |
 
 ## Develop
@@ -189,13 +230,15 @@ npm run screenshots
 ```
 
 `npm run screenshots` serves `dist/` locally, captures the standard
-desktop/mobile × dark/light set plus flat and mid-transition frames
-into `screenshots/` with a manifest, runs axe on idle and flat views
-in both themes (fails on any violation), and samples the unroll
-transition for smoothness. It needs a local Chrome/Chromium
+desktop/mobile × dark/light set plus expanded-globe, flat (both
+datasets), and mid-transition frames into `screenshots/` with a
+manifest (including per-shot label counts), runs axe on desktop views
+in both themes (fails on any violation), samples the unroll
+transition for smoothness, and verifies idle-drag rotation and the
+dataset switch in a real browser. It needs a local Chrome/Chromium
 (`CHROME_PATH` overrides discovery).
 
-Regenerate the dataset (World Bank fetch + join validation):
+Regenerate the datasets (World Bank fetch + join validation):
 
 ```powershell
 npm run data:build
@@ -210,12 +253,15 @@ Settings → Pages → Source must be **GitHub Actions**.
 
 ## Tests
 
-50 Vitest unit tests cover the pure parts: stage state machine,
+77 Vitest unit tests cover the pure parts: stage state machine,
 projection interpolation endpoints (t=0 exactly orthographic, t=1
-exactly Equal Earth, invert round-trips), versor/quaternion math,
-density bins and ramp luminance monotonicity, the committed
-dataset/geometry join, theme/URL state, label collision placement,
-and the engine's StrictMode mount/destroy symmetry.
+exactly Equal Earth, invert round-trips), versor/quaternion math
+(including simulated drags against D3), dataset bins and ramp
+luminance monotonicity, both committed dataset/geometry joins, the
+registry contract (including the no-hard-coded-copy grep guard),
+theme/URL state, label collision and globe-label selection, idle-drag
+rotation, auto-rotation resume, colorMix transitions, and the
+engine's StrictMode mount/destroy symmetry.
 
 ## License
 

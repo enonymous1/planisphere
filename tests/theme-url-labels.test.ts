@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeLabels } from "../src/lib/labels";
+import { globeLabelCandidates, placeLabels, shortCountryName } from "../src/lib/labels";
 import { readStoredThemeMode, resolveTheme, storeThemeMode } from "../src/lib/theme";
 import { parseUrlState, serializeUrlState } from "../src/lib/urlState";
 
@@ -42,28 +42,39 @@ describe("theme mode", () => {
 
 describe("deep-link URL state", () => {
   it("parses view and country, padding numeric ids", () => {
-    expect(parseUrlState("")).toEqual({ stage: "idle", countryId: null });
+    expect(parseUrlState("")).toEqual({ stage: "idle", countryId: null, datasetId: "density" });
     expect(parseUrlState("?view=flat&country=840")).toEqual({
       stage: "flat",
       countryId: "840",
+      datasetId: "density",
     });
     expect(parseUrlState("?view=globe&country=4")).toEqual({
       stage: "globe",
       countryId: "004",
+      datasetId: "density",
+    });
+    expect(parseUrlState("?data=gdp&view=flat")).toEqual({
+      stage: "flat",
+      countryId: null,
+      datasetId: "gdp",
     });
   });
 
   it("rejects garbage", () => {
-    expect(parseUrlState("?view=sideways&country=USA")).toEqual({
+    expect(parseUrlState("?view=sideways&country=USA&data=banana")).toEqual({
       stage: "idle",
       countryId: null,
+      datasetId: "density",
     });
     expect(parseUrlState("?country=1234").countryId).toBeNull();
   });
 
   it("serializes round-trip, idle is empty", () => {
-    expect(serializeUrlState({ stage: "idle", countryId: null })).toBe("");
-    const state = { stage: "flat" as const, countryId: "250" };
+    expect(serializeUrlState({ stage: "idle", countryId: null, datasetId: "density" })).toBe("");
+    expect(serializeUrlState({ stage: "idle", countryId: null, datasetId: "gdp" })).toBe(
+      "?data=gdp",
+    );
+    const state = { stage: "flat" as const, countryId: "250", datasetId: "gdp" as const };
     expect(parseUrlState(serializeUrlState(state))).toEqual(state);
   });
 });
@@ -93,5 +104,58 @@ describe("label placement", () => {
       alpha: 1,
     }));
     expect(placeLabels(candidates, measure, 10)).toHaveLength(10);
+  });
+});
+
+describe("globe country labels", () => {
+  const measure = (text: string, fontSize: number) => text.length * fontSize * 0.55;
+  const project = (lonLat: readonly [number, number]): [number, number] => [
+    600 + lonLat[0] * 3,
+    400 - lonLat[1] * 3,
+  ];
+  const options = {
+    scale: 340,
+    minArea: 0.0035,
+    fontSize: 11,
+    fade: 1,
+    measure,
+    viewport: { width: 1200, height: 800 },
+  };
+
+  it("front-facing only, limb fade, area floor", () => {
+    const candidates = globeLabelCandidates(
+      [
+        { name: "Centerland", centroid: [0, 0], area: 0.02 },
+        { name: "Backside", centroid: [170, 0], area: 0.02 },
+        { name: "Limbia", centroid: [75, 0], area: 0.02 },
+        { name: "Tiny", centroid: [5, 5], area: 0.0001 },
+      ],
+      [0, 0],
+      project,
+      options,
+    );
+    const names = candidates.map((c) => c.text);
+    expect(names).toContain("Centerland");
+    expect(names).not.toContain("Backside");
+    expect(names).not.toContain("Tiny");
+    const limb = candidates.find((c) => c.text === "Limbia");
+    const center = candidates.find((c) => c.text === "Centerland");
+    expect(center?.alpha).toBe(1);
+    if (limb) expect(limb.alpha).toBeLessThan(0.6);
+  });
+
+  it("label must roughly fit the country footprint", () => {
+    const candidates = globeLabelCandidates(
+      [{ name: "A Very Long Country Name Indeed", centroid: [0, 0], area: 0.004 }],
+      [0, 0],
+      project,
+      options,
+    );
+    expect(candidates).toEqual([]);
+  });
+
+  it("short names for globe labels", () => {
+    expect(shortCountryName("United States of America")).toBe("United States");
+    expect(shortCountryName("France")).toBe("France");
   });
 });

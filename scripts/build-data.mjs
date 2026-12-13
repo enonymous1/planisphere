@@ -1,20 +1,22 @@
 #!/usr/bin/env node
 /**
- * Build the committed population-density dataset from the World Bank API.
+ * Build the committed datasets from the World Bank API.
  *
  * Runtime never calls the World Bank: this script runs at data-prep time,
- * joins the indicators to the Natural Earth / world-atlas country geometry
- * IDs, validates the join, and writes:
- *   public/data/population-density.json  (what the app fetches, same-origin)
- *   data/population-density.csv          (human-readable open-data copy)
+ * joins each indicator to the Natural Earth / world-atlas country
+ * geometry IDs, validates every join, and writes per dataset:
+ *   public/data/<slug>.json  (what the app fetches, same-origin)
+ *   data/<slug>.csv          (human-readable open-data copy)
  *
- * Indicators (single reference year, explicit no-data — never zero):
- *   EN.POP.DNST  population density (people per sq. km of land area)
- *   SP.POP.TOTL  total population
- *   AG.LND.TOTL.K2  land area (sq. km)
- * World Bank data is CC BY-4.0; see data/NOTICE.md.
+ * Datasets (single reference year, explicit no-data — never zero):
+ *   population-density  EN.POP.DNST  people per sq. km of land area
+ *   gdp-per-capita      NY.GDP.PCAP.CD  GDP per capita (current US$)
+ * Both carry SP.POP.TOTL (population) and AG.LND.TOTL.K2 (land area)
+ * as detail-card context. World Bank data is CC BY-4.0; see
+ * data/NOTICE.md. Adding a dataset = one entry in DATASETS below plus
+ * one descriptor in src/lib/datasets.ts.
  *
- * The join FAILS (non-zero exit) if a World Bank country row cannot be
+ * Each join FAILS (non-zero exit) if a World Bank country row cannot be
  * matched to a geometry ID, apart from the documented exceptions below.
  * Geometry features with no data are listed explicitly as no-data.
  *
@@ -27,11 +29,29 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const YEAR = 2023;
-const INDICATORS = {
-  density: "EN.POP.DNST",
+const CONTEXT_INDICATORS = {
   population: "SP.POP.TOTL",
   landAreaKm2: "AG.LND.TOTL.K2",
 };
+
+const DATASETS = [
+  {
+    slug: "population-density",
+    title: "Population density by country",
+    indicator: "EN.POP.DNST",
+    indicatorName: "Population density (people per sq. km of land area)",
+    csvValueColumn: "density_people_per_km2",
+    roundPlaces: 4,
+  },
+  {
+    slug: "gdp-per-capita",
+    title: "GDP per capita by country",
+    indicator: "NY.GDP.PCAP.CD",
+    indicatorName: "GDP per capita (current US$)",
+    csvValueColumn: "gdp_per_capita_current_usd",
+    roundPlaces: 2,
+  },
+];
 
 // World Bank rows that legitimately have no world-atlas geometry.
 // Each entry needs a reason; anything else unmatched fails the build.
@@ -101,28 +121,54 @@ function iso3ToNumeric() {
 }
 
 async function main() {
+  const codes = [...DATASETS.map((d) => d.indicator), ...Object.values(CONTEXT_INDICATORS)];
   const [wbCountries, ...indicatorResults] = await Promise.all([
     fetchCountries(),
-    ...Object.values(INDICATORS).map(fetchIndicator),
+    ...codes.map(fetchIndicator),
   ]);
-  const values = {};
-  Object.keys(INDICATORS).forEach((key, i) => {
-    values[key] = new Map(
-      indicatorResults[i].rows
-        .filter((r) => r.countryiso3code)
-        .map((r) => [r.countryiso3code, r.value]),
+  const valuesByCode = new Map();
+  codes.forEach((code, i) => {
+    valuesByCode.set(
+      code,
+      new Map(
+        indicatorResults[i].rows
+          .filter((r) => r.countryiso3code)
+          .map((r) => [r.countryiso3code, r.value]),
+      ),
     );
   });
+  const lastUpdatedByCode = new Map(
+    codes.map((code, i) => [code, indicatorResults[i].lastUpdated]),
+  );
 
   const { byId: geometryById, noIdNames } = geometryIds();
   const numericByIso3 = iso3ToNumeric();
+
+  for (const dataset of DATASETS) {
+    buildDataset(dataset, {
+      wbCountries,
+      valuesByCode,
+      lastUpdatedByCode,
+      geometryById,
+      noIdNames,
+      numericByIso3,
+    });
+  }
+}
+
+function buildDataset(dataset, ctx) {
+  const { wbCountries, valuesByCode, lastUpdatedByCode, geometryById, noIdNames, numericByIso3 } =
+    ctx;
+  const valueByIso3 = valuesByCode.get(dataset.indicator);
+  const populationByIso3 = valuesByCode.get(CONTEXT_INDICATORS.population);
+  const landAreaByIso3 = valuesByCode.get(CONTEXT_INDICATORS.landAreaKm2);
 
   const countries = [];
   const unmatched = [];
   const exceptionsUsed = [];
   for (const [iso3, wb] of wbCountries) {
-    const density = values.density.get(iso3);
-    if (density == null) continue; // no-data for the reference year
+    const value = valueByIso3.get(iso3);
+    if (value == null) continue; // no-data for the reference year
     const alias = ISO3_ALIASES.get(iso3) ?? iso3;
     const numeric = numericByIso3.get(alias);
     if (!numeric || !geometryById.has(numeric)) {
@@ -137,14 +183,14 @@ async function main() {
       id: numeric,
       iso3,
       name: geometryById.get(numeric),
-      density: round(density, 4),
-      population: values.population.get(iso3) ?? null,
-      landAreaKm2: roundOrNull(values.landAreaKm2.get(iso3), 1),
+      value: round(value, dataset.roundPlaces),
+      population: populationByIso3.get(iso3) ?? null,
+      landAreaKm2: roundOrNull(landAreaByIso3.get(iso3), 1),
     });
   }
 
   if (unmatched.length > 0) {
-    console.error("FAIL: World Bank rows with no matching geometry id:");
+    console.error(`FAIL ${dataset.slug}: World Bank rows with no matching geometry id:`);
     for (const line of unmatched) console.error(`  ${line}`);
     console.error("Add a mapping or a documented exception; do not ship a silent drop.");
     process.exit(1);
@@ -159,16 +205,16 @@ async function main() {
 
   const payload = {
     metadata: {
-      title: "Population density by country",
-      indicator: INDICATORS.density,
-      indicatorName: "Population density (people per sq. km of land area)",
+      title: dataset.title,
+      indicator: dataset.indicator,
+      indicatorName: dataset.indicatorName,
       year: YEAR,
       source: "World Bank World Development Indicators",
-      sourceUrl: "https://data.worldbank.org/indicator/EN.POP.DNST",
+      sourceUrl: `https://data.worldbank.org/indicator/${dataset.indicator}`,
       license: "CC BY-4.0",
       retrieved: new Date().toISOString().slice(0, 10),
-      worldBankLastUpdated: indicatorResults[0].lastUpdated,
-      alsoIncluded: [INDICATORS.population, INDICATORS.landAreaKm2],
+      worldBankLastUpdated: lastUpdatedByCode.get(dataset.indicator),
+      alsoIncluded: Object.values(CONTEXT_INDICATORS),
       note:
         "Single reference year. Countries/territories without a value are " +
         "listed in noData and rendered as no-data, never as zero.",
@@ -180,19 +226,21 @@ async function main() {
   };
 
   writeFileSync(
-    join(ROOT, "public/data/population-density.json"),
+    join(ROOT, `public/data/${dataset.slug}.json`),
     JSON.stringify(payload, null, 1) + "\n",
   );
   const csv = [
-    "id,iso3,name,density_people_per_km2,population,land_area_km2,year",
+    `id,iso3,name,${dataset.csvValueColumn},population,land_area_km2,year`,
     ...countries.map((c) =>
-      [c.id, c.iso3, csvCell(c.name), c.density, c.population ?? "", c.landAreaKm2 ?? "", YEAR].join(","),
+      [c.id, c.iso3, csvCell(c.name), c.value, c.population ?? "", c.landAreaKm2 ?? "", YEAR].join(
+        ",",
+      ),
     ),
   ].join("\n");
-  writeFileSync(join(ROOT, "data/population-density.csv"), csv + "\n");
+  writeFileSync(join(ROOT, `data/${dataset.slug}.csv`), csv + "\n");
 
   console.log(
-    `OK: ${countries.length} countries with ${YEAR} density, ` +
+    `OK ${dataset.slug}: ${countries.length} countries with ${YEAR} value, ` +
       `${noData.length} geometry features no-data, ` +
       `${exceptionsUsed.length} documented exceptions.`,
   );

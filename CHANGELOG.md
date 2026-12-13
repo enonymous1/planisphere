@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.2.0 — 2026-12-12
+
+- **Choropleth on the expanded globe.** The idle globe stays
+  monochrome; expanding crossfades country fill to the active
+  dataset's choropleth (a `colorMix` view state animated with the
+  scale), the legend appears at globe stage, and unrolling is now a
+  geometry-only morph. Collapsing crossfades back to monochrome;
+  roll-up keeps colors. Gesture interrupts still snap-complete.
+- **Modular dataset registry + second dataset.** Everything
+  dataset-specific (copy, source/license, thresholds, formatters,
+  detail-card context fields) lives in a typed descriptor in
+  `src/lib/datasets.ts`; legend, card, table, search, subtitle, and
+  aria labels read from it, guarded by a grep test. New dataset: GDP
+  per capita (World Bank `NY.GDP.PCAP.CD`, current US$, 2023; 201
+  countries, 34 explicit no-data including North Korea, Cuba, Syria,
+  and Yemen), with a segmented selector in the top bar, per-country
+  color crossfade on switch, and `?data=gdp` deep links. Adding a
+  dataset is now: one entry in `scripts/build-data.mjs`, one
+  descriptor, done.
+- **Labels at every stage.** Continent labels on the idle globe
+  (small, limb-fading, carried by auto-rotation), crossfading out as
+  collision-suppressed country labels fade in on the expanded globe
+  (front-facing only, footprint-checked, area-prioritized, fewer
+  while rotating fast). Flat-map labels unchanged.
+- **Idle drag rotates in place.** Dragging the small globe no longer
+  force-expands; it rotates at idle scale with inertia, and
+  auto-rotation resumes ~3s after the last interaction. Click/tap
+  still expands; wheel/pinch zoom-in still expands; arrow keys from
+  idle rotate in place (consistent with drag), Enter/Space expands.
+  Idle hint is now "Drag to rotate · click to expand".
+
 ## v0.1.1 — 2026-12-12
 
 Two bugs found in first hands-on testing, both fixed with guard tests:

@@ -3,25 +3,33 @@
 Code in this repository is MIT (see `LICENSE`). The data files keep
 their own licenses:
 
-## Population density — World Bank (CC BY-4.0)
+## Datasets — World Bank (CC BY-4.0)
 
-`public/data/population-density.json` and `data/population-density.csv`
-are derived from the World Bank World Development Indicators:
+`public/data/population-density.json` / `data/population-density.csv`
+and `public/data/gdp-per-capita.json` / `data/gdp-per-capita.csv` are
+derived from the World Bank World Development Indicators:
 
 - `EN.POP.DNST` — population density (people per sq. km of land area)
-- `SP.POP.TOTL` — total population
-- `AG.LND.TOTL.K2` — land area (sq. km)
+- `NY.GDP.PCAP.CD` — GDP per capita (current US$)
+- `SP.POP.TOTL` — total population (detail-card context)
+- `AG.LND.TOTL.K2` — land area (sq. km, detail-card context)
 
-Single reference year: **2023**. Retrieved 2026-12-13 (UTC) via
-`scripts/build-data.mjs`, which joins the indicators to geometry IDs and
-fails on unmatched rows. World Bank data is licensed CC BY-4.0:
-<https://data.worldbank.org/indicator/EN.POP.DNST>
+Single reference year: **2023** for both datasets. Retrieved
+2026-12-13 (UTC) via `scripts/build-data.mjs`, which joins each
+indicator to geometry IDs and fails on unmatched rows. World Bank data
+is licensed CC BY-4.0:
+<https://data.worldbank.org/indicator/EN.POP.DNST> ·
+<https://data.worldbank.org/indicator/NY.GDP.PCAP.CD>
 
-213 countries/territories have a 2023 value. 22 geometry features are
-explicit no-data (listed in the JSON `noData` array) and are rendered as
-no-data, never as zero. Two World Bank rows have no geometry at this
-map scale and are documented exceptions in the build script: Gibraltar
-and Tuvalu (below the minimum polygon size of Natural Earth 1:50m).
+Population density: 213 countries/territories have a 2023 value, 22
+geometry features are explicit no-data. GDP per capita: 201 have a
+value, 34 are explicit no-data (including North Korea, Cuba, Syria,
+and Yemen). No-data entries are listed in each JSON `noData` array and
+rendered as no-data, never as zero. A few World Bank rows have no
+geometry at this map scale and are documented exceptions in the build
+script: Gibraltar and Tuvalu (below the minimum polygon size of
+Natural Earth 1:50m), the Channel Islands aggregate, and Kosovo
+(geometry exists but carries no ISO numeric id in world-atlas).
 
 ## Boundaries — Natural Earth via world-atlas (public domain / ISC)
 

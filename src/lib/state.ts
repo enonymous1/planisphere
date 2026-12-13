@@ -1,3 +1,4 @@
+import type { DatasetId } from "./datasets";
 import type { Stage, ThemeMode } from "./types";
 
 /**
@@ -15,6 +16,7 @@ export interface AppState {
   selectedId: string | null;
   hoverId: string | null;
   themeMode: ThemeMode;
+  datasetId: DatasetId;
   tableOpen: boolean;
   /** True once the 50m geometry tier has loaded (flat detail). */
   detailLoaded: boolean;
@@ -29,6 +31,7 @@ export type AppAction =
   | { type: "select"; id: string | null }
   | { type: "hover"; id: string | null }
   | { type: "themeMode"; mode: ThemeMode }
+  | { type: "dataset"; id: DatasetId }
   | { type: "toggleTable"; open?: boolean }
   | { type: "detailLoaded" };
 
@@ -61,6 +64,8 @@ export function reducer(state: AppState, action: AppAction): AppState {
       return action.id === state.hoverId ? state : { ...state, hoverId: action.id };
     case "themeMode":
       return action.mode === state.themeMode ? state : { ...state, themeMode: action.mode };
+    case "dataset":
+      return action.id === state.datasetId ? state : { ...state, datasetId: action.id };
     case "toggleTable": {
       const open = action.open ?? !state.tableOpen;
       return open === state.tableOpen ? state : { ...state, tableOpen: open };
@@ -72,12 +77,18 @@ export function reducer(state: AppState, action: AppAction): AppState {
   }
 }
 
-export function initialState(themeMode: ThemeMode, stage: Stage, selectedId: string | null): AppState {
+export function initialState(
+  themeMode: ThemeMode,
+  stage: Stage,
+  selectedId: string | null,
+  datasetId: DatasetId,
+): AppState {
   return {
     stage,
     selectedId,
     hoverId: null,
     themeMode,
+    datasetId,
     tableOpen: false,
     detailLoaded: false,
   };

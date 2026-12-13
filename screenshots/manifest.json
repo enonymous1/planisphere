@@ -1,36 +1,97 @@
 {
-  "generated": "2026-12-13T04:28:58.556Z",
-  "commit": "f6e0a707a32b0bd954aa4f10047df8e49dd61a7d",
+  "generated": "2026-12-13T04:46:57.649Z",
+  "commit": "a455c4a814ee08f843f3440ccb592b9eaf20ff93",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
       "width": 1440,
       "height": 900,
-      "theme": "dark"
+      "theme": "dark",
+      "stage": "idle",
+      "datasetId": "density",
+      "colorMix": 0,
+      "labelCounts": {
+        "continent": 4,
+        "country": 0
+      }
     },
     {
       "file": "screenshots/desktop-light.png",
       "width": 1440,
       "height": 900,
-      "theme": "light"
+      "theme": "light",
+      "stage": "idle",
+      "datasetId": "density",
+      "colorMix": 0,
+      "labelCounts": {
+        "continent": 4,
+        "country": 0
+      }
     },
     {
       "file": "screenshots/mobile-dark.png",
       "width": 390,
       "height": 844,
-      "theme": "dark"
+      "theme": "dark",
+      "stage": "idle",
+      "datasetId": "density",
+      "colorMix": 0,
+      "labelCounts": {
+        "continent": 4,
+        "country": 0
+      }
     },
     {
       "file": "screenshots/mobile-light.png",
       "width": 390,
       "height": 844,
-      "theme": "light"
+      "theme": "light",
+      "stage": "idle",
+      "datasetId": "density",
+      "colorMix": 0,
+      "labelCounts": {
+        "continent": 4,
+        "country": 0
+      }
+    },
+    {
+      "file": "screenshots/desktop-globe-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "stage": "globe",
+      "datasetId": "density",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 14
+      }
     },
     {
       "file": "screenshots/desktop-flat-dark.png",
       "width": 1440,
       "height": 900,
-      "theme": "dark"
+      "theme": "dark",
+      "stage": "flat",
+      "datasetId": "density",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 60
+      }
+    },
+    {
+      "file": "screenshots/desktop-flat-gdp-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "stage": "flat",
+      "datasetId": "gdp",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 60
+      }
     },
     {
       "file": "screenshots/transition-mid.png",
@@ -49,25 +110,62 @@
       "violations": []
     },
     {
+      "label": "desktop-globe-dark",
+      "violations": []
+    },
+    {
       "label": "desktop-flat-dark",
+      "violations": []
+    },
+    {
+      "label": "desktop-flat-gdp-dark",
       "violations": []
     }
   ],
   "transition": {
     "samples": [
-      0.004,
-      0.019,
-      0.033,
-      0.053,
-      0.099,
-      0.152,
-      0.202,
-      0.444,
-      0.996,
+      0,
+      0,
+      0.002,
+      0.007,
+      0.014,
+      0.025,
+      0.041,
+      0.072,
+      0.104,
+      0.158,
+      0.209,
+      0.27,
+      0.316,
+      0.396,
+      0.93,
+      0.954,
+      0.971,
+      0.984,
+      0.992,
+      0.995,
+      0.999,
       1,
       1
     ],
-    "intermediateCount": 6,
+    "intermediateCount": 12,
     "monotonic": true
+  },
+  "checks": {
+    "idleDrag": {
+      "stageBefore": "idle",
+      "stageAfter": "idle",
+      "scaleBefore": 180,
+      "scaleAfter": 180,
+      "rotationChanged": true
+    },
+    "datasetSwitch": {
+      "datasetId": "gdp",
+      "stage": "globe",
+      "colorMix": 1,
+      "legend": "GDP per capita (US$) (2023)",
+      "url": "?data=gdp&view=globe",
+      "subtitle": "GDP per capita, unrolled"
+    }
   }
 }

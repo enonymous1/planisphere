@@ -14,18 +14,19 @@ export type Stage = "idle" | "globe" | "flat";
 export type ThemeMode = "light" | "dark" | "auto";
 export type ResolvedTheme = "light" | "dark";
 
-export interface CountryDatum {
+/** One country's row in a dataset file; `value` is the mapped quantity. */
+export interface DatasetRow {
   /** ISO 3166-1 numeric id, zero-padded to 3 chars; matches geometry id. */
   id: string;
   iso3: string;
   name: string;
-  /** People per km² of land area. */
-  density: number;
+  value: number;
+  /** Detail-card context, carried by every dataset. */
   population: number | null;
   landAreaKm2: number | null;
 }
 
-export interface DensityDataset {
+export interface DatasetFile {
   metadata: {
     title: string;
     indicator: string;
@@ -37,7 +38,7 @@ export interface DensityDataset {
     retrieved: string;
     note: string;
   };
-  countries: CountryDatum[];
+  countries: DatasetRow[];
   noData: { id: string; name: string }[];
 }
 
@@ -54,7 +55,7 @@ export interface Country {
   id: string | null;
   name: string;
   feature: CountryFeature;
-  datum: CountryDatum | null;
+  datum: DatasetRow | null;
   centroid: LonLat;
   /** Spherical area in steradians; label priority. */
   area: number;

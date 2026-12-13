@@ -7,7 +7,7 @@
     <title>planisphere — population density, unrolled</title>
     <meta
       name="description"
-      content="A theme-aware monochrome globe that expands, rotates freely, and unrolls into a flat population-density choropleth of every country. React shell, imperative Canvas engine, D3 geo projections."
+      content="A theme-aware monochrome globe that expands, rotates freely, and unrolls into a flat choropleth of every country — population density or GDP per capita. React shell, imperative Canvas engine, D3 geo projections."
     />
     <link rel="canonical" href="https://enonymous1.github.io/planisphere/" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="planisphere — population density, unrolled" />
     <meta
       property="og:description"
-      content="Click the globe, spin it, then unroll it into a population-density choropleth."
+      content="Click the globe, spin it, then unroll it into a choropleth — population density or GDP per capita."
     />
     <meta property="og:url" content="https://enonymous1.github.io/planisphere/" />
     <meta property="og:image" content="https://enonymous1.github.io/planisphere/og-image.png" />
@@ -47,8 +47,9 @@
     <div id="root"></div>
     <noscript>
       <p style="padding: 2rem; font-family: system-ui, sans-serif">
-        planisphere needs JavaScript for the interactive globe. The dataset is
-        available in the repository as data/population-density.csv.
+        planisphere needs JavaScript for the interactive globe. The datasets
+        are available in the repository as data/population-density.csv and
+        data/gdp-per-capita.csv.
       </p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

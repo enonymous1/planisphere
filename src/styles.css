@@ -209,6 +209,38 @@ body {
   margin-left: auto;
 }
 
+/* ------------------------------------------------------------ dataset picker */
+
+.dataset-picker {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--control-bg);
+  backdrop-filter: blur(8px);
+}
+.dataset-option {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dataset-option:hover {
+  color: var(--fg);
+}
+.dataset-option.active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
 /* ------------------------------------------------------------ search */
 
 .search {
@@ -380,7 +412,7 @@ body {
   );
 }
 .legend-label {
-  min-width: 74px;
+  min-width: 82px;
 }
 .legend-count {
   color: var(--muted);
@@ -426,6 +458,7 @@ body {
   font-weight: 620;
   font-variant-numeric: tabular-nums;
   text-align: right;
+  white-space: nowrap;
 }
 .detail-card .unit {
   font-size: 12px;
@@ -566,7 +599,14 @@ body {
     display: none;
   }
   .search input {
-    width: 150px;
+    width: 130px;
+  }
+  .dataset-option {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .top-bar-actions {
+    gap: 6px;
   }
   .search-list {
     width: min(280px, calc(100vw - 28px));

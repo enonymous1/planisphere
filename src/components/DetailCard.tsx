@@ -1,13 +1,13 @@
-import { formatArea, formatDensity, formatPopulation } from "../lib/scale";
+import { contextValue, type DatasetDescriptor } from "../lib/datasets";
 import type { Country } from "../lib/types";
 
 export function DetailCard({
+  descriptor,
   country,
-  year,
   onClose,
 }: {
+  descriptor: DatasetDescriptor;
   country: Country;
-  year: number;
   onClose: () => void;
 }) {
   const datum = country.datum;
@@ -20,28 +20,31 @@ export function DetailCard({
       {datum ? (
         <dl>
           <div>
-            <dt>Population density ({year})</dt>
+            <dt>
+              {descriptor.title} ({descriptor.year})
+            </dt>
             <dd>
-              {formatDensity(datum.density)} <span className="unit">people/km²</span>
+              {descriptor.formatValue(datum.value)}{" "}
+              <span className="unit">{descriptor.unit}</span>
             </dd>
           </div>
-          <div>
-            <dt>Population</dt>
-            <dd>{formatPopulation(datum.population)}</dd>
-          </div>
-          <div>
-            <dt>Land area</dt>
-            <dd>{formatArea(datum.landAreaKm2)}</dd>
-          </div>
+          {descriptor.contextFields.map((field) => (
+            <div key={field.key}>
+              <dt>{field.label}</dt>
+              <dd>{field.format(contextValue(datum, field))}</dd>
+            </div>
+          ))}
         </dl>
       ) : (
         <p className="detail-nodata">
-          No {year} population-density value in the World Bank dataset for this
-          territory. It is shown as no-data, never as zero.
+          No {descriptor.year} {descriptor.title.toLowerCase()} value in the{" "}
+          {descriptor.source.name} dataset for this territory. It is shown as
+          no-data, never as zero.
         </p>
       )}
       <p className="detail-source">
-        Source: World Bank, EN.POP.DNST (CC BY-4.0)
+        Source: {descriptor.source.name}, {descriptor.source.indicator} (
+        {descriptor.source.license})
       </p>
     </section>
   );

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GlobeEngine } from "../src/engine/GlobeEngine";
+import { datasetById } from "../src/lib/datasets";
 import type { Stage } from "../src/lib/types";
 
 /**
@@ -74,7 +75,7 @@ describe("GlobeEngine lifecycle", () => {
         onHover: () => undefined,
         onDetailLoaded: () => undefined,
       },
-      { reducedMotion, theme: "dark", initialStage: "idle", loadDetail },
+      { reducedMotion, theme: "dark", initialStage: "idle", initialDataset: datasetById("density"), loadDetail },
     );
     const dispatch = (type: string, event: Record<string, unknown>) => {
       for (const fn of listeners.get(type) ?? []) {
@@ -121,8 +122,11 @@ describe("GlobeEngine lifecycle", () => {
     const { engine, stages, loadDetail } = makeEngine();
     engine.mount();
     expect(loadDetail).not.toHaveBeenCalled();
+    expect(engine.getSnapshot().colorMix).toBe(0);
     engine.expand();
     expect(engine.getSnapshot().stage).toBe("globe");
+    // Expanded globe is fully colored; idle was monochrome.
+    expect(engine.getSnapshot().colorMix).toBe(1);
     expect(loadDetail).not.toHaveBeenCalled();
     engine.unroll();
     expect(engine.getSnapshot().stage).toBe("flat");
@@ -133,6 +137,7 @@ describe("GlobeEngine lifecycle", () => {
     expect(engine.getSnapshot().morph).toBe(0);
     engine.collapse();
     expect(engine.getSnapshot().stage).toBe("idle");
+    expect(engine.getSnapshot().colorMix).toBe(0);
     expect(stages).toEqual(["globe", "flat", "globe", "idle"]);
     await Promise.resolve();
     engine.destroy();
@@ -275,6 +280,114 @@ describe("GlobeEngine lifecycle", () => {
     expect(engine.getSnapshot().rotation[1]).toBeCloseTo(phiSettled, 9);
     expect(Math.abs(engine.getSnapshot().rotation[0] - 20)).toBeLessThan(2);
     engine.destroy();
+  });
+
+  /**
+   * v0.2.0: dragging the idle globe rotates it in place — it must not
+   * force-expand. A click without drag still expands.
+   */
+  it("idle drag rotates in place; stage and scale unchanged", () => {
+    const { engine, dispatch, stages } = makeEngine();
+    engine.mount();
+    const idleScale = engine.getSnapshot().scale;
+    const rotationBefore = engine.getSnapshot().rotation;
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    dispatch("pointermove", { pointerId: 1, clientX: 660, clientY: 360, pointerType: "mouse" });
+    dispatch("pointerup", { pointerId: 1, clientX: 660, clientY: 360 });
+    expect(engine.getSnapshot().stage).toBe("idle");
+    expect(engine.getSnapshot().scale).toBe(idleScale);
+    expect(engine.getSnapshot().colorMix).toBe(0);
+    expect(engine.getSnapshot().rotation).not.toEqual(rotationBefore);
+    expect(stages).toEqual([]);
+    engine.destroy();
+  });
+
+  it("idle click without drag expands", () => {
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    dispatch("pointerup", { pointerId: 1, clientX: 602, clientY: 401 });
+    expect(engine.getSnapshot().stage).toBe("globe");
+    expect(engine.getSnapshot().colorMix).toBe(1);
+    engine.destroy();
+  });
+
+  it("arrow keys from idle rotate in place; Enter expands", () => {
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    dispatch("keydown", { key: "ArrowRight", preventDefault: () => undefined });
+    expect(engine.getSnapshot().stage).toBe("idle");
+    expect(engine.getSnapshot().rotation[0]).toBeCloseTo(28, 6);
+    dispatch("keydown", { key: "Enter", preventDefault: () => undefined });
+    expect(engine.getSnapshot().stage).toBe("globe");
+    engine.destroy();
+  });
+
+  it("gesture mid-expand snap-completes colorMix with the scale", () => {
+    const { engine, dispatch } = makeEngine(false);
+    engine.mount();
+    engine.expand();
+    expect(engine.getSnapshot().colorMix).toBeLessThan(0.1);
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    expect(engine.getSnapshot().colorMix).toBe(1);
+    expect(engine.getSnapshot().stage).toBe("globe");
+    engine.destroy();
+  });
+
+  it("dataset switch updates snapshot and keeps stage/colorMix", () => {
+    const { engine } = makeEngine();
+    engine.mount();
+    engine.expand();
+    engine.setDataset(datasetById("gdp"), [], null);
+    expect(engine.getSnapshot().datasetId).toBe("gdp");
+    expect(engine.getSnapshot().stage).toBe("globe");
+    expect(engine.getSnapshot().colorMix).toBe(1);
+    engine.destroy();
+  });
+
+  /**
+   * Idle auto-rotation pauses on interaction and resumes ~3s later.
+   * Fake performance clock + flushed rAF frames; the resume timer is
+   * real setTimeout, so fake timers drive it.
+   */
+  it("auto-rotation pauses after interaction and resumes after ~3s", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let fakeNow = 10000;
+    vi.stubGlobal("performance", { now: () => fakeNow });
+    try {
+      const { engine, dispatch } = makeEngine(false);
+      engine.mount();
+      const flushFrames = (count: number) => {
+        for (let i = 0; i < count; i += 1) {
+          fakeNow += 16.7;
+          const callbacks = [...rafCallbacks.values()];
+          rafCallbacks.clear();
+          for (const cb of callbacks) cb(fakeNow);
+        }
+      };
+      flushFrames(30);
+      const lambdaSpinning = engine.getSnapshot().rotation[0];
+      expect(lambdaSpinning).toBeGreaterThan(20); // auto-rotating
+
+      // Interaction: drag the idle globe, then release.
+      dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+      fakeNow += 50;
+      dispatch("pointermove", { pointerId: 1, clientX: 640, clientY: 400, pointerType: "mouse" });
+      fakeNow += 200; // hold still: no inertia on release
+      dispatch("pointerup", { pointerId: 1, clientX: 640, clientY: 400 });
+      const lambdaAfterDrag = engine.getSnapshot().rotation[0];
+
+      flushFrames(60); // ~1s: still paused
+      expect(engine.getSnapshot().rotation[0]).toBeCloseTo(lambdaAfterDrag, 6);
+
+      vi.advanceTimersByTime(3200); // resume timer fires
+      fakeNow += 3200;
+      flushFrames(60); // ~1s of resumed spin
+      expect(engine.getSnapshot().rotation[0]).toBeGreaterThan(lambdaAfterDrag + 1);
+      engine.destroy();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("arrow keys move the land the way the arrow points", () => {

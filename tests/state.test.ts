@@ -3,7 +3,7 @@ import { canTransition, initialState, reducer } from "../src/lib/state";
 
 describe("stage state machine", () => {
   it("idle -> globe -> flat -> globe -> idle", () => {
-    let state = initialState("auto", "idle", null);
+    let state = initialState("auto", "idle", null, "density");
     state = reducer(state, { type: "expand" });
     expect(state.stage).toBe("globe");
     state = reducer(state, { type: "unroll" });
@@ -15,7 +15,7 @@ describe("stage state machine", () => {
   });
 
   it("idle can unroll straight to flat, flat can collapse to idle", () => {
-    let state = initialState("auto", "idle", null);
+    let state = initialState("auto", "idle", null, "density");
     state = reducer(state, { type: "unroll" });
     expect(state.stage).toBe("flat");
     state = reducer(state, { type: "collapse" });
@@ -23,10 +23,10 @@ describe("stage state machine", () => {
   });
 
   it("invalid transitions are ignored, not thrown", () => {
-    const idle = initialState("auto", "idle", null);
+    const idle = initialState("auto", "idle", null, "density");
     expect(reducer(idle, { type: "rollUp" })).toBe(idle);
     expect(reducer(idle, { type: "collapse" })).toBe(idle);
-    const flat = initialState("auto", "flat", null);
+    const flat = initialState("auto", "flat", null, "density");
     expect(reducer(flat, { type: "expand" })).toBe(flat);
     expect(reducer(flat, { type: "unroll" })).toBe(flat);
   });
@@ -39,13 +39,13 @@ describe("stage state machine", () => {
   });
 
   it("engine stageChanged is authoritative", () => {
-    const state = initialState("auto", "idle", null);
+    const state = initialState("auto", "idle", null, "density");
     expect(reducer(state, { type: "stageChanged", stage: "flat" }).stage).toBe("flat");
     expect(reducer(state, { type: "stageChanged", stage: "idle" })).toBe(state);
   });
 
   it("selection/hover/theme/table actions", () => {
-    let state = initialState("auto", "flat", null);
+    let state = initialState("auto", "flat", null, "density");
     state = reducer(state, { type: "select", id: "840" });
     expect(state.selectedId).toBe("840");
     expect(reducer(state, { type: "select", id: "840" })).toBe(state);
@@ -59,5 +59,8 @@ describe("stage state machine", () => {
     expect(state.tableOpen).toBe(false);
     state = reducer(state, { type: "detailLoaded" });
     expect(state.detailLoaded).toBe(true);
+    state = reducer(state, { type: "dataset", id: "gdp" });
+    expect(state.datasetId).toBe("gdp");
+    expect(reducer(state, { type: "dataset", id: "gdp" })).toBe(state);
   });
 });

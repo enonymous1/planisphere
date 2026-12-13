@@ -45,12 +45,14 @@ const initial = assets.reduce((sum, path) => sum + gzipSize(path), 0);
 const geo110 = gzipSize(join(DIST, "data/countries-110m.json"));
 const geo50 = gzipSize(join(DIST, "data/countries-50m.json"));
 const dataset = gzipSize(join(DIST, "data/population-density.json"));
+const datasetGdp = gzipSize(join(DIST, "data/gdp-per-capita.json"));
 
 const rows = [
   ["initial JS+CSS (gzip)", initial, BUDGETS.initialJsCssGzip],
   ["countries-110m.json (gzip, first load)", geo110, BUDGETS.geometry110Gzip],
   ["countries-50m.json (gzip, lazy)", geo50, BUDGETS.geometry50Gzip],
   ["population-density.json (gzip)", dataset, BUDGETS.datasetGzip],
+  ["gdp-per-capita.json (gzip, lazy on switch)", datasetGdp, BUDGETS.datasetGzip],
 ];
 
 let failed = false;
@@ -67,7 +69,8 @@ const allowed = [
   "https://enonymous1.github.io/planisphere",
   "http://www.w3.org/",
   "https://github.com/enonymous1/planisphere",
-  "https://data.worldbank.org/indicator/EN.POP.DNST",
+  // Dataset source links (documentation only, never fetched).
+  "https://data.worldbank.org/indicator/",
   "https://react.dev/errors/",
 ];
 const textFiles = [

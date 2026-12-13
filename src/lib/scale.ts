@@ -1,42 +1,58 @@
 import type { ResolvedTheme } from "./types";
 
 /**
- * Population-density color scale.
+ * Choropleth color scale, shared by every dataset.
  *
- * Density spans five orders of magnitude (Greenland ~0.03/km², Monaco
- * ~19,000/km²), so a linear scale would paint almost every country the
+ * Both datasets span orders of magnitude (density: Greenland ~0.03/km²
+ * to Monaco ~19,000/km²; GDP per capita: Burundi ~$250 to Monaco
+ * ~$257,000), so a linear scale would paint almost every country the
  * same color and a quantile scale would hide the actual values behind
- * ranks. Log-spaced bins with round thresholds keep the legend honest:
- * each step is roughly a tripling of density.
+ * ranks. Each dataset declares log-spaced round thresholds in its
+ * descriptor (src/lib/datasets.ts); the legend shows the thresholds
+ * with country counts, so the bins stay honest.
  */
-export const DENSITY_THRESHOLDS = [1, 3, 10, 30, 100, 300, 1000] as const;
-export const BIN_COUNT = DENSITY_THRESHOLDS.length + 1;
 
-/** Bin index 0..7 for a density, or -1 for no-data. Never treats null as 0. */
-export function densityBin(density: number | null | undefined): number {
-  if (density == null || !Number.isFinite(density)) return -1;
+/** Every dataset uses 7 thresholds = 8 bins, one shared ramp. */
+export const BIN_COUNT = 8;
+
+/** Bin index 0..7 for a value, or -1 for no-data. Never treats null as 0. */
+export function valueBin(
+  value: number | null | undefined,
+  thresholds: readonly number[],
+): number {
+  if (value == null || !Number.isFinite(value)) return -1;
   let bin = 0;
-  while (bin < DENSITY_THRESHOLDS.length && density >= (DENSITY_THRESHOLDS[bin] ?? Infinity)) {
+  while (bin < thresholds.length && value >= (thresholds[bin] ?? Infinity)) {
     bin += 1;
   }
   return bin;
 }
 
-export function binLabel(bin: number): string {
+export function binLabel(
+  bin: number,
+  thresholds: readonly number[],
+  formatEdge: (value: number) => string,
+): string {
   if (bin < 0) return "No data";
-  if (bin === 0) return `< ${DENSITY_THRESHOLDS[0]}`;
-  if (bin === BIN_COUNT - 1) {
-    return `≥ ${formatDensity(DENSITY_THRESHOLDS[DENSITY_THRESHOLDS.length - 1] ?? 1000)}`;
+  if (bin === 0) return `< ${formatEdge(thresholds[0] ?? 0)}`;
+  if (bin === thresholds.length) {
+    return `≥ ${formatEdge(thresholds[thresholds.length - 1] ?? 0)}`;
   }
-  return `${DENSITY_THRESHOLDS[bin - 1] ?? 0}–${DENSITY_THRESHOLDS[bin] ?? 0}`;
+  return `${formatEdge(thresholds[bin - 1] ?? 0)}–${formatEdge(thresholds[bin] ?? 0)}`;
 }
 
+/** People/km²: small values keep decimals, large ones round. */
 export function formatDensity(value: number): string {
   if (value >= 1000) return value.toLocaleString("en-US", { maximumFractionDigits: 0 });
   if (value >= 100) return value.toFixed(0);
   if (value >= 10) return value.toFixed(1);
   if (value >= 1) return value.toFixed(2);
   return value.toFixed(3);
+}
+
+/** Current US$: whole dollars, thousands separators. */
+export function formatUsd(value: number): string {
+  return `$${Math.round(value).toLocaleString("en-US")}`;
 }
 
 export function formatPopulation(value: number | null): string {
@@ -52,7 +68,7 @@ export function formatArea(value: number | null): string {
 /**
  * Sequential monochrome-ink ramp. Light theme: pale gray-blue to near
  * black. Dark theme: deep slate to near white. Luminance is monotonic in
- * both (unit-tested), so "darker/brighter = denser" reads consistently
+ * both (unit-tested), so "darker/brighter = more" reads consistently
  * and the ramp survives grayscale printing.
  */
 export const RAMPS: Record<ResolvedTheme, readonly string[]> = {

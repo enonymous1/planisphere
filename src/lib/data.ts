@@ -1,7 +1,8 @@
 import { geoArea, geoCentroid } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
-import type { Country, CountryDatum, CountryFeature, DensityDataset } from "./types";
+import type { DatasetDescriptor } from "./datasets";
+import type { Country, CountryFeature, DatasetFile, DatasetRow } from "./types";
 
 /**
  * Geometry/data loading and the runtime join. All fetches are same-origin
@@ -25,10 +26,10 @@ export async function fetchGeometry(tier: GeometryTier): Promise<CountryFeature[
   return collection.features as CountryFeature[];
 }
 
-export async function fetchDataset(): Promise<DensityDataset> {
-  const res = await fetch(dataUrl("population-density.json"));
-  if (!res.ok) throw new Error(`population-density.json: HTTP ${res.status}`);
-  return (await res.json()) as DensityDataset;
+export async function fetchDataset(descriptor: DatasetDescriptor): Promise<DatasetFile> {
+  const res = await fetch(dataUrl(descriptor.file));
+  if (!res.ok) throw new Error(`${descriptor.file}: HTTP ${res.status}`);
+  return (await res.json()) as DatasetFile;
 }
 
 export function normalizeId(id: string | number | undefined | null): string | null {
@@ -43,10 +44,10 @@ export function normalizeId(id: string | number | undefined | null): string | nu
  */
 export function joinCountries(
   features: readonly CountryFeature[],
-  dataset: DensityDataset,
+  dataset: DatasetFile,
   cache?: readonly Country[],
 ): Country[] {
-  const byId = new Map<string, CountryDatum>(dataset.countries.map((c) => [c.id, c]));
+  const byId = new Map<string, DatasetRow>(dataset.countries.map((c) => [c.id, c]));
   // Centroid/area only drive labels and focus zoom; reusing the 110m
   // values for the 50m tier avoids a main-thread hitch (241 spherical
   // centroid computations) in the middle of the unroll transition.
@@ -76,8 +77,8 @@ export function joinCountries(
  */
 export function unmatchedDatasetRows(
   features: readonly CountryFeature[],
-  dataset: DensityDataset,
-): CountryDatum[] {
+  dataset: DatasetFile,
+): DatasetRow[] {
   const ids = new Set(features.map((f) => normalizeId(f.id)).filter(Boolean));
   return dataset.countries.filter((c) => !ids.has(c.id));
 }
