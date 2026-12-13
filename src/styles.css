@@ -421,8 +421,16 @@ body {
 
 .detail-card {
   position: absolute;
-  right: 20px;
-  bottom: 108px;
+  /* Top-left under the wordmark (v0.2.2): wordmark occupies
+     ~18px padding + ~41px of text, so 76px leaves a clear gap.
+     max-height keeps the card clear of the legend sharing the
+     left column at short viewports; overflow scrolls with the
+     themed scrollbar instead of overlapping. */
+  left: 20px;
+  top: 76px;
+  max-height: calc(100dvh - 76px - 340px);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   width: min(320px, calc(100vw - 40px));
   padding: 18px 20px 14px;
   border: 1px solid var(--panel-border);
@@ -586,6 +594,25 @@ body {
   z-index: 25;
 }
 
+/* Short desktop viewports: compact the legend so the left column
+   (wordmark + detail card + legend) never overlaps. The card's
+   max-height above reserves 340px below it: 108px bottom offset +
+   ~223px compact legend + gap. */
+@media (min-width: 641px) and (max-height: 760px) {
+  .legend {
+    padding: 10px 12px;
+  }
+  .legend h2 {
+    margin-bottom: 6px;
+  }
+  .legend ul {
+    gap: 3px;
+  }
+  .legend li {
+    font-size: 12px;
+  }
+}
+
 /* ------------------------------------------------------------ mobile */
 
 @media (max-width: 640px) {
@@ -620,9 +647,12 @@ body {
     font-size: 12px;
   }
   .detail-card {
+    /* Mobile keeps the full-width bottom sheet. */
     left: 14px;
     right: 14px;
+    top: auto;
     bottom: 118px;
+    max-height: calc(100dvh - 118px - 76px);
     width: auto;
   }
   .data-table-panel {

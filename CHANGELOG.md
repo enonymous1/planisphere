@@ -11,6 +11,11 @@
   only deselect, drags never home, and double-click unroll
   snap-completes the home so the morph starts centered on the
   clicked country. Hint text updated to say so.
+- **Detail card top-left on desktop.** The country card moves from
+  bottom-right to under the wordmark, sharing the left column with
+  the legend; at short viewports the legend compacts and the card
+  caps its height with a themed scrollbar so they never overlap.
+  Mobile keeps the full-width bottom sheet.
 
 ## v0.2.1 — 2026-12-12
 
