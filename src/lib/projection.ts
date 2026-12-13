@@ -115,7 +115,7 @@ export function interpolatedRawInvert(
   };
 }
 
-export function createMorphProjection(t: number): GeoProjection {
+export function createMorphProjection(t: number, precision = 0.45): GeoProjection {
   const raw: RawProjection = interpolatedRaw(t);
   raw.invert = interpolatedRawInvert(t);
   const projection = geoProjection(raw);
@@ -124,7 +124,7 @@ export function createMorphProjection(t: number): GeoProjection {
   } else {
     projection.clipAngle(clipAngleForMorph(t));
   }
-  projection.precision(0.1);
+  projection.precision(precision);
   return projection;
 }
 

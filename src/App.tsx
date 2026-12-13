@@ -42,6 +42,7 @@ export function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GlobeEngine | null>(null);
   const datasetRef = useRef<DensityDataset | null>(null);
+  const countriesRef = useRef<Country[]>([]);
   const resolvedTheme = resolveTheme(state.themeMode, systemDark);
   const resolvedThemeRef = useRef(resolvedTheme);
   resolvedThemeRef.current = resolvedTheme;
@@ -67,7 +68,7 @@ export function App() {
       fetchGeometry("50m"),
       datasetRef.current ? Promise.resolve(datasetRef.current) : fetchDataset(),
     ]);
-    return joinCountries(features, data);
+    return joinCountries(features, data, countriesRef.current);
   }, []);
 
   // Engine lifecycle. StrictMode mounts, destroys, and remounts this
@@ -112,7 +113,9 @@ export function App() {
         if (cancelled) return;
         datasetRef.current = data;
         setDataset(data);
-        setCountries(joinCountries(features, data));
+        const joined = joinCountries(features, data);
+        countriesRef.current = joined;
+        setCountries(joined);
       })
       .catch((error: unknown) => {
         if (!cancelled) {

@@ -221,7 +221,7 @@ async function main() {
     await page.getByRole("button", { name: "Unroll map" }).click();
     const samples = [];
     let midShotTaken = false;
-    for (let i = 0; i < 40; i += 1) {
+    for (let i = 0; i < 120; i += 1) {
       const morph = await page.evaluate(() => window.planisphere.getSnapshot().morph);
       samples.push(Number(morph.toFixed(3)));
       if (!midShotTaken && morph > 0.35 && morph < 0.75) {
@@ -231,7 +231,7 @@ async function main() {
         console.log("shot screenshots/transition-mid.png");
       }
       if (morph >= 1) break;
-      await page.waitForTimeout(90);
+      await page.waitForTimeout(30);
     }
     const intermediate = samples.filter((m) => m > 0.02 && m < 0.98);
     const monotonic = samples.every((m, i) => i === 0 || m >= samples[i - 1] - 0.001);

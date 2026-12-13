@@ -44,18 +44,26 @@ export function normalizeId(id: string | number | undefined | null): string | nu
 export function joinCountries(
   features: readonly CountryFeature[],
   dataset: DensityDataset,
+  cache?: readonly Country[],
 ): Country[] {
   const byId = new Map<string, CountryDatum>(dataset.countries.map((c) => [c.id, c]));
+  // Centroid/area only drive labels and focus zoom; reusing the 110m
+  // values for the 50m tier avoids a main-thread hitch (241 spherical
+  // centroid computations) in the middle of the unroll transition.
+  const cached = new Map(
+    (cache ?? []).filter((c) => c.id).map((c) => [c.id as string, c]),
+  );
   return features.map((f) => {
     const id = normalizeId(f.id);
-    const centroid = geoCentroid(f);
+    const hit = id ? cached.get(id) : undefined;
+    const centroid = hit ? hit.centroid : geoCentroid(f);
     return {
       id,
       name: f.properties.name,
       feature: f,
       datum: id ? (byId.get(id) ?? null) : null,
       centroid: [centroid[0], centroid[1]],
-      area: geoArea(f),
+      area: hit ? hit.area : geoArea(f),
     };
   });
 }

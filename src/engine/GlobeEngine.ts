@@ -107,6 +107,7 @@ const PALETTES: Record<ResolvedTheme, Palette> = {
   },
 };
 
+const GRATICULE = geoGraticule10();
 const UNROLL_ZOOM_THRESHOLD = 1.55;
 const ROLLUP_ZOOM_THRESHOLD = 0.82;
 
@@ -249,8 +250,10 @@ export class GlobeEngine {
     if (this.stage === "flat") return;
     this.setStage("flat");
     this.flatZoom = 1;
-    this.requestDetail();
-    this.animateTo(this.stageView("flat"), 1500);
+    // Fetch the 50m tier when the morph lands, not when it starts:
+    // parsing 756 KB of TopoJSON mid-transition would eat the first
+    // frames. The map sharpens once settled — honest lazy loading.
+    this.animateTo(this.stageView("flat"), 1500, () => this.requestDetail());
   }
 
   rollUp(): void {
@@ -335,7 +338,11 @@ export class GlobeEngine {
   }
 
   private projectionFor(view: ViewState): GeoProjection {
-    const projection = createMorphProjection(view.morph);
+    // Adaptive resampling: coarser while anything moves (the eye cannot
+    // see it mid-gesture), finer when settled. Projection is the frame
+    // budget on modest hardware.
+    const moving = this.tween != null || this.inertia != null || this.pointers.size > 0;
+    const projection = createMorphProjection(view.morph, moving ? 1.4 : 0.45);
     projection.rotate([...rotationFromQuaternion(view.quaternion)]);
     projection.scale(view.scale);
     projection.translate(view.translate);
@@ -513,46 +520,49 @@ export class GlobeEngine {
       ctx.globalAlpha = 1;
     }
 
-    // Graticule, fading as the map flattens.
-    ctx.beginPath();
-    path(geoGraticule10());
-    ctx.strokeStyle = palette.graticule;
-    ctx.globalAlpha = 1 - morph * 0.45;
-    ctx.lineWidth = 0.5;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+    // Graticule, fading as the map flattens; skipped once mostly flat
+    // (it is nearly invisible there and resampling it costs frames).
+    if (morph < 0.6) {
+      ctx.beginPath();
+      path(GRATICULE);
+      ctx.strokeStyle = palette.graticule;
+      ctx.globalAlpha = 1 - morph * 0.45;
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
 
     // Countries: monochrome land cross-fading into the choropleth.
+    // Fill and border share one path pass — re-projecting every polygon
+    // a second time for borders was the frame budget.
     const countries = this.currentCountries();
+    ctx.strokeStyle = palette.border;
+    ctx.lineWidth = morph > 0.5 ? 0.55 : 0.4;
     for (const country of countries) {
       ctx.beginPath();
       path(country.feature);
       const bin = densityBin(country.datum?.density);
-      if (bin < 0 && morph > 0.02) {
-        ctx.fillStyle = mixHex(palette.land, binColor(-1, this.theme), morph);
-        ctx.fill();
+      ctx.fillStyle = mixHex(palette.land, binColor(bin, this.theme), morph);
+      ctx.fill();
+      // Hatch only once settled flat: path.bounds re-projects the
+      // feature, and Antarctica's bounds span the whole map.
+      if (bin < 0 && morph >= 0.98 && this.tween == null) {
         ctx.save();
         ctx.clip();
         ctx.strokeStyle =
           this.theme === "dark" ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.22)";
         ctx.globalAlpha = morph;
         ctx.lineWidth = 0.7;
-        const bounds = path.bounds(country.feature);
-        hatch(ctx, bounds);
+        hatch(ctx, path.bounds(country.feature));
         ctx.restore();
         ctx.globalAlpha = 1;
-      } else {
-        ctx.fillStyle = mixHex(palette.land, binColor(bin, this.theme), morph);
-        ctx.fill();
+        ctx.strokeStyle = palette.border;
+        ctx.lineWidth = morph > 0.5 ? 0.55 : 0.4;
+        ctx.beginPath();
+        path(country.feature);
       }
+      ctx.stroke();
     }
-
-    // Borders.
-    ctx.beginPath();
-    for (const country of countries) path(country.feature);
-    ctx.strokeStyle = palette.border;
-    ctx.lineWidth = morph > 0.5 ? 0.55 : 0.4;
-    ctx.stroke();
 
     // Sphere rim while it is still a globe.
     if (morph < 0.98) {

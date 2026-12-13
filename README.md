@@ -121,7 +121,7 @@ through intermediate values monotonically.
 
 Natural Earth boundaries via world-atlas TopoJSON: **110m** (~38 KB
 gzip) loads first for the globe; **50m** (~233 KB gzip) is fetched
-only when the unroll starts. While anything is moving (rotation,
+when the unroll lands. While anything is moving (rotation,
 inertia, morph) the engine renders 110m; settled in the flat view it
 renders 50m where the detail is visible. Device pixel ratio is
 capped at 2.

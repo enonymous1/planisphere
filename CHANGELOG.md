@@ -14,7 +14,7 @@ First release.
   `GlobeEngine`; modular D3 (`d3-geo`, `topojson-client`), hand-rolled
   typed versor math, no runtime CDN or external calls.
 - Lazy geometry tiers: Natural Earth 110m on first load, 50m fetched
-  only when the unroll starts; DPR capped at 2; 110m while moving,
+  when the unroll lands; DPR capped at 2; 110m while moving,
   50m when settled flat.
 - Labels by zoom tier (continents on the globe, collision-suppressed
   country labels flat), deep links (`?view=flat&country=840`),
