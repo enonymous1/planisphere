@@ -16,6 +16,7 @@ import { binColor, densityBin } from "../lib/scale";
 import type { Country, LonLat, Quaternion, ResolvedTheme, Stage } from "../lib/types";
 import {
   cartesian,
+  conjugate,
   deltaQuaternion,
   multiply,
   quaternionFromRotation,
@@ -140,6 +141,8 @@ export class GlobeEngine {
   private dragStart: { x: number; y: number; time: number; moved: boolean } | null = null;
   private lastDragPoint: LonLat | null = null;
   private lastDragQuaternion: Quaternion | null = null;
+  private dragSamples: { time: number; quaternion: Quaternion }[] = [];
+  /** Per-frame rotation step, decayed toward identity each frame. */
   private inertia: { delta: Quaternion; speed: number } | null = null;
   private pinchDistance: number | null = null;
   private lastFrameTime = 0;
@@ -208,11 +211,19 @@ export class GlobeEngine {
     return this.mounted;
   }
 
-  getSnapshot(): { stage: Stage; morph: number; scale: number; detailLoaded: boolean } {
+  getSnapshot(): {
+    stage: Stage;
+    morph: number;
+    scale: number;
+    rotation: [number, number, number];
+    detailLoaded: boolean;
+  } {
+    const [lambda, phi, gamma] = rotationFromQuaternion(this.view.quaternion);
     return {
       stage: this.stage,
       morph: this.view.morph,
       scale: this.view.scale,
+      rotation: [lambda, phi, gamma],
       detailLoaded: this.countries50 != null,
     };
   }
@@ -375,6 +386,24 @@ export class GlobeEngine {
     this.startLoop();
   }
 
+  /**
+   * Snap-complete any in-flight tween. Gestures call this instead of
+   * cancelling: v0.1.0 set tween = null on pointerdown/wheel, which
+   * froze the unroll morph mid-flight while stage was already "flat" —
+   * monochrome land, continent labels, and no choropleth, permanently.
+   * Landing on the tween's target keeps stage, morph, scale, and the
+   * onDone side effects (50m detail load) mutually consistent.
+   */
+  private finishTween(): void {
+    if (!this.tween) return;
+    const { to, onDone } = this.tween;
+    this.tween = null;
+    this.view = { ...to, translate: [...to.translate] };
+    this.dirty = true;
+    onDone?.();
+    this.startLoop();
+  }
+
   private requestDetail(): void {
     if (this.detailRequested) return;
     this.detailRequested = true;
@@ -446,16 +475,18 @@ export class GlobeEngine {
         done?.();
       }
     } else if (this.inertia) {
-      const decay = Math.pow(0.94, dt / 16.7);
-      this.inertia.speed *= decay;
-      if (this.inertia.speed < 0.00002) {
-        this.inertia = null;
-      } else {
-        const scaled = slerp([1, 0, 0, 0], this.inertia.delta, Math.min(1, dt / 16.7));
-        this.view.quaternion = multiply(scaled, this.view.quaternion);
-        this.dirty = true;
-        active = true;
-      }
+      // Apply this frame's step, then decay the step itself toward
+      // identity. (v0.1.0 decayed only a separate speed gate while
+      // applying the full step every frame — a flick spun the globe
+      // hundreds of degrees.) Total coast is ~10 frames of velocity.
+      const scaled = slerp([1, 0, 0, 0], this.inertia.delta, dt / 16.7);
+      this.view.quaternion = multiply(this.view.quaternion, scaled);
+      const decay = Math.pow(0.9, dt / 16.7);
+      this.inertia.delta = slerp([1, 0, 0, 0], this.inertia.delta, decay);
+      this.inertia.speed = quaternionAngle(this.inertia.delta);
+      if (this.inertia.speed < 0.0002) this.inertia = null;
+      this.dirty = true;
+      active = true;
     } else if (
       this.stage === "idle" &&
       !this.options.reducedMotion &&
@@ -463,10 +494,13 @@ export class GlobeEngine {
       (typeof document === "undefined" || !document.hidden)
     ) {
       // Slow idle rotation: one revolution in about two minutes.
+      // Lambda increases, so land drifts right — the Earth-like
+      // eastward spin (verified against geoOrthographic: a fixed
+      // lon/lat projects further right as lambda grows).
       const degrees = (dt / 1000) * 3;
       this.view.quaternion = multiply(
-        quaternionFromRotation([-degrees, 0, 0]),
         this.view.quaternion,
+        quaternionFromRotation([degrees, 0, 0]),
       );
       this.dirty = true;
       active = true;
@@ -542,7 +576,10 @@ export class GlobeEngine {
       ctx.beginPath();
       path(country.feature);
       const bin = densityBin(country.datum?.density);
-      ctx.fillStyle = mixHex(palette.land, binColor(bin, this.theme), morph);
+      // Color leads the geometry slightly (morph^0.75): the legend
+      // switches to flat at unroll start, so density should read
+      // early in the morph rather than only at the end.
+      ctx.fillStyle = mixHex(palette.land, binColor(bin, this.theme), Math.pow(morph, 0.75));
       ctx.fill();
       // Hatch only once settled flat: path.bounds re-projects the
       // feature, and Antarctica's bounds span the whole map.
@@ -697,8 +734,9 @@ export class GlobeEngine {
     this.canvas.setPointerCapture?.(event.pointerId);
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     this.inertia = null;
-    this.tween = null;
+    this.finishTween();
     if (this.pointers.size === 1) {
+      this.dragSamples = [];
       this.dragStart = { x: event.clientX, y: event.clientY, time: performance.now(), moved: false };
       const projection = this.projectionFor(this.view);
       const inverted = projection.invert?.(this.localPoint(event));
@@ -750,8 +788,21 @@ export class GlobeEngine {
       this.clampPan();
     } else {
       // Versor rotation: rotate the sphere so the grabbed point follows
-      // the pointer. Idle drag also expands — grabbing the globe is intent.
-      if (this.stage === "idle") this.expand();
+      // the pointer. Idle drag also expands — grabbing the globe is
+      // intent. Snap the expand and re-grab at the new scale, or the
+      // expand tween would fight the drag for its whole duration and
+      // the grabbed point would be computed at the idle scale.
+      if (this.stage === "idle") {
+        this.expand();
+        this.finishTween();
+        const projection = this.projectionFor(this.view);
+        const inverted = projection.invert?.(this.localPoint(event));
+        this.lastDragPoint = inverted ? [inverted[0], inverted[1]] : null;
+        this.lastDragQuaternion = this.view.quaternion;
+        this.dirty = true;
+        this.startLoop();
+        return;
+      }
       const projection = this.projectionFor({
         ...this.view,
         quaternion: this.lastDragQuaternion ?? this.view.quaternion,
@@ -762,11 +813,12 @@ export class GlobeEngine {
           cartesian(this.lastDragPoint),
           cartesian([inverted[0], inverted[1]]),
         );
-        const next = multiply(delta, this.lastDragQuaternion);
-        // Track release velocity for inertia.
-        const step = multiply(next, conjugate(this.view.quaternion));
-        this.inertia = { delta: step, speed: quaternionAngle(step) };
+        const next = multiply(this.lastDragQuaternion, delta);
         this.view.quaternion = next;
+        // Sample for release velocity (inertia), windowed at pointerup.
+        const now = performance.now();
+        this.dragSamples.push({ time: now, quaternion: next });
+        this.dragSamples = this.dragSamples.filter((s) => now - s.time <= 150);
       }
     }
     this.dirty = true;
@@ -800,14 +852,35 @@ export class GlobeEngine {
       }
       return;
     }
-    if (this.stage !== "flat" && this.inertia && this.inertia.speed > 0.0004) {
+    this.inertia = this.releaseInertia();
+    if (this.inertia) {
       this.startLoop();
     } else {
-      this.inertia = null;
       this.dirty = true;
       this.startLoop();
     }
   };
+
+  /**
+   * Fling velocity from drag samples in the last ~120ms, as a
+   * per-frame rotation step. No inertia under reduced motion, in the
+   * flat view, or if the pointer was held still before release.
+   */
+  private releaseInertia(): { delta: Quaternion; speed: number } | null {
+    if (this.stage === "flat" || this.options.reducedMotion) return null;
+    const now = performance.now();
+    const samples = this.dragSamples.filter((s) => now - s.time <= 120);
+    const first = samples[0];
+    const last = samples[samples.length - 1];
+    if (!first || !last || first === last) return null;
+    if (now - last.time > 80) return null;
+    const dt = last.time - first.time;
+    if (dt < 16) return null;
+    const total = multiply(conjugate(first.quaternion), last.quaternion);
+    const delta = slerp([1, 0, 0, 0], total, 16.7 / dt);
+    const speed = quaternionAngle(delta);
+    return speed > 0.0004 ? { delta, speed } : null;
+  }
 
   private onPointerLeave = (): void => {
     if (this.hoverId) {
@@ -837,26 +910,38 @@ export class GlobeEngine {
       case "ArrowUp":
       case "ArrowDown": {
         event.preventDefault();
+        // Snap any in-flight morph first, or the tween would overwrite
+        // the pan/rotation on its next frame.
+        this.finishTween();
         if (this.stage === "flat") {
+          // Standard map pan: the arrow moves the view, so content
+          // shifts the opposite way (ArrowLeft reveals the left).
           const pan = 60;
           const dx = event.key === "ArrowLeft" ? pan : event.key === "ArrowRight" ? -pan : 0;
           const dy = event.key === "ArrowUp" ? pan : event.key === "ArrowDown" ? -pan : 0;
           this.view.translate = [this.view.translate[0] + dx, this.view.translate[1] + dy];
           this.clampPan();
         } else {
-          if (this.stage === "idle") this.expand();
-          const lambda =
-            event.key === "ArrowLeft" ? rotateStep : event.key === "ArrowRight" ? -rotateStep : 0;
-          const phi =
-            event.key === "ArrowUp" ? -rotateStep : event.key === "ArrowDown" ? rotateStep : 0;
-          const target = {
-            ...this.view,
-            quaternion: multiply(
-              quaternionFromRotation([lambda, phi, 0]),
-              this.view.quaternion,
-            ),
-          };
-          this.animateTo(target, 260);
+          // Globe arrows match drag feel: the land moves the way the
+          // arrow points. ArrowRight -> lambda up (center moves west),
+          // ArrowUp -> phi up (center moves south), as a drag would.
+          const wasIdle = this.stage === "idle";
+          if (wasIdle) this.setStage("globe");
+          const [lambda, phi, gamma] = rotationFromQuaternion(this.view.quaternion);
+          const nextLambda =
+            lambda +
+            (event.key === "ArrowRight" ? rotateStep : event.key === "ArrowLeft" ? -rotateStep : 0);
+          const nextPhi = clamp(
+            phi +
+              (event.key === "ArrowUp" ? rotateStep : event.key === "ArrowDown" ? -rotateStep : 0),
+            -85,
+            85,
+          );
+          const base = wasIdle ? this.stageView("globe") : this.view;
+          this.animateTo(
+            { ...base, quaternion: quaternionFromRotation([nextLambda, nextPhi, gamma]) },
+            260,
+          );
         }
         this.dirty = true;
         this.startLoop();
@@ -890,7 +975,7 @@ export class GlobeEngine {
       if (factor > 1) this.expand();
       return;
     }
-    this.tween = null;
+    this.finishTween();
     if (this.stage === "globe") {
       const next = this.view.scale * factor;
       if (next > this.globeScale() * UNROLL_ZOOM_THRESHOLD) {
@@ -953,10 +1038,6 @@ function angularDistance(a: LonLat, b: LonLat): number {
   const vb = cartesian(b);
   const dot = va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2];
   return Math.acos(Math.min(1, Math.max(-1, dot)));
-}
-
-function conjugate(q: Quaternion): Quaternion {
-  return [q[0], -q[1], -q[2], -q[3]];
 }
 
 function quaternionAngle(q: Quaternion): number {

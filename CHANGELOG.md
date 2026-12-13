@@ -1,5 +1,34 @@
 # Changelog
 
+## v0.1.1 — 2026-12-12
+
+Two bugs found in first hands-on testing, both fixed with guard tests:
+
+- **Choropleth never appeared if you gestured during the unroll.**
+  Pointer-down and wheel zoom cancelled the 1.5s morph tween
+  mid-flight while the stage was already "flat", freezing the map as
+  monochrome land with continent labels and a legend describing
+  colors that never arrived. Interrupting a transition now
+  snap-completes it (including the 50m detail load) instead of
+  freezing it. Choropleth color also leads the geometry slightly
+  during the morph so density reads earlier.
+- **Drag up/down was reversed** (left/right felt roughly right but
+  drifted). The versor math used an axis convention that did not
+  match D3's rotation frame, and the engine composed the drag delta
+  on the wrong side. Rewritten in D3's frame
+  (R = Rx(γ)·Ry(−φ)·Rz(λ)); inertia, idle spin, and arrow keys
+  audited under the same convention — land now follows the pointer
+  and the arrow keys, idle spin is Earth-like eastward. New tests
+  simulate real drags against `geoOrthographic` (grabbed point must
+  land on the pointer) — the self-consistency tests that shipped
+  green in v0.1.0 could not catch this class of bug.
+- Also: dragging the idle globe no longer fights the expand
+  transition, arrow keys from idle actually expand, and release
+  inertia no longer spins the globe hundreds of degrees after a
+  flick (found by the headless-browser drag check added for this
+  release; velocity now comes from drag samples and the step itself
+  decays).
+
 ## v0.1.0 — 2026-12-12
 
 First release.

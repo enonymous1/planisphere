@@ -10,6 +10,17 @@ import type { LonLat, Quaternion, Rotation } from "./types";
  * drag start/end points to unit vectors, take the quaternion rotating one
  * to the other, and compose it with the current rotation quaternion. The
  * sphere then moves as one rigid body — no pole flip, no gimbal weirdness.
+ *
+ * Frame convention (v0.1.1 — v0.1.0 used a permuted axis convention and
+ * the engine composed the drag delta on the wrong side, so dragging up
+ * moved the land down): cartesian vectors live in the frame
+ * x = lon 0 / lat 0, y = lon 90E, z = north pole, and a D3 rotation
+ * [lambda, phi, gamma] is the matrix R = Rx(gamma) * Ry(-phi) * Rz(lambda)
+ * in that frame (verified against d3-geo's geoRotation basis vectors).
+ * Quaternions are Hamilton [w, x, y, z]; multiply(a, b) applies b first,
+ * then a, matching matrix product Ra * Rb. A drag therefore composes as
+ * multiply(current, delta). tests/versor.test.ts simulates real drags
+ * against geoOrthographic so this convention cannot drift again.
  */
 
 const DEG = Math.PI / 180;
@@ -21,35 +32,36 @@ export function cartesian([lon, lat]: LonLat): [number, number, number] {
   return [cosPhi * Math.cos(lambda), cosPhi * Math.sin(lambda), Math.sin(phi)];
 }
 
+function axisQuaternion(axis: 0 | 1 | 2, degrees: number): Quaternion {
+  const half = (degrees / 2) * DEG;
+  const q: [number, number, number, number] = [Math.cos(half), 0, 0, 0];
+  q[axis + 1] = Math.sin(half);
+  return q;
+}
+
 /** Quaternion for a D3 rotation triple [lambda, phi, gamma] in degrees. */
 export function quaternionFromRotation([lambda, phi, gamma]: Rotation): Quaternion {
-  const l = (lambda / 2) * DEG;
-  const p = (phi / 2) * DEG;
-  const g = (gamma / 2) * DEG;
-  const sl = Math.sin(l);
-  const cl = Math.cos(l);
-  const sp = Math.sin(p);
-  const cp = Math.cos(p);
-  const sg = Math.sin(g);
-  const cg = Math.cos(g);
-  return [
-    cl * cp * cg + sl * sp * sg,
-    sl * cp * cg - cl * sp * sg,
-    cl * sp * cg + sl * cp * sg,
-    cl * cp * sg - sl * sp * cg,
-  ];
+  // q = qx(gamma) * qy(-phi) * qz(lambda), mirroring R above.
+  return multiply(
+    multiply(axisQuaternion(0, gamma), axisQuaternion(1, -phi)),
+    axisQuaternion(2, lambda),
+  );
 }
 
 /** D3 rotation triple for a quaternion. */
 export function rotationFromQuaternion(q: Quaternion): Rotation {
-  // Axis permutation follows the versor convention (Bostock/Fil, ISC):
-  // quaternion components map to Euler angles [lambda, phi, gamma] with
-  // lambda about the polar axis in D3's rotated frame.
   const [w, x, y, z] = normalize(q);
+  // Elements of R(q) needed to invert R = Rx(gamma) * Ry(-phi) * Rz(lambda):
+  // lambda = atan2(-R01, R00), phi = asin(-R02), gamma = atan2(-R12, R22).
+  const r00 = 1 - 2 * (y * y + z * z);
+  const r01 = 2 * (x * y - w * z);
+  const r02 = 2 * (x * z + w * y);
+  const r12 = 2 * (y * z - w * x);
+  const r22 = 1 - 2 * (x * x + y * y);
   return [
-    Math.atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y)) / DEG,
-    Math.asin(clamp(2 * (w * y - z * x), -1, 1)) / DEG,
-    Math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)) / DEG,
+    cleanZero(Math.atan2(-r01, r00) / DEG),
+    cleanZero(Math.asin(clamp(-r02, -1, 1)) / DEG),
+    cleanZero(Math.atan2(-r12, r22) / DEG),
   ];
 }
 
@@ -62,6 +74,10 @@ export function multiply(a: Quaternion, b: Quaternion): Quaternion {
     aw * by - ax * bz + ay * bw + az * bx,
     aw * bz + ax * by - ay * bx + az * bw,
   ]);
+}
+
+export function conjugate(q: Quaternion): Quaternion {
+  return [q[0], -q[1], -q[2], -q[3]];
 }
 
 /** Quaternion rotating unit vector `a` to unit vector `b` (shortest arc). */
@@ -79,9 +95,7 @@ export function deltaQuaternion(
   if (length === 0) return [1, 0, 0, 0];
   const halfAngle = Math.acos(clamp(dot, -1, 1)) / 2;
   const s = Math.sin(halfAngle) / length;
-  // Same axis permutation as rotationFromQuaternion: the cross-product
-  // axis [x, y, z] enters the quaternion as [z, -y, x].
-  return normalize([Math.cos(halfAngle), cross[2] * s, -cross[1] * s, cross[0] * s]);
+  return normalize([Math.cos(halfAngle), cross[0] * s, cross[1] * s, cross[2] * s]);
 }
 
 /** Spherical linear interpolation between two rotation quaternions. */
@@ -121,4 +135,8 @@ export function normalize(q: Quaternion): Quaternion {
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+function cleanZero(value: number): number {
+  return value === 0 ? 0 : value;
 }

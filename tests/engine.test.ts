@@ -62,7 +62,7 @@ describe("GlobeEngine lifecycle", () => {
     vi.unstubAllGlobals();
   });
 
-  function makeEngine() {
+  function makeEngine(reducedMotion = true) {
     const { canvas, listeners } = stubCanvas();
     const stages: Stage[] = [];
     const loadDetail = vi.fn(async () => []);
@@ -74,9 +74,14 @@ describe("GlobeEngine lifecycle", () => {
         onHover: () => undefined,
         onDetailLoaded: () => undefined,
       },
-      { reducedMotion: true, theme: "dark", initialStage: "idle", loadDetail },
+      { reducedMotion, theme: "dark", initialStage: "idle", loadDetail },
     );
-    return { engine, listeners, stages, loadDetail };
+    const dispatch = (type: string, event: Record<string, unknown>) => {
+      for (const fn of listeners.get(type) ?? []) {
+        (fn as (e: Record<string, unknown>) => void)(event);
+      }
+    };
+    return { engine, listeners, stages, loadDetail, dispatch };
   }
 
   it("mount is idempotent: no duplicate listeners", () => {
@@ -139,6 +144,147 @@ describe("GlobeEngine lifecycle", () => {
     engine.unroll();
     // No tween pending: morph already at the endpoint.
     expect(engine.getSnapshot().morph).toBe(1);
+    engine.destroy();
+  });
+
+  /**
+   * v0.1.0 bug: a gesture during the 1500ms unroll cancelled the tween
+   * mid-flight (tween = null), freezing morph near 0 while stage was
+   * already "flat" — monochrome land, continent labels, no choropleth,
+   * ever. Interrupting a tween must snap-complete it instead.
+   */
+  it("pointerdown mid-unroll snap-completes the morph and loads detail", () => {
+    const { engine, dispatch, loadDetail } = makeEngine(false);
+    engine.mount();
+    engine.expand();
+    engine.unroll();
+    expect(engine.getSnapshot().stage).toBe("flat");
+    expect(engine.getSnapshot().morph).toBeLessThan(0.1);
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    expect(engine.getSnapshot().morph).toBe(1);
+    expect(loadDetail).toHaveBeenCalledTimes(1);
+    engine.destroy();
+  });
+
+  it("wheel mid-unroll snap-completes the morph, then zooms the flat map", () => {
+    const { engine, dispatch, loadDetail } = makeEngine(false);
+    engine.mount();
+    engine.expand();
+    engine.unroll();
+    const fitScale = engine.getSnapshot().scale;
+    dispatch("wheel", { deltaY: -240, preventDefault: () => undefined });
+    expect(engine.getSnapshot().stage).toBe("flat");
+    expect(engine.getSnapshot().morph).toBe(1);
+    expect(engine.getSnapshot().scale).toBeGreaterThan(fitScale);
+    expect(loadDetail).toHaveBeenCalledTimes(1);
+    engine.destroy();
+  });
+
+  it("wheel mid-rollup snap-completes back to the globe", () => {
+    const { engine, dispatch } = makeEngine(false);
+    engine.mount();
+    engine.expand();
+    engine.unroll();
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    dispatch("pointerup", { pointerId: 1, clientX: 600, clientY: 400 });
+    engine.rollUp();
+    expect(engine.getSnapshot().stage).toBe("globe");
+    dispatch("wheel", { deltaY: 60, preventDefault: () => undefined });
+    expect(engine.getSnapshot().morph).toBe(0);
+    expect(engine.getSnapshot().stage).toBe("globe");
+    engine.destroy();
+  });
+
+  /**
+   * Drag feel contract (v0.1.0 shipped it inverted vertically): the
+   * land follows the pointer. Initial rotation is [20, -18, 0], so
+   * dragging up must move the view center south (phi increases, as
+   * panning a flat map up does) with lambda steady, and dragging
+   * right must move it west (lambda increases) with phi steady —
+   * no roll drift either way.
+   */
+  it("drag up moves land up; drag right moves land right", () => {
+    const up = makeEngine();
+    up.engine.mount();
+    up.engine.expand();
+    up.dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    up.dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 600,
+      clientY: 300,
+      pointerType: "mouse",
+    });
+    const [lambdaUp, phiUp] = up.engine.getSnapshot().rotation;
+    expect(phiUp).toBeGreaterThan(-11);
+    expect(Math.abs(lambdaUp - 20)).toBeLessThan(1);
+    up.engine.destroy();
+
+    const right = makeEngine();
+    right.engine.mount();
+    right.engine.expand();
+    right.dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    right.dispatch("pointermove", {
+      pointerId: 1,
+      clientX: 700,
+      clientY: 400,
+      pointerType: "mouse",
+    });
+    const [lambdaRight, phiRight] = right.engine.getSnapshot().rotation;
+    expect(lambdaRight).toBeGreaterThan(27);
+    expect(Math.abs(phiRight - -18)).toBeLessThan(1);
+    right.engine.destroy();
+  });
+
+  /**
+   * Inertia must coast a bounded amount and settle. v0.1.0 decayed
+   * only a speed gate while applying the full per-move step every
+   * frame, so a flick spun the globe hundreds of degrees (caught by
+   * a headless-browser drag, invisible to unit tests that never
+   * flushed rAF). This test flushes frames.
+   */
+  it("release inertia coasts bounded and settles", () => {
+    let fakeNow = 0;
+    vi.stubGlobal("performance", { now: () => fakeNow });
+    const { engine, dispatch } = makeEngine(false);
+    engine.mount();
+    engine.expand();
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400 });
+    fakeNow = 50;
+    dispatch("pointermove", { pointerId: 1, clientX: 600, clientY: 340, pointerType: "mouse" });
+    fakeNow = 100;
+    dispatch("pointermove", { pointerId: 1, clientX: 600, clientY: 300, pointerType: "mouse" });
+    fakeNow = 110;
+    dispatch("pointerup", { pointerId: 1, clientX: 600, clientY: 300 });
+    const phiAtRelease = engine.getSnapshot().rotation[1];
+
+    const flushFrames = (count: number) => {
+      for (let i = 0; i < count; i += 1) {
+        fakeNow += 16.7;
+        const callbacks = [...rafCallbacks.values()];
+        rafCallbacks.clear();
+        for (const cb of callbacks) cb(fakeNow);
+      }
+    };
+    flushFrames(180); // ~3 seconds of frames
+    const phiSettled = engine.getSnapshot().rotation[1];
+    flushFrames(60);
+    // Coasted further in the drag direction, but bounded (drag itself
+    // moved phi ~17 degrees; coast must not add a spin), then settled.
+    expect(phiSettled).toBeGreaterThan(phiAtRelease + 1);
+    expect(phiSettled - phiAtRelease).toBeLessThan(35);
+    expect(engine.getSnapshot().rotation[1]).toBeCloseTo(phiSettled, 9);
+    expect(Math.abs(engine.getSnapshot().rotation[0] - 20)).toBeLessThan(2);
+    engine.destroy();
+  });
+
+  it("arrow keys move the land the way the arrow points", () => {
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    engine.expand();
+    dispatch("keydown", { key: "ArrowRight", preventDefault: () => undefined });
+    expect(engine.getSnapshot().rotation[0]).toBeCloseTo(28, 6);
+    dispatch("keydown", { key: "ArrowUp", preventDefault: () => undefined });
+    expect(engine.getSnapshot().rotation[1]).toBeCloseTo(-10, 6);
     engine.destroy();
   });
 });

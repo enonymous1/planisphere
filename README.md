@@ -152,13 +152,13 @@ capped at 2.
 
 ## Bundle
 
-Measured v0.1.0 production build, enforced by
+Measured v0.1.1 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 
 | Payload | Gzip | Budget |
 | --- | ---: | ---: |
-| Initial JS + CSS | ≈92.9 KB | 115 KB |
+| Initial JS + CSS | ≈93.0 KB | 115 KB |
 | `countries-110m.json` (first load) | 38,423 B | 48 KB |
 | `population-density.json` | 7,270 B | 10 KB |
 | `countries-50m.json` (lazy, on unroll) | 232,879 B | 280 KB |
