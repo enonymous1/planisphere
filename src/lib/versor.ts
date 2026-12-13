@@ -1,0 +1,124 @@
+import type { LonLat, Quaternion, Rotation } from "./types";
+
+/**
+ * Versor dragging math, hand-rolled in TypeScript.
+ *
+ * The `versor` npm package is a tiny untyped helper; the math is ~60 lines
+ * and is core to this app's feel, so it lives here where it is typed and
+ * unit-tested instead of being an untyped dependency. The algorithm is the
+ * standard one from Mike Bostock's versor-dragging notebook: convert the
+ * drag start/end points to unit vectors, take the quaternion rotating one
+ * to the other, and compose it with the current rotation quaternion. The
+ * sphere then moves as one rigid body — no pole flip, no gimbal weirdness.
+ */
+
+const DEG = Math.PI / 180;
+
+export function cartesian([lon, lat]: LonLat): [number, number, number] {
+  const lambda = lon * DEG;
+  const phi = lat * DEG;
+  const cosPhi = Math.cos(phi);
+  return [cosPhi * Math.cos(lambda), cosPhi * Math.sin(lambda), Math.sin(phi)];
+}
+
+/** Quaternion for a D3 rotation triple [lambda, phi, gamma] in degrees. */
+export function quaternionFromRotation([lambda, phi, gamma]: Rotation): Quaternion {
+  const l = (lambda / 2) * DEG;
+  const p = (phi / 2) * DEG;
+  const g = (gamma / 2) * DEG;
+  const sl = Math.sin(l);
+  const cl = Math.cos(l);
+  const sp = Math.sin(p);
+  const cp = Math.cos(p);
+  const sg = Math.sin(g);
+  const cg = Math.cos(g);
+  return [
+    cl * cp * cg + sl * sp * sg,
+    sl * cp * cg - cl * sp * sg,
+    cl * sp * cg + sl * cp * sg,
+    cl * cp * sg - sl * sp * cg,
+  ];
+}
+
+/** D3 rotation triple for a quaternion. */
+export function rotationFromQuaternion(q: Quaternion): Rotation {
+  // Axis permutation follows the versor convention (Bostock/Fil, ISC):
+  // quaternion components map to Euler angles [lambda, phi, gamma] with
+  // lambda about the polar axis in D3's rotated frame.
+  const [w, x, y, z] = normalize(q);
+  return [
+    Math.atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y)) / DEG,
+    Math.asin(clamp(2 * (w * y - z * x), -1, 1)) / DEG,
+    Math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)) / DEG,
+  ];
+}
+
+export function multiply(a: Quaternion, b: Quaternion): Quaternion {
+  const [aw, ax, ay, az] = a;
+  const [bw, bx, by, bz] = b;
+  return normalize([
+    aw * bw - ax * bx - ay * by - az * bz,
+    aw * bx + ax * bw + ay * bz - az * by,
+    aw * by - ax * bz + ay * bw + az * bx,
+    aw * bz + ax * by - ay * bx + az * bw,
+  ]);
+}
+
+/** Quaternion rotating unit vector `a` to unit vector `b` (shortest arc). */
+export function deltaQuaternion(
+  a: readonly [number, number, number],
+  b: readonly [number, number, number],
+): Quaternion {
+  const cross: [number, number, number] = [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+  const dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const length = Math.hypot(cross[0], cross[1], cross[2]);
+  if (length === 0) return [1, 0, 0, 0];
+  const halfAngle = Math.acos(clamp(dot, -1, 1)) / 2;
+  const s = Math.sin(halfAngle) / length;
+  // Same axis permutation as rotationFromQuaternion: the cross-product
+  // axis [x, y, z] enters the quaternion as [z, -y, x].
+  return normalize([Math.cos(halfAngle), cross[2] * s, -cross[1] * s, cross[0] * s]);
+}
+
+/** Spherical linear interpolation between two rotation quaternions. */
+export function slerp(a: Quaternion, b: Quaternion, t: number): Quaternion {
+  const qa = normalize(a);
+  let qb = normalize(b);
+  let dot = qa[0] * qb[0] + qa[1] * qb[1] + qa[2] * qb[2] + qa[3] * qb[3];
+  if (dot < 0) {
+    qb = [-qb[0], -qb[1], -qb[2], -qb[3]];
+    dot = -dot;
+  }
+  if (dot > 0.9995) {
+    return normalize([
+      qa[0] + t * (qb[0] - qa[0]),
+      qa[1] + t * (qb[1] - qa[1]),
+      qa[2] + t * (qb[2] - qa[2]),
+      qa[3] + t * (qb[3] - qa[3]),
+    ]);
+  }
+  const theta = Math.acos(clamp(dot, -1, 1));
+  const sinTheta = Math.sin(theta);
+  const wa = Math.sin((1 - t) * theta) / sinTheta;
+  const wb = Math.sin(t * theta) / sinTheta;
+  return [
+    wa * qa[0] + wb * qb[0],
+    wa * qa[1] + wb * qb[1],
+    wa * qa[2] + wb * qb[2],
+    wa * qa[3] + wb * qb[3],
+  ];
+}
+
+export function normalize(q: Quaternion): Quaternion {
+  const length = Math.hypot(q[0], q[1], q[2], q[3]);
+  if (length === 0) return [1, 0, 0, 0];
+  return [q[0] / length, q[1] / length, q[2] / length, q[3] / length];
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}

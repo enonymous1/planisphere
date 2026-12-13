@@ -1,0 +1,69 @@
+{
+  "generated": "2026-12-13T04:07:09.516Z",
+  "commit": "uncommitted",
+  "shots": [
+    {
+      "file": "screenshots/desktop-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark"
+    },
+    {
+      "file": "screenshots/desktop-light.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    {
+      "file": "screenshots/mobile-dark.png",
+      "width": 390,
+      "height": 844,
+      "theme": "dark"
+    },
+    {
+      "file": "screenshots/mobile-light.png",
+      "width": 390,
+      "height": 844,
+      "theme": "light"
+    },
+    {
+      "file": "screenshots/desktop-flat-dark.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark"
+    },
+    {
+      "file": "screenshots/transition-mid.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark"
+    }
+  ],
+  "axe": [
+    {
+      "label": "desktop-dark",
+      "violations": []
+    },
+    {
+      "label": "desktop-light",
+      "violations": []
+    },
+    {
+      "label": "desktop-flat-dark",
+      "violations": []
+    }
+  ],
+  "transition": {
+    "samples": [
+      0.021,
+      0.127,
+      0.246,
+      0.422,
+      0.995,
+      1,
+      1
+    ],
+    "intermediateCount": 4,
+    "monotonic": true
+  }
+}

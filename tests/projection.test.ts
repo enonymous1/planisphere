@@ -1,0 +1,78 @@
+import { geoEqualEarthRaw, geoOrthographicRaw } from "d3-geo";
+import { describe, expect, it } from "vitest";
+import {
+  clipAngleForMorph,
+  createMorphProjection,
+  EQUAL_EARTH_Y_EXTENT,
+  easeInOutCubic,
+  interpolatedRaw,
+  interpolateLogScale,
+} from "../src/lib/projection";
+
+describe("projection interpolation endpoints", () => {
+  it("t=0 is exactly orthographic", () => {
+    const raw = interpolatedRaw(0);
+    for (const [lambda, phi] of [[0, 0], [0.5, 0.3], [-1.2, -0.4], [1.5, 1.0]] as const) {
+      expect(raw(lambda, phi)).toEqual(geoOrthographicRaw(lambda, phi));
+    }
+  });
+
+  it("t=1 is exactly normalized Equal Earth", () => {
+    const raw = interpolatedRaw(1);
+    for (const [lambda, phi] of [[0, 0], [0.5, 0.3], [-1.2, -0.4], [3.0, 0.9]] as const) {
+      const [ex, ey] = geoEqualEarthRaw(lambda, phi);
+      expect(raw(lambda, phi)).toEqual([
+        ex / EQUAL_EARTH_Y_EXTENT,
+        ey / EQUAL_EARTH_Y_EXTENT,
+      ]);
+    }
+  });
+
+  it("midpoint lies between the endpoints", () => {
+    const lambda = 1.0;
+    const phi = 0.4;
+    const start = interpolatedRaw(0)(lambda, phi);
+    const mid = interpolatedRaw(0.5)(lambda, phi);
+    const end = interpolatedRaw(1)(lambda, phi);
+    expect(mid[0]).toBeCloseTo((start[0] + end[0]) / 2, 10);
+    expect(mid[1]).toBeCloseTo((start[1] + end[1]) / 2, 10);
+  });
+
+  it("clamps t outside [0,1]", () => {
+    expect(interpolatedRaw(-2)(0.3, 0.2)).toEqual(interpolatedRaw(0)(0.3, 0.2));
+    expect(interpolatedRaw(5)(0.3, 0.2)).toEqual(interpolatedRaw(1)(0.3, 0.2));
+  });
+
+  it("clip angle goes 90 (globe) to ~180 (flat)", () => {
+    expect(clipAngleForMorph(0)).toBe(90);
+    expect(clipAngleForMorph(1)).toBeCloseTo(179.9, 10);
+    expect(clipAngleForMorph(0.5)).toBeGreaterThan(90);
+    expect(clipAngleForMorph(0.5)).toBeLessThan(179.9);
+  });
+
+  it("projection inverts its own output at both endpoints", () => {
+    for (const t of [0, 0.5, 1]) {
+      const projection = createMorphProjection(t);
+      projection.scale(200).translate([400, 300]).rotate([20, -10, 0]);
+      const point = projection([-30, 25]);
+      expect(point).not.toBeNull();
+      const back = projection.invert!(point!);
+      expect(back?.[0]).toBeCloseTo(-30, 4);
+      expect(back?.[1]).toBeCloseTo(25, 4);
+    }
+  });
+});
+
+describe("easing and scale interpolation", () => {
+  it("easeInOutCubic endpoints and midpoint", () => {
+    expect(easeInOutCubic(0)).toBe(0);
+    expect(easeInOutCubic(1)).toBe(1);
+    expect(easeInOutCubic(0.5)).toBeCloseTo(0.5, 10);
+  });
+
+  it("log scale interpolation is geometric", () => {
+    expect(interpolateLogScale(100, 400, 0)).toBeCloseTo(100, 10);
+    expect(interpolateLogScale(100, 400, 1)).toBeCloseTo(400, 10);
+    expect(interpolateLogScale(100, 400, 0.5)).toBeCloseTo(200, 10);
+  });
+});

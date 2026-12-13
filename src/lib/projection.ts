@@ -1,0 +1,158 @@
+import {
+  geoEqualEarthRaw,
+  geoOrthographicRaw,
+  geoProjection,
+  type GeoProjection,
+} from "d3-geo";
+
+/**
+ * The unroll: one projection whose raw form interpolates between
+ * orthographic (the globe) and Equal Earth (the flat choropleth).
+ *
+ * Equal Earth is chosen over equirectangular/Mercator because it is
+ * equal-area — country areas stay honest, which matters when the fill
+ * encodes a per-area quantity (people per km²). The interpolation blends
+ * the two raw projections point-by-point; both are normalized so the
+ * orthographic sphere has radius 1 and the Equal Earth map has height 2
+ * (its raw y-extent is ±1.310027…), so a single scale value stays
+ * meaningful across the whole morph.
+ *
+ * Clipping follows the morph: clipAngle goes 90° (back hemisphere hidden,
+ * a globe) to ~180° (whole sphere shown, cut at the antimeridian of the
+ * current center longitude, a flat map).
+ */
+
+export const EQUAL_EARTH_Y_EXTENT = 1.310027087871718;
+/** Half-width of the normalized Equal Earth map (x-extent / y-extent). */
+export const FLAT_HALF_WIDTH = 2.7066299836960748 / EQUAL_EARTH_Y_EXTENT;
+
+/** Raw blended projection. t=0 is orthographic, t=1 is Equal Earth. */
+export function interpolatedRaw(
+  t: number,
+): (lambda: number, phi: number) => [number, number] {
+  const clamped = Math.min(1, Math.max(0, t));
+  return (lambda, phi) => {
+    if (clamped === 0) return geoOrthographicRaw(lambda, phi);
+    const [ex, ey] = geoEqualEarthRaw(lambda, phi);
+    const flat: [number, number] = [ex / EQUAL_EARTH_Y_EXTENT, ey / EQUAL_EARTH_Y_EXTENT];
+    if (clamped === 1) return flat;
+    const [ox, oy] = geoOrthographicRaw(lambda, phi);
+    return [ox + clamped * (flat[0] - ox), oy + clamped * (flat[1] - oy)];
+  };
+}
+
+export function clipAngleForMorph(t: number): number {
+  const clamped = Math.min(1, Math.max(0, t));
+  return 90 + clamped * 89.9;
+}
+
+/**
+ * Above this morph value the preclip switches from a clip circle to
+ * antimeridian cutting. A near-180° clip circle slices polar polygons
+ * (Canada, Russia, Antarctica) and their rings close as long horizontal
+ * streaks across the map; antimeridian cutting is what flat projections
+ * use natively. Switching at 0.75 confines the pop to the map edges,
+ * where the back hemisphere is emerging anyway.
+ */
+export const ANTIMERIDIAN_SWITCH = 0.75;
+
+/**
+ * Build a fresh D3 projection for morph value t. Callers that animate
+ * rebuild per frame (cheap: a closure, no geometry work) or mutate via
+ * {@link setMorph}.
+ */
+type RawProjection = ((lambda: number, phi: number) => [number, number]) & {
+  invert?: (x: number, y: number) => [number, number];
+};
+
+/**
+ * Numeric inverse of the blended raw projection (Newton iteration with a
+ * numeric Jacobian, seeded from the nearer endpoint's analytic inverse).
+ * D3 only exposes projection.invert when the raw function carries one,
+ * and picking/versor dragging both need it at every morph value.
+ */
+export function interpolatedRawInvert(
+  t: number,
+): (x: number, y: number) => [number, number] {
+  const raw = interpolatedRaw(t);
+  return (x, y) => {
+    let lambda: number;
+    let phi: number;
+    if (t < 0.5) {
+      const seed = geoOrthographicRaw.invert?.(
+        Math.max(-1, Math.min(1, x)),
+        Math.max(-1, Math.min(1, y)),
+      );
+      lambda = seed?.[0] ?? 0;
+      phi = seed?.[1] ?? 0;
+    } else {
+      const seed = geoEqualEarthRaw.invert?.(
+        x * EQUAL_EARTH_Y_EXTENT,
+        y * EQUAL_EARTH_Y_EXTENT,
+      );
+      lambda = seed?.[0] ?? 0;
+      phi = seed?.[1] ?? 0;
+    }
+    for (let iteration = 0; iteration < 12; iteration += 1) {
+      const [fx, fy] = raw(lambda, phi);
+      const dx = fx - x;
+      const dy = fy - y;
+      if (Math.abs(dx) < 1e-10 && Math.abs(dy) < 1e-10) break;
+      const eps = 1e-6;
+      const [fxL, fyL] = raw(lambda + eps, phi);
+      const [fxP, fyP] = raw(lambda, phi + eps);
+      const j00 = (fxL - fx) / eps;
+      const j10 = (fyL - fy) / eps;
+      const j01 = (fxP - fx) / eps;
+      const j11 = (fyP - fy) / eps;
+      const determinant = j00 * j11 - j01 * j10;
+      if (!Number.isFinite(determinant) || Math.abs(determinant) < 1e-12) break;
+      lambda -= (dx * j11 - dy * j01) / determinant;
+      phi -= (dy * j00 - dx * j10) / determinant;
+      phi = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, phi));
+    }
+    return [lambda, phi];
+  };
+}
+
+export function createMorphProjection(t: number): GeoProjection {
+  const raw: RawProjection = interpolatedRaw(t);
+  raw.invert = interpolatedRawInvert(t);
+  const projection = geoProjection(raw);
+  if (t >= ANTIMERIDIAN_SWITCH) {
+    projection.clipAngle(null);
+  } else {
+    projection.clipAngle(clipAngleForMorph(t));
+  }
+  projection.precision(0.1);
+  return projection;
+}
+
+/**
+ * Mutate an existing projection to morph value t. D3 projections capture
+ * their raw function at construction, so this swaps the internal raw via
+ * a fresh projection's stream pipeline — implemented by returning a new
+ * projection that carries over rotate/scale/translate. Prefer this over
+ * hand-rolling stream plumbing.
+ */
+export function withMorph(previous: GeoProjection, t: number): GeoProjection {
+  const next = createMorphProjection(t);
+  next.rotate(previous.rotate());
+  next.scale(previous.scale());
+  next.translate(previous.translate());
+  next.center(previous.center());
+  return next;
+}
+
+export function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+export function easeOutCubic(t: number): number {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+/** Interpolate a scale in log space so zoom feels uniform. */
+export function interpolateLogScale(a: number, b: number, t: number): number {
+  return Math.exp(Math.log(a) + t * (Math.log(b) - Math.log(a)));
+}

@@ -1,0 +1,1825 @@
+{
+ "metadata": {
+  "title": "Population density by country",
+  "indicator": "EN.POP.DNST",
+  "indicatorName": "Population density (people per sq. km of land area)",
+  "year": 2023,
+  "source": "World Bank World Development Indicators",
+  "sourceUrl": "https://data.worldbank.org/indicator/EN.POP.DNST",
+  "license": "CC BY-4.0",
+  "retrieved": "2026-12-13",
+  "worldBankLastUpdated": "2026-11-11",
+  "alsoIncluded": [
+   "SP.POP.TOTL",
+   "AG.LND.TOTL.K2"
+  ],
+  "note": "Single reference year. Countries/territories without a value are listed in noData and rendered as no-data, never as zero.",
+  "exceptions": [
+   "GIB (Gibraltar): Gibraltar: below the minimum polygon size of Natural Earth 1:50m, no geometry",
+   "TUV (Tuvalu): Tuvalu: below the minimum polygon size of Natural Earth 1:50m, no geometry"
+  ],
+  "geometryWithoutId": [
+   "Somaliland",
+   "Kosovo",
+   "N. Cyprus",
+   "Indian Ocean Ter.",
+   "Siachen Glacier"
+  ]
+ },
+ "countries": [
+  {
+   "id": "004",
+   "iso3": "AFG",
+   "name": "Afghanistan",
+   "density": 63.5585,
+   "population": 41454761,
+   "landAreaKm2": 652230
+  },
+  {
+   "id": "008",
+   "iso3": "ALB",
+   "name": "Albania",
+   "density": 88.0167,
+   "population": 2411658,
+   "landAreaKm2": 27400
+  },
+  {
+   "id": "012",
+   "iso3": "DZA",
+   "name": "Algeria",
+   "density": 19.3826,
+   "population": 46164219,
+   "landAreaKm2": 2381740
+  },
+  {
+   "id": "016",
+   "iso3": "ASM",
+   "name": "American Samoa",
+   "density": 238.799,
+   "population": 47521,
+   "landAreaKm2": 199
+  },
+  {
+   "id": "020",
+   "iso3": "AND",
+   "name": "Andorra",
+   "density": 172.7692,
+   "population": 80856,
+   "landAreaKm2": 468
+  },
+  {
+   "id": "024",
+   "iso3": "AGO",
+   "name": "Angola",
+   "density": 29.4777,
+   "population": 36749906,
+   "landAreaKm2": 1246700
+  },
+  {
+   "id": "028",
+   "iso3": "ATG",
+   "name": "Antigua and Barb.",
+   "density": 211.9383,
+   "population": 93316,
+   "landAreaKm2": 440.3
+  },
+  {
+   "id": "032",
+   "iso3": "ARG",
+   "name": "Argentina",
+   "density": 16.64,
+   "population": 45538401,
+   "landAreaKm2": 2736690
+  },
+  {
+   "id": "051",
+   "iso3": "ARM",
+   "name": "Armenia",
+   "density": 105.1191,
+   "population": 2964300,
+   "landAreaKm2": 28199.4
+  },
+  {
+   "id": "533",
+   "iso3": "ABW",
+   "name": "Aruba",
+   "density": 596.4389,
+   "population": 107359,
+   "landAreaKm2": 180
+  },
+  {
+   "id": "036",
+   "iso3": "AUS",
+   "name": "Ashmore and Cartier Is.",
+   "density": 3.4659,
+   "population": 26659922,
+   "landAreaKm2": 7692020
+  },
+  {
+   "id": "040",
+   "iso3": "AUT",
+   "name": "Austria",
+   "density": 110.6612,
+   "population": 9131761,
+   "landAreaKm2": 82520
+  },
+  {
+   "id": "031",
+   "iso3": "AZE",
+   "name": "Azerbaijan",
+   "density": 122.8549,
+   "population": 10153958,
+   "landAreaKm2": 82650
+  },
+  {
+   "id": "044",
+   "iso3": "BHS",
+   "name": "Bahamas",
+   "density": 39.9041,
+   "population": 399440,
+   "landAreaKm2": 10010
+  },
+  {
+   "id": "048",
+   "iso3": "BHR",
+   "name": "Bahrain",
+   "density": 1971.3238,
+   "population": 1577059,
+   "landAreaKm2": 800
+  },
+  {
+   "id": "050",
+   "iso3": "BGD",
+   "name": "Bangladesh",
+   "density": 1317.2543,
+   "population": 171466990,
+   "landAreaKm2": 130170
+  },
+  {
+   "id": "052",
+   "iso3": "BRB",
+   "name": "Barbados",
+   "density": 656.5953,
+   "population": 282336,
+   "landAreaKm2": 430
+  },
+  {
+   "id": "112",
+   "iso3": "BLR",
+   "name": "Belarus",
+   "density": 45.2171,
+   "population": 9178298,
+   "landAreaKm2": 202983
+  },
+  {
+   "id": "056",
+   "iso3": "BEL",
+   "name": "Belgium",
+   "density": 386.3037,
+   "population": 11779946,
+   "landAreaKm2": 30494
+  },
+  {
+   "id": "084",
+   "iso3": "BLZ",
+   "name": "Belize",
+   "density": 18.0231,
+   "population": 411106,
+   "landAreaKm2": 22810
+  },
+  {
+   "id": "204",
+   "iso3": "BEN",
+   "name": "Benin",
+   "density": 125.1422,
+   "population": 14111034,
+   "landAreaKm2": 112760
+  },
+  {
+   "id": "060",
+   "iso3": "BMU",
+   "name": "Bermuda",
+   "density": 1198.1111,
+   "population": 64698,
+   "landAreaKm2": 54
+  },
+  {
+   "id": "064",
+   "iso3": "BTN",
+   "name": "Bhutan",
+   "density": 20.6184,
+   "population": 786385,
+   "landAreaKm2": 38140
+  },
+  {
+   "id": "068",
+   "iso3": "BOL",
+   "name": "Bolivia",
+   "density": 11.2542,
+   "population": 12244159,
+   "landAreaKm2": 1087959
+  },
+  {
+   "id": "070",
+   "iso3": "BIH",
+   "name": "Bosnia and Herz.",
+   "density": 62.2085,
+   "population": 3185073,
+   "landAreaKm2": 51200
+  },
+  {
+   "id": "072",
+   "iso3": "BWA",
+   "name": "Botswana",
+   "density": 4.3764,
+   "population": 2480244,
+   "landAreaKm2": 566730
+  },
+  {
+   "id": "076",
+   "iso3": "BRA",
+   "name": "Brazil",
+   "density": 25.2617,
+   "population": 211140729,
+   "landAreaKm2": 8358140
+  },
+  {
+   "id": "092",
+   "iso3": "VGB",
+   "name": "British Virgin Is.",
+   "density": 258.1788,
+   "population": 38985,
+   "landAreaKm2": 151
+  },
+  {
+   "id": "096",
+   "iso3": "BRN",
+   "name": "Brunei",
+   "density": 87.0871,
+   "population": 458949,
+   "landAreaKm2": 5270
+  },
+  {
+   "id": "100",
+   "iso3": "BGR",
+   "name": "Bulgaria",
+   "density": 59.3828,
+   "population": 6446596,
+   "landAreaKm2": 108560
+  },
+  {
+   "id": "854",
+   "iso3": "BFA",
+   "name": "Burkina Faso",
+   "density": 84.1585,
+   "population": 23025776,
+   "landAreaKm2": 273600
+  },
+  {
+   "id": "108",
+   "iso3": "BDI",
+   "name": "Burundi",
+   "density": 533.0783,
+   "population": 13689450,
+   "landAreaKm2": 25680
+  },
+  {
+   "id": "132",
+   "iso3": "CPV",
+   "name": "Cabo Verde",
+   "density": 129.6107,
+   "population": 522331,
+   "landAreaKm2": 4030
+  },
+  {
+   "id": "116",
+   "iso3": "KHM",
+   "name": "Cambodia",
+   "density": 98.7077,
+   "population": 17423880,
+   "landAreaKm2": 176520
+  },
+  {
+   "id": "120",
+   "iso3": "CMR",
+   "name": "Cameroon",
+   "density": 60.0213,
+   "population": 28372687,
+   "landAreaKm2": 472710
+  },
+  {
+   "id": "124",
+   "iso3": "CAN",
+   "name": "Canada",
+   "density": 4.5569,
+   "population": 40049088,
+   "landAreaKm2": 8788700
+  },
+  {
+   "id": "136",
+   "iso3": "CYM",
+   "name": "Cayman Is.",
+   "density": 304.325,
+   "population": 73038,
+   "landAreaKm2": 240
+  },
+  {
+   "id": "140",
+   "iso3": "CAF",
+   "name": "Central African Rep.",
+   "density": 8.2706,
+   "population": 5152421,
+   "landAreaKm2": 622980
+  },
+  {
+   "id": "148",
+   "iso3": "TCD",
+   "name": "Chad",
+   "density": 15.3423,
+   "population": 19319064,
+   "landAreaKm2": 1259200
+  },
+  {
+   "id": "152",
+   "iso3": "CHL",
+   "name": "Chile",
+   "density": 26.4647,
+   "population": 19658835,
+   "landAreaKm2": 742831.6
+  },
+  {
+   "id": "156",
+   "iso3": "CHN",
+   "name": "China",
+   "density": 150.264,
+   "population": 1410710000,
+   "landAreaKm2": 9388210
+  },
+  {
+   "id": "170",
+   "iso3": "COL",
+   "name": "Colombia",
+   "density": 47.1574,
+   "population": 52321152,
+   "landAreaKm2": 1109500
+  },
+  {
+   "id": "174",
+   "iso3": "COM",
+   "name": "Comoros",
+   "density": 456.9516,
+   "population": 850387,
+   "landAreaKm2": 1861
+  },
+  {
+   "id": "178",
+   "iso3": "COG",
+   "name": "Congo",
+   "density": 18.1051,
+   "population": 6182885,
+   "landAreaKm2": 341500
+  },
+  {
+   "id": "188",
+   "iso3": "CRI",
+   "name": "Costa Rica",
+   "density": 100.9795,
+   "population": 5105525,
+   "landAreaKm2": 50560
+  },
+  {
+   "id": "384",
+   "iso3": "CIV",
+   "name": "Côte d'Ivoire",
+   "density": 98.0052,
+   "population": 31165654,
+   "landAreaKm2": 318000
+  },
+  {
+   "id": "191",
+   "iso3": "HRV",
+   "name": "Croatia",
+   "density": 68.9722,
+   "population": 3859686,
+   "landAreaKm2": 55960
+  },
+  {
+   "id": "192",
+   "iso3": "CUB",
+   "name": "Cuba",
+   "density": 106.165,
+   "population": 11019931,
+   "landAreaKm2": 103800
+  },
+  {
+   "id": "531",
+   "iso3": "CUW",
+   "name": "Curaçao",
+   "density": 348.3198,
+   "population": 154654,
+   "landAreaKm2": 444
+  },
+  {
+   "id": "196",
+   "iso3": "CYP",
+   "name": "Cyprus",
+   "density": 145.5602,
+   "population": 1344976,
+   "landAreaKm2": 9240
+  },
+  {
+   "id": "203",
+   "iso3": "CZE",
+   "name": "Czechia",
+   "density": 140.7855,
+   "population": 10864042,
+   "landAreaKm2": 77167.3
+  },
+  {
+   "id": "180",
+   "iso3": "COD",
+   "name": "Dem. Rep. Congo",
+   "density": 46.664,
+   "population": 105789731,
+   "landAreaKm2": 2267050
+  },
+  {
+   "id": "208",
+   "iso3": "DNK",
+   "name": "Denmark",
+   "density": 148.6738,
+   "population": 5946952,
+   "landAreaKm2": 40000
+  },
+  {
+   "id": "262",
+   "iso3": "DJI",
+   "name": "Djibouti",
+   "density": 49.7387,
+   "population": 1152944,
+   "landAreaKm2": 23180
+  },
+  {
+   "id": "212",
+   "iso3": "DMA",
+   "name": "Dominica",
+   "density": 88.5619,
+   "population": 66510,
+   "landAreaKm2": 751
+  },
+  {
+   "id": "214",
+   "iso3": "DOM",
+   "name": "Dominican Rep.",
+   "density": 235.0981,
+   "population": 11331265,
+   "landAreaKm2": 48198
+  },
+  {
+   "id": "218",
+   "iso3": "ECU",
+   "name": "Ecuador",
+   "density": 72.3952,
+   "population": 17980083,
+   "landAreaKm2": 248360
+  },
+  {
+   "id": "818",
+   "iso3": "EGY",
+   "name": "Egypt",
+   "density": 115.0593,
+   "population": 114535772,
+   "landAreaKm2": 995450
+  },
+  {
+   "id": "222",
+   "iso3": "SLV",
+   "name": "El Salvador",
+   "density": 304.5185,
+   "population": 6309624,
+   "landAreaKm2": 20720
+  },
+  {
+   "id": "226",
+   "iso3": "GNQ",
+   "name": "Eq. Guinea",
+   "density": 65.8628,
+   "population": 1847549,
+   "landAreaKm2": 28051.5
+  },
+  {
+   "id": "232",
+   "iso3": "ERI",
+   "name": "Eritrea",
+   "density": 28.7284,
+   "population": 3470390,
+   "landAreaKm2": 120800
+  },
+  {
+   "id": "233",
+   "iso3": "EST",
+   "name": "Estonia",
+   "density": 32.0685,
+   "population": 1370286,
+   "landAreaKm2": 42730
+  },
+  {
+   "id": "748",
+   "iso3": "SWZ",
+   "name": "eSwatini",
+   "density": 71.541,
+   "population": 1230506,
+   "landAreaKm2": 17200
+  },
+  {
+   "id": "231",
+   "iso3": "ETH",
+   "name": "Ethiopia",
+   "density": 114.6847,
+   "population": 128691692,
+   "landAreaKm2": 1122134.8
+  },
+  {
+   "id": "234",
+   "iso3": "FRO",
+   "name": "Faeroe Is.",
+   "density": 39.7066,
+   "population": 54398,
+   "landAreaKm2": 1370
+  },
+  {
+   "id": "242",
+   "iso3": "FJI",
+   "name": "Fiji",
+   "density": 50.5826,
+   "population": 924145,
+   "landAreaKm2": 18270
+  },
+  {
+   "id": "246",
+   "iso3": "FIN",
+   "name": "Finland",
+   "density": 18.3705,
+   "population": 5583911,
+   "landAreaKm2": 303960
+  },
+  {
+   "id": "258",
+   "iso3": "PYF",
+   "name": "Fr. Polynesia",
+   "density": 80.9905,
+   "population": 281118,
+   "landAreaKm2": 3471
+  },
+  {
+   "id": "250",
+   "iso3": "FRA",
+   "name": "France",
+   "density": 126.862,
+   "population": 68372286,
+   "landAreaKm2": 538950
+  },
+  {
+   "id": "266",
+   "iso3": "GAB",
+   "name": "Gabon",
+   "density": 9.6433,
+   "population": 2484789,
+   "landAreaKm2": 257670
+  },
+  {
+   "id": "270",
+   "iso3": "GMB",
+   "name": "Gambia",
+   "density": 266.5855,
+   "population": 2697845,
+   "landAreaKm2": 10120
+  },
+  {
+   "id": "268",
+   "iso3": "GEO",
+   "name": "Georgia",
+   "density": 65.0037,
+   "population": 3715483,
+   "landAreaKm2": 69490
+  },
+  {
+   "id": "276",
+   "iso3": "DEU",
+   "name": "Germany",
+   "density": 238.3518,
+   "population": 83287273,
+   "landAreaKm2": 349430
+  },
+  {
+   "id": "288",
+   "iso3": "GHA",
+   "name": "Ghana",
+   "density": 148.4968,
+   "population": 33787914,
+   "landAreaKm2": 227533
+  },
+  {
+   "id": "300",
+   "iso3": "GRC",
+   "name": "Greece",
+   "density": 80.7397,
+   "population": 10407351,
+   "landAreaKm2": 128900
+  },
+  {
+   "id": "304",
+   "iso3": "GRL",
+   "name": "Greenland",
+   "density": 0.1385,
+   "population": 56865,
+   "landAreaKm2": 410450
+  },
+  {
+   "id": "308",
+   "iso3": "GRD",
+   "name": "Grenada",
+   "density": 340.3517,
+   "population": 117081,
+   "landAreaKm2": 344
+  },
+  {
+   "id": "316",
+   "iso3": "GUM",
+   "name": "Guam",
+   "density": 307.7745,
+   "population": 166506,
+   "landAreaKm2": 541
+  },
+  {
+   "id": "320",
+   "iso3": "GTM",
+   "name": "Guatemala",
+   "density": 169.1381,
+   "population": 18124838,
+   "landAreaKm2": 107160
+  },
+  {
+   "id": "324",
+   "iso3": "GIN",
+   "name": "Guinea",
+   "density": 58.6255,
+   "population": 14405468,
+   "landAreaKm2": 245720
+  },
+  {
+   "id": "624",
+   "iso3": "GNB",
+   "name": "Guinea-Bissau",
+   "density": 76.5768,
+   "population": 2153339,
+   "landAreaKm2": 28120
+  },
+  {
+   "id": "328",
+   "iso3": "GUY",
+   "name": "Guyana",
+   "density": 3.9138,
+   "population": 826353,
+   "landAreaKm2": 211140
+  },
+  {
+   "id": "332",
+   "iso3": "HTI",
+   "name": "Haiti",
+   "density": 422.2568,
+   "population": 11637398,
+   "landAreaKm2": 27560
+  },
+  {
+   "id": "340",
+   "iso3": "HND",
+   "name": "Honduras",
+   "density": 95.1368,
+   "population": 10644851,
+   "landAreaKm2": 111890
+  },
+  {
+   "id": "344",
+   "iso3": "HKG",
+   "name": "Hong Kong",
+   "density": 7177.2381,
+   "population": 7536100,
+   "landAreaKm2": 1050
+  },
+  {
+   "id": "348",
+   "iso3": "HUN",
+   "name": "Hungary",
+   "density": 105.1083,
+   "population": 9592186,
+   "landAreaKm2": 91260
+  },
+  {
+   "id": "352",
+   "iso3": "ISL",
+   "name": "Iceland",
+   "density": 3.8249,
+   "population": 385663,
+   "landAreaKm2": 100830
+  },
+  {
+   "id": "356",
+   "iso3": "IND",
+   "name": "India",
+   "density": 483.679,
+   "population": 1438069596,
+   "landAreaKm2": 2973190
+  },
+  {
+   "id": "360",
+   "iso3": "IDN",
+   "name": "Indonesia",
+   "density": 148.5883,
+   "population": 281190067,
+   "landAreaKm2": 1892410.1
+  },
+  {
+   "id": "364",
+   "iso3": "IRN",
+   "name": "Iran",
+   "density": 55.8451,
+   "population": 90608707,
+   "landAreaKm2": 1622500
+  },
+  {
+   "id": "368",
+   "iso3": "IRQ",
+   "name": "Iraq",
+   "density": 103.8262,
+   "population": 45074049,
+   "landAreaKm2": 434130
+  },
+  {
+   "id": "372",
+   "iso3": "IRL",
+   "name": "Ireland",
+   "density": 77.1017,
+   "population": 5311538,
+   "landAreaKm2": 68890
+  },
+  {
+   "id": "833",
+   "iso3": "IMN",
+   "name": "Isle of Man",
+   "density": 147.1416,
+   "population": 84165,
+   "landAreaKm2": 572
+  },
+  {
+   "id": "376",
+   "iso3": "ISR",
+   "name": "Israel",
+   "density": 455.1294,
+   "population": 9849000,
+   "landAreaKm2": 21640
+  },
+  {
+   "id": "380",
+   "iso3": "ITA",
+   "name": "Italy",
+   "density": 199.4597,
+   "population": 58984216,
+   "landAreaKm2": 295720
+  },
+  {
+   "id": "388",
+   "iso3": "JAM",
+   "name": "Jamaica",
+   "density": 262.2148,
+   "population": 2839786,
+   "landAreaKm2": 10830
+  },
+  {
+   "id": "392",
+   "iso3": "JPN",
+   "name": "Japan",
+   "density": 341.6095,
+   "population": 124516650,
+   "landAreaKm2": 364500
+  },
+  {
+   "id": "400",
+   "iso3": "JOR",
+   "name": "Jordan",
+   "density": 128.8287,
+   "population": 11439213,
+   "landAreaKm2": 88794
+  },
+  {
+   "id": "398",
+   "iso3": "KAZ",
+   "name": "Kazakhstan",
+   "density": 7.5305,
+   "population": 20330104,
+   "landAreaKm2": 2699700
+  },
+  {
+   "id": "404",
+   "iso3": "KEN",
+   "name": "Kenya",
+   "density": 95.2681,
+   "population": 55339003,
+   "landAreaKm2": 580876.3
+  },
+  {
+   "id": "296",
+   "iso3": "KIR",
+   "name": "Kiribati",
+   "density": 163.4155,
+   "population": 132530,
+   "landAreaKm2": 811
+  },
+  {
+   "id": "414",
+   "iso3": "KWT",
+   "name": "Kuwait",
+   "density": 272.358,
+   "population": 4853420,
+   "landAreaKm2": 17820
+  },
+  {
+   "id": "417",
+   "iso3": "KGZ",
+   "name": "Kyrgyzstan",
+   "density": 37.0164,
+   "population": 7099750,
+   "landAreaKm2": 191800
+  },
+  {
+   "id": "418",
+   "iso3": "LAO",
+   "name": "Laos",
+   "density": 33.2105,
+   "population": 7664993,
+   "landAreaKm2": 230800
+  },
+  {
+   "id": "428",
+   "iso3": "LVA",
+   "name": "Latvia",
+   "density": 30.2701,
+   "population": 1883710,
+   "landAreaKm2": 62230
+  },
+  {
+   "id": "422",
+   "iso3": "LBN",
+   "name": "Lebanon",
+   "density": 564.3688,
+   "population": 5773493,
+   "landAreaKm2": 10230
+  },
+  {
+   "id": "426",
+   "iso3": "LSO",
+   "name": "Lesotho",
+   "density": 76.1354,
+   "population": 2311472,
+   "landAreaKm2": 30360
+  },
+  {
+   "id": "430",
+   "iso3": "LBR",
+   "name": "Liberia",
+   "density": 57.029,
+   "population": 5493031,
+   "landAreaKm2": 96320
+  },
+  {
+   "id": "434",
+   "iso3": "LBY",
+   "name": "Libya",
+   "density": 4.152,
+   "population": 7305659,
+   "landAreaKm2": 1759540
+  },
+  {
+   "id": "438",
+   "iso3": "LIE",
+   "name": "Liechtenstein",
+   "density": 249.0375,
+   "population": 39846,
+   "landAreaKm2": 160
+  },
+  {
+   "id": "440",
+   "iso3": "LTU",
+   "name": "Lithuania",
+   "density": 45.872,
+   "population": 2871585,
+   "landAreaKm2": 62600
+  },
+  {
+   "id": "442",
+   "iso3": "LUX",
+   "name": "Luxembourg",
+   "density": 258.8621,
+   "population": 666430,
+   "landAreaKm2": 2574.5
+  },
+  {
+   "id": "446",
+   "iso3": "MAC",
+   "name": "Macao",
+   "density": 20384.3844,
+   "population": 678800,
+   "landAreaKm2": 33.3
+  },
+  {
+   "id": "807",
+   "iso3": "MKD",
+   "name": "Macedonia",
+   "density": 72.4749,
+   "population": 1827816,
+   "landAreaKm2": 25220
+  },
+  {
+   "id": "450",
+   "iso3": "MDG",
+   "name": "Madagascar",
+   "density": 53.6197,
+   "population": 31195932,
+   "landAreaKm2": 581800
+  },
+  {
+   "id": "454",
+   "iso3": "MWI",
+   "name": "Malawi",
+   "density": 223.849,
+   "population": 21104482,
+   "landAreaKm2": 94280
+  },
+  {
+   "id": "458",
+   "iso3": "MYS",
+   "name": "Malaysia",
+   "density": 106.9131,
+   "population": 35126298,
+   "landAreaKm2": 328550
+  },
+  {
+   "id": "462",
+   "iso3": "MDV",
+   "name": "Maldives",
+   "density": 1765.0805,
+   "population": 525994,
+   "landAreaKm2": 298
+  },
+  {
+   "id": "466",
+   "iso3": "MLI",
+   "name": "Mali",
+   "density": 19.4799,
+   "population": 23769127,
+   "landAreaKm2": 1220190
+  },
+  {
+   "id": "470",
+   "iso3": "MLT",
+   "name": "Malta",
+   "density": 1753.9172,
+   "population": 552747,
+   "landAreaKm2": 315.2
+  },
+  {
+   "id": "584",
+   "iso3": "MHL",
+   "name": "Marshall Is.",
+   "density": 214.5138,
+   "population": 38827,
+   "landAreaKm2": 181
+  },
+  {
+   "id": "478",
+   "iso3": "MRT",
+   "name": "Mauritania",
+   "density": 4.8728,
+   "population": 5022441,
+   "landAreaKm2": 1030700
+  },
+  {
+   "id": "480",
+   "iso3": "MUS",
+   "name": "Mauritius",
+   "density": 624.3235,
+   "population": 1248647,
+   "landAreaKm2": 2000
+  },
+  {
+   "id": "484",
+   "iso3": "MEX",
+   "name": "Mexico",
+   "density": 66.7403,
+   "population": 129739759,
+   "landAreaKm2": 1943950
+  },
+  {
+   "id": "583",
+   "iso3": "FSM",
+   "name": "Micronesia",
+   "density": 160.6705,
+   "population": 112630,
+   "landAreaKm2": 701
+  },
+  {
+   "id": "498",
+   "iso3": "MDA",
+   "name": "Moldova",
+   "density": 85.4376,
+   "population": 2457783,
+   "landAreaKm2": 32930
+  },
+  {
+   "id": "492",
+   "iso3": "MCO",
+   "name": "Monaco",
+   "density": 18692.8983,
+   "population": 38956,
+   "landAreaKm2": 2.1
+  },
+  {
+   "id": "496",
+   "iso3": "MNG",
+   "name": "Mongolia",
+   "density": 2.2337,
+   "population": 3481145,
+   "landAreaKm2": 1558499.8
+  },
+  {
+   "id": "499",
+   "iso3": "MNE",
+   "name": "Montenegro",
+   "density": 46.359,
+   "population": 623529,
+   "landAreaKm2": 13450
+  },
+  {
+   "id": "504",
+   "iso3": "MAR",
+   "name": "Morocco",
+   "density": 84.5003,
+   "population": 37712505,
+   "landAreaKm2": 446300
+  },
+  {
+   "id": "508",
+   "iso3": "MOZ",
+   "name": "Mozambique",
+   "density": 42.7721,
+   "population": 33635160,
+   "landAreaKm2": 786380
+  },
+  {
+   "id": "104",
+   "iso3": "MMR",
+   "name": "Myanmar",
+   "density": 82.9421,
+   "population": 54133798,
+   "landAreaKm2": 652670
+  },
+  {
+   "id": "580",
+   "iso3": "MNP",
+   "name": "N. Mariana Is.",
+   "density": 98.7812,
+   "population": 45143,
+   "landAreaKm2": 457
+  },
+  {
+   "id": "516",
+   "iso3": "NAM",
+   "name": "Namibia",
+   "density": 3.5991,
+   "population": 2963095,
+   "landAreaKm2": 823290
+  },
+  {
+   "id": "520",
+   "iso3": "NRU",
+   "name": "Nauru",
+   "density": 565.4762,
+   "population": 11875,
+   "landAreaKm2": 21
+  },
+  {
+   "id": "524",
+   "iso3": "NPL",
+   "name": "Nepal",
+   "density": 207.1476,
+   "population": 29694614,
+   "landAreaKm2": 143350
+  },
+  {
+   "id": "528",
+   "iso3": "NLD",
+   "name": "Netherlands",
+   "density": 530.9509,
+   "population": 17877117,
+   "landAreaKm2": 33670
+  },
+  {
+   "id": "540",
+   "iso3": "NCL",
+   "name": "New Caledonia",
+   "density": 15.6045,
+   "population": 289870,
+   "landAreaKm2": 18576
+  },
+  {
+   "id": "554",
+   "iso3": "NZL",
+   "name": "New Zealand",
+   "density": 19.7486,
+   "population": 5200000,
+   "landAreaKm2": 263310
+  },
+  {
+   "id": "558",
+   "iso3": "NIC",
+   "name": "Nicaragua",
+   "density": 56.7028,
+   "population": 6823613,
+   "landAreaKm2": 120340
+  },
+  {
+   "id": "562",
+   "iso3": "NER",
+   "name": "Niger",
+   "density": 20.652,
+   "population": 26159867,
+   "landAreaKm2": 1266700
+  },
+  {
+   "id": "566",
+   "iso3": "NGA",
+   "name": "Nigeria",
+   "density": 250.2091,
+   "population": 227882945,
+   "landAreaKm2": 910770
+  },
+  {
+   "id": "408",
+   "iso3": "PRK",
+   "name": "North Korea",
+   "density": 219.4021,
+   "population": 26418204,
+   "landAreaKm2": 120410
+  },
+  {
+   "id": "578",
+   "iso3": "NOR",
+   "name": "Norway",
+   "density": 15.1525,
+   "population": 5519601,
+   "landAreaKm2": 364270
+  },
+  {
+   "id": "512",
+   "iso3": "OMN",
+   "name": "Oman",
+   "density": 16.3143,
+   "population": 5049269,
+   "landAreaKm2": 309500
+  },
+  {
+   "id": "586",
+   "iso3": "PAK",
+   "name": "Pakistan",
+   "density": 321.0675,
+   "population": 247504495,
+   "landAreaKm2": 770880
+  },
+  {
+   "id": "585",
+   "iso3": "PLW",
+   "name": "Palau",
+   "density": 38.6209,
+   "population": 17727,
+   "landAreaKm2": 459
+  },
+  {
+   "id": "275",
+   "iso3": "PSE",
+   "name": "Palestine",
+   "density": 857.39,
+   "population": 5165775,
+   "landAreaKm2": 6025
+  },
+  {
+   "id": "591",
+   "iso3": "PAN",
+   "name": "Panama",
+   "density": 60.1073,
+   "population": 4458759,
+   "landAreaKm2": 74180
+  },
+  {
+   "id": "598",
+   "iso3": "PNG",
+   "name": "Papua New Guinea",
+   "density": 22.9423,
+   "population": 10389635,
+   "landAreaKm2": 452860
+  },
+  {
+   "id": "600",
+   "iso3": "PRY",
+   "name": "Paraguay",
+   "density": 17.2827,
+   "population": 6844146,
+   "landAreaKm2": 396012
+  },
+  {
+   "id": "604",
+   "iso3": "PER",
+   "name": "Peru",
+   "density": 26.4419,
+   "population": 33845617,
+   "landAreaKm2": 1280000
+  },
+  {
+   "id": "608",
+   "iso3": "PHL",
+   "name": "Philippines",
+   "density": 385.3211,
+   "population": 114891199,
+   "landAreaKm2": 298170
+  },
+  {
+   "id": "616",
+   "iso3": "POL",
+   "name": "Poland",
+   "density": 119.7876,
+   "population": 36687353,
+   "landAreaKm2": 306270
+  },
+  {
+   "id": "620",
+   "iso3": "PRT",
+   "name": "Portugal",
+   "density": 115.4752,
+   "population": 10578174,
+   "landAreaKm2": 91605.6
+  },
+  {
+   "id": "630",
+   "iso3": "PRI",
+   "name": "Puerto Rico",
+   "density": 361.1944,
+   "population": 3203794,
+   "landAreaKm2": 8870
+  },
+  {
+   "id": "634",
+   "iso3": "QAT",
+   "name": "Qatar",
+   "density": 231.1603,
+   "population": 2656032,
+   "landAreaKm2": 11490
+  },
+  {
+   "id": "642",
+   "iso3": "ROU",
+   "name": "Romania",
+   "density": 82.8454,
+   "population": 19061062,
+   "landAreaKm2": 230080
+  },
+  {
+   "id": "643",
+   "iso3": "RUS",
+   "name": "Russia",
+   "density": 8.7823,
+   "population": 143826130,
+   "landAreaKm2": 16376870
+  },
+  {
+   "id": "646",
+   "iso3": "RWA",
+   "name": "Rwanda",
+   "density": 587.0623,
+   "population": 13954471,
+   "landAreaKm2": 23770
+  },
+  {
+   "id": "728",
+   "iso3": "SSD",
+   "name": "S. Sudan",
+   "density": 18.1719,
+   "population": 11483374,
+   "landAreaKm2": 631930
+  },
+  {
+   "id": "662",
+   "iso3": "LCA",
+   "name": "Saint Lucia",
+   "density": 293.9098,
+   "population": 179285,
+   "landAreaKm2": 610
+  },
+  {
+   "id": "882",
+   "iso3": "WSM",
+   "name": "Samoa",
+   "density": 77.9363,
+   "population": 216663,
+   "landAreaKm2": 2780
+  },
+  {
+   "id": "674",
+   "iso3": "SMR",
+   "name": "San Marino",
+   "density": 553.268,
+   "population": 33860,
+   "landAreaKm2": 61.2
+  },
+  {
+   "id": "678",
+   "iso3": "STP",
+   "name": "São Tomé and Principe",
+   "density": 240.4906,
+   "population": 230871,
+   "landAreaKm2": 960
+  },
+  {
+   "id": "682",
+   "iso3": "SAU",
+   "name": "Saudi Arabia",
+   "density": 15.6779,
+   "population": 33702731,
+   "landAreaKm2": 2149690
+  },
+  {
+   "id": "686",
+   "iso3": "SEN",
+   "name": "Senegal",
+   "density": 93.8948,
+   "population": 18077573,
+   "landAreaKm2": 192530
+  },
+  {
+   "id": "688",
+   "iso3": "SRB",
+   "name": "Serbia",
+   "density": 75.6169,
+   "population": 6623183,
+   "landAreaKm2": 87588.7
+  },
+  {
+   "id": "690",
+   "iso3": "SYC",
+   "name": "Seychelles",
+   "density": 262.0853,
+   "population": 119773,
+   "landAreaKm2": 457
+  },
+  {
+   "id": "694",
+   "iso3": "SLE",
+   "name": "Sierra Leone",
+   "density": 117.2141,
+   "population": 8460512,
+   "landAreaKm2": 72180
+  },
+  {
+   "id": "702",
+   "iso3": "SGP",
+   "name": "Singapore",
+   "density": 8178.0652,
+   "population": 5917648,
+   "landAreaKm2": 723.6
+  },
+  {
+   "id": "534",
+   "iso3": "SXM",
+   "name": "Sint Maarten",
+   "density": 1257.3235,
+   "population": 42749,
+   "landAreaKm2": 34
+  },
+  {
+   "id": "703",
+   "iso3": "SVK",
+   "name": "Slovakia",
+   "density": 112.869,
+   "population": 5426740,
+   "landAreaKm2": 48080
+  },
+  {
+   "id": "705",
+   "iso3": "SVN",
+   "name": "Slovenia",
+   "density": 105.3148,
+   "population": 2120461,
+   "landAreaKm2": 20134.5
+  },
+  {
+   "id": "090",
+   "iso3": "SLB",
+   "name": "Solomon Is.",
+   "density": 28.5818,
+   "population": 800005,
+   "landAreaKm2": 27990
+  },
+  {
+   "id": "706",
+   "iso3": "SOM",
+   "name": "Somalia",
+   "density": 29.2642,
+   "population": 18358615,
+   "landAreaKm2": 627340
+  },
+  {
+   "id": "710",
+   "iso3": "ZAF",
+   "name": "South Africa",
+   "density": 52.1086,
+   "population": 63212384,
+   "landAreaKm2": 1213090
+  },
+  {
+   "id": "410",
+   "iso3": "KOR",
+   "name": "South Korea",
+   "density": 529.8424,
+   "population": 51712619,
+   "landAreaKm2": 97600
+  },
+  {
+   "id": "724",
+   "iso3": "ESP",
+   "name": "Spain",
+   "density": 96.7636,
+   "population": 48352528,
+   "landAreaKm2": 499697.4
+  },
+  {
+   "id": "144",
+   "iso3": "LKA",
+   "name": "Sri Lanka",
+   "density": 356.2399,
+   "population": 22037000,
+   "landAreaKm2": 61860
+  },
+  {
+   "id": "663",
+   "iso3": "MAF",
+   "name": "St-Martin",
+   "density": 519.1509,
+   "population": 27515,
+   "landAreaKm2": 53
+  },
+  {
+   "id": "659",
+   "iso3": "KNA",
+   "name": "St. Kitts and Nevis",
+   "density": 179.1494,
+   "population": 46758,
+   "landAreaKm2": 261
+  },
+  {
+   "id": "670",
+   "iso3": "VCT",
+   "name": "St. Vin. and Gren.",
+   "density": 260.4704,
+   "population": 101323,
+   "landAreaKm2": 389
+  },
+  {
+   "id": "729",
+   "iso3": "SDN",
+   "name": "Sudan",
+   "density": 26.7895,
+   "population": 50042791,
+   "landAreaKm2": 1868000
+  },
+  {
+   "id": "740",
+   "iso3": "SUR",
+   "name": "Suriname",
+   "density": 3.9181,
+   "population": 628886,
+   "landAreaKm2": 160507.6
+  },
+  {
+   "id": "752",
+   "iso3": "SWE",
+   "name": "Sweden",
+   "density": 25.8714,
+   "population": 10536632,
+   "landAreaKm2": 407270
+  },
+  {
+   "id": "756",
+   "iso3": "CHE",
+   "name": "Switzerland",
+   "density": 224.9786,
+   "population": 8888822,
+   "landAreaKm2": 39509.6
+  },
+  {
+   "id": "760",
+   "iso3": "SYR",
+   "name": "Syria",
+   "density": 128.49,
+   "population": 23594623,
+   "landAreaKm2": 183630
+  },
+  {
+   "id": "762",
+   "iso3": "TJK",
+   "name": "Tajikistan",
+   "density": 74.8599,
+   "population": 10389799,
+   "landAreaKm2": 138790
+  },
+  {
+   "id": "834",
+   "iso3": "TZA",
+   "name": "Tanzania",
+   "density": 75.3593,
+   "population": 66617606,
+   "landAreaKm2": 884000
+  },
+  {
+   "id": "764",
+   "iso3": "THA",
+   "name": "Thailand",
+   "density": 140.3481,
+   "population": 71702435,
+   "landAreaKm2": 510890
+  },
+  {
+   "id": "626",
+   "iso3": "TLS",
+   "name": "Timor-Leste",
+   "density": 93.0925,
+   "population": 1384286,
+   "landAreaKm2": 14870
+  },
+  {
+   "id": "768",
+   "iso3": "TGO",
+   "name": "Togo",
+   "density": 151.2015,
+   "population": 8223850,
+   "landAreaKm2": 54390
+  },
+  {
+   "id": "776",
+   "iso3": "TON",
+   "name": "Tonga",
+   "density": 145.2736,
+   "population": 104597,
+   "landAreaKm2": 720
+  },
+  {
+   "id": "780",
+   "iso3": "TTO",
+   "name": "Trinidad and Tobago",
+   "density": 266.6751,
+   "population": 1367510,
+   "landAreaKm2": 5128
+  },
+  {
+   "id": "788",
+   "iso3": "TUN",
+   "name": "Tunisia",
+   "density": 78.5301,
+   "population": 12200431,
+   "landAreaKm2": 155360
+  },
+  {
+   "id": "792",
+   "iso3": "TUR",
+   "name": "Turkey",
+   "density": 110.8662,
+   "population": 85325965,
+   "landAreaKm2": 769630
+  },
+  {
+   "id": "795",
+   "iso3": "TKM",
+   "name": "Turkmenistan",
+   "density": 15.6714,
+   "population": 7364438,
+   "landAreaKm2": 469930
+  },
+  {
+   "id": "796",
+   "iso3": "TCA",
+   "name": "Turks and Caicos Is.",
+   "density": 48.7202,
+   "population": 46198,
+   "landAreaKm2": 948.2
+  },
+  {
+   "id": "850",
+   "iso3": "VIR",
+   "name": "U.S. Virgin Is.",
+   "density": 301.4856,
+   "population": 104917,
+   "landAreaKm2": 348
+  },
+  {
+   "id": "800",
+   "iso3": "UGA",
+   "name": "Uganda",
+   "density": 242.6521,
+   "population": 48656601,
+   "landAreaKm2": 200520
+  },
+  {
+   "id": "804",
+   "iso3": "UKR",
+   "name": "Ukraine",
+   "density": 65.124,
+   "population": 37732836,
+   "landAreaKm2": 579400
+  },
+  {
+   "id": "784",
+   "iso3": "ARE",
+   "name": "United Arab Emirates",
+   "density": 147.6169,
+   "population": 10483751,
+   "landAreaKm2": 71020
+  },
+  {
+   "id": "826",
+   "iso3": "GBR",
+   "name": "United Kingdom",
+   "density": 283.2472,
+   "population": 68526000,
+   "landAreaKm2": 241930
+  },
+  {
+   "id": "840",
+   "iso3": "USA",
+   "name": "United States of America",
+   "density": 36.8142,
+   "population": 336755052,
+   "landAreaKm2": 9147420
+  },
+  {
+   "id": "858",
+   "iso3": "URY",
+   "name": "Uruguay",
+   "density": 19.3583,
+   "population": 3388081,
+   "landAreaKm2": 175020
+  },
+  {
+   "id": "860",
+   "iso3": "UZB",
+   "name": "Uzbekistan",
+   "density": 80.9084,
+   "population": 35652307,
+   "landAreaKm2": 440650
+  },
+  {
+   "id": "548",
+   "iso3": "VUT",
+   "name": "Vanuatu",
+   "density": 26.2867,
+   "population": 320409,
+   "landAreaKm2": 12189
+  },
+  {
+   "id": "862",
+   "iso3": "VEN",
+   "name": "Venezuela",
+   "density": 32.0853,
+   "population": 28300854,
+   "landAreaKm2": 882050
+  },
+  {
+   "id": "704",
+   "iso3": "VNM",
+   "name": "Vietnam",
+   "density": 320.1752,
+   "population": 100352192,
+   "landAreaKm2": 313429
+  },
+  {
+   "id": "887",
+   "iso3": "YEM",
+   "name": "Yemen",
+   "density": 74.608,
+   "population": 39390799,
+   "landAreaKm2": 527970
+  },
+  {
+   "id": "894",
+   "iso3": "ZMB",
+   "name": "Zambia",
+   "density": 27.8776,
+   "population": 20723965,
+   "landAreaKm2": 743390
+  },
+  {
+   "id": "716",
+   "iso3": "ZWE",
+   "name": "Zimbabwe",
+   "density": 42.2407,
+   "population": 16340822,
+   "landAreaKm2": 386850
+  }
+ ],
+ "noData": [
+  {
+   "id": "248",
+   "name": "Åland"
+  },
+  {
+   "id": "660",
+   "name": "Anguilla"
+  },
+  {
+   "id": "010",
+   "name": "Antarctica"
+  },
+  {
+   "id": "086",
+   "name": "Br. Indian Ocean Ter."
+  },
+  {
+   "id": "184",
+   "name": "Cook Is."
+  },
+  {
+   "id": "238",
+   "name": "Falkland Is."
+  },
+  {
+   "id": "260",
+   "name": "Fr. S. Antarctic Lands"
+  },
+  {
+   "id": "831",
+   "name": "Guernsey"
+  },
+  {
+   "id": "334",
+   "name": "Heard I. and McDonald Is."
+  },
+  {
+   "id": "832",
+   "name": "Jersey"
+  },
+  {
+   "id": "500",
+   "name": "Montserrat"
+  },
+  {
+   "id": "570",
+   "name": "Niue"
+  },
+  {
+   "id": "574",
+   "name": "Norfolk Island"
+  },
+  {
+   "id": "612",
+   "name": "Pitcairn Is."
+  },
+  {
+   "id": "239",
+   "name": "S. Geo. and the Is."
+  },
+  {
+   "id": "654",
+   "name": "Saint Helena"
+  },
+  {
+   "id": "652",
+   "name": "St-Barthélemy"
+  },
+  {
+   "id": "666",
+   "name": "St. Pierre and Miquelon"
+  },
+  {
+   "id": "158",
+   "name": "Taiwan"
+  },
+  {
+   "id": "336",
+   "name": "Vatican"
+  },
+  {
+   "id": "732",
+   "name": "W. Sahara"
+  },
+  {
+   "id": "876",
+   "name": "Wallis and Futuna Is."
+  }
+ ]
+}
