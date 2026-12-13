@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.1 — 2026-12-12
+
+- **Windows CI fix.** The dataset-copy grep guard compared
+  `path.join` output against a forward-slash allowlist; on Windows
+  `join` yields backslashes, so the two allowlisted files
+  (`src/lib/datasets.ts`, `src/lib/scale.ts`) were flagged as
+  offenders and `npm test` failed on the windows-latest runner.
+  Paths are now normalized to forward slashes before comparison.
+  No runtime change.
+
 ## v0.2.0 — 2026-12-12
 
 - **Choropleth on the expanded globe.** The idle globe stays

@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import { describe, expect, it } from "vitest";
@@ -41,7 +41,9 @@ describe("dataset registry", () => {
     const offenders: string[] = [];
     const scan = (dir: string) => {
       for (const entry of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
-        const path = join(dir, entry.name);
+        // Normalize to forward slashes: join() yields backslashes on
+        // Windows, and the allowlist below is written with "/".
+        const path = join(dir, entry.name).split(sep).join("/");
         if (entry.isDirectory()) scan(path);
         else if (
           /\.(ts|tsx)$/.test(entry.name) &&
