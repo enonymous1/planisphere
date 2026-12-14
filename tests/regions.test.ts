@@ -255,7 +255,7 @@ describe("region markers and interstate overlay", () => {
 describe("neighboring-state context layer", () => {
   const pack = REGION_PACKS[0]!;
 
-  it("descriptor carries context file, labels, and Census source", () => {
+  it("descriptor carries context file, labels, zoom-out bounds, Census source", () => {
     expect(pack.context?.file).toBe("virginia-context.json");
     expect(pack.context?.labels.map((l) => l.name)).toEqual([
       "MARYLAND",
@@ -263,28 +263,54 @@ describe("neighboring-state context layer", () => {
       "KENTUCKY",
       "TENNESSEE",
       "NORTH CAROLINA",
+      "PENNSYLVANIA",
+      "OHIO",
+      "DELAWARE",
+      "SOUTH CAROLINA",
+      "GEORGIA",
+      "INDIANA",
     ]);
+    // NC/TN anchors sit in the visible slice at Virginia fit framing
+    // (v0.3.3: they were drawn but unlabeled in frame before).
+    const bounds = pack.context!.zoomOutBounds!;
+    expect(bounds).toEqual([-86, 33.8, -73.8, 41.2]);
     for (const label of pack.context!.labels) {
       expect(Number.isFinite(label.lon)).toBe(true);
       expect(Number.isFinite(label.lat)).toBe(true);
+      expect(label.lon).toBeGreaterThanOrEqual(bounds[0]);
+      expect(label.lon).toBeLessThanOrEqual(bounds[2]);
+      expect(label.lat).toBeGreaterThanOrEqual(bounds[1]);
+      expect(label.lat).toBeLessThanOrEqual(bounds[3]);
     }
     expect(pack.context?.source.name).toContain("cb_2025_us_state_500k");
     expect(pack.context?.source.license).toContain("Public domain");
   });
 
-  it("committed context validates: six neighbors, metadata honest", () => {
+  it("committed context validates: fifteen surrounding states, metadata honest", () => {
     const context = JSON.parse(
       readFileSync(join(ROOT, "public/data/regions", pack.context!.file), "utf8"),
     ) as RegionContextFile;
     expect(validateRegionContext(context)).toEqual([]);
+    // Every state intersecting the fit viewport / zoom-out extent:
+    // AL DE DC GA IN KY MD NJ NY NC OH PA SC TN WV.
     expect(context.features.map((f) => f.properties.id).sort()).toEqual([
+      "01",
+      "10",
       "11",
+      "13",
+      "18",
       "21",
       "24",
+      "34",
+      "36",
       "37",
+      "39",
+      "42",
+      "45",
       "47",
       "54",
     ]);
+    expect(context.metadata.zoomOutBounds).toEqual([-86, 33.8, -73.8, 41.2]);
     expect(context.metadata.pack).toBe(pack.id);
     expect(context.metadata.license).toContain("Public domain");
     // Context is orientation only: no slug/value keys to pick or join.
@@ -333,6 +359,23 @@ describe("neighboring-state context layer", () => {
     const built = builder.buildContext(config, context, geojson);
     expect(built.features).toHaveLength(1);
     expect(built.metadata.featureCount).toBe(1);
+    // Zoom-out bounds validate and ride into metadata (v0.3.3).
+    const withBounds = builder.buildContext(
+      config,
+      { ...context, zoomOutBounds: [-80, 36, -74, 41] },
+      geojson,
+    );
+    expect(withBounds.metadata.zoomOutBounds).toEqual([-80, 36, -74, 41]);
+    expect(() =>
+      builder.buildContext(config, { ...context, zoomOutBounds: [-74, 36, -80, 41] }, geojson),
+    ).toThrow();
+    expect(() =>
+      builder.buildContext(config, { ...context, zoomOutBounds: [-80, 41, -74, 36] }, geojson),
+    ).toThrow();
+    // A context feature outside the extent fails (it fills nothing).
+    expect(() =>
+      builder.buildContext(config, { ...context, zoomOutBounds: [-70, 36, -66, 41] }, geojson),
+    ).toThrow();
     // Missing expected feature fails.
     expect(() =>
       builder.buildContext(config, { ...context, expected: ["24", "54"] }, geojson),

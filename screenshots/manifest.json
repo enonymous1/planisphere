@@ -1,11 +1,16 @@
 {
-  "generated": "2026-12-13T08:33:46.085Z",
-  "commit": "879242953b6bac42b33b21d153dface04ba87f85",
+  "generated": "2026-12-14T15:19:33.235Z",
+  "commit": "8b49764b1b5fa50f6ca12a1f1808ec4e8eae969e",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
+      "device": "Desktop Chrome (emulated)",
       "width": 1440,
       "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
       "theme": "dark",
       "stage": "idle",
       "datasetId": "density",
@@ -17,12 +22,21 @@
         "country": 0
       },
       "markerCount": 0,
-      "shieldCount": 0
+      "shieldCount": 0,
+      "contextCount": 0,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 1
     },
     {
       "file": "screenshots/desktop-light.png",
+      "device": "Desktop Chrome (emulated)",
       "width": 1440,
       "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
       "theme": "light",
       "stage": "idle",
       "datasetId": "density",
@@ -34,12 +48,21 @@
         "country": 0
       },
       "markerCount": 0,
-      "shieldCount": 0
+      "shieldCount": 0,
+      "contextCount": 0,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 1
     },
     {
       "file": "screenshots/mobile-dark.png",
+      "device": "Pixel 7 (emulated)",
       "width": 390,
       "height": 844,
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true,
+      "userAgent": "Pixel 7 / Chrome Mobile",
       "theme": "dark",
       "stage": "idle",
       "datasetId": "density",
@@ -51,12 +74,21 @@
         "country": 0
       },
       "markerCount": 0,
-      "shieldCount": 0
+      "shieldCount": 0,
+      "contextCount": 0,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 1
     },
     {
       "file": "screenshots/mobile-light.png",
+      "device": "Pixel 7 (emulated)",
       "width": 390,
       "height": 844,
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true,
+      "userAgent": "Pixel 7 / Chrome Mobile",
       "theme": "light",
       "stage": "idle",
       "datasetId": "density",
@@ -68,12 +100,21 @@
         "country": 0
       },
       "markerCount": 0,
-      "shieldCount": 0
+      "shieldCount": 0,
+      "contextCount": 0,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 1
     },
     {
       "file": "screenshots/desktop-globe-dark.png",
+      "device": "Desktop Chrome (emulated)",
       "width": 1440,
       "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
       "theme": "dark",
       "stage": "globe",
       "datasetId": "density",
@@ -85,12 +126,21 @@
         "country": 14
       },
       "markerCount": 0,
-      "shieldCount": 0
+      "shieldCount": 0,
+      "contextCount": 0,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 1
     },
     {
       "file": "screenshots/desktop-flat-dark.png",
+      "device": "Desktop Chrome (emulated)",
       "width": 1440,
       "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
       "theme": "dark",
       "stage": "flat",
       "datasetId": "density",
@@ -102,12 +152,21 @@
         "country": 60
       },
       "markerCount": 0,
-      "shieldCount": 0
+      "shieldCount": 0,
+      "contextCount": 0,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 1
     },
     {
       "file": "screenshots/desktop-flat-gdp-dark.png",
+      "device": "Desktop Chrome (emulated)",
       "width": 1440,
       "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
       "theme": "dark",
       "stage": "flat",
       "datasetId": "gdp",
@@ -119,12 +178,21 @@
         "country": 60
       },
       "markerCount": 0,
-      "shieldCount": 0
+      "shieldCount": 0,
+      "contextCount": 0,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 1
     },
     {
       "file": "screenshots/desktop-region-dark.png",
+      "device": "Desktop Chrome (emulated)",
       "width": 1440,
       "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
       "theme": "dark",
       "stage": "region",
       "datasetId": "density",
@@ -136,12 +204,21 @@
         "country": 32
       },
       "markerCount": 1,
-      "shieldCount": 4
+      "shieldCount": 4,
+      "contextCount": 15,
+      "contextLabelCount": 0,
+      "regionZoom": 3.537,
+      "regionZoomFloor": 0.527
     },
     {
       "file": "screenshots/desktop-region-light.png",
+      "device": "Desktop Chrome (emulated)",
       "width": 1440,
       "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
       "theme": "light",
       "stage": "region",
       "datasetId": "density",
@@ -153,12 +230,21 @@
         "country": 82
       },
       "markerCount": 2,
-      "shieldCount": 4
+      "shieldCount": 4,
+      "contextCount": 15,
+      "contextLabelCount": 8,
+      "regionZoom": 1,
+      "regionZoomFloor": 0.527
     },
     {
       "file": "screenshots/mobile-region-dark.png",
+      "device": "Pixel 7 (emulated)",
       "width": 390,
       "height": 844,
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true,
+      "userAgent": "Pixel 7 / Chrome Mobile",
       "theme": "dark",
       "stage": "region",
       "datasetId": "density",
@@ -170,7 +256,37 @@
         "country": 6
       },
       "markerCount": 2,
-      "shieldCount": 0
+      "shieldCount": 0,
+      "contextCount": 15,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 0.676
+    },
+    {
+      "file": "screenshots/desktop-region-context-dark.png",
+      "device": "Desktop Chrome (emulated)",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
+      "theme": "dark",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "sales-tax",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 33
+      },
+      "markerCount": 2,
+      "shieldCount": 5,
+      "contextCount": 15,
+      "contextLabelCount": 9,
+      "regionZoom": 0.512,
+      "regionZoomFloor": 0.527
     },
     {
       "file": "screenshots/transition-mid.png",
@@ -207,24 +323,37 @@
     {
       "label": "desktop-region-light",
       "violations": []
+    },
+    {
+      "label": "desktop-region-context-dark",
+      "violations": []
     }
   ],
   "transition": {
     "samples": [
-      0.004,
-      0.013,
-      0.033,
-      0.069,
-      0.111,
-      0.202,
-      0.284,
-      0.414,
+      0,
+      0,
+      0.003,
+      0.009,
+      0.018,
+      0.031,
+      0.049,
+      0.083,
+      0.13,
+      0.175,
+      0.272,
+      0.398,
+      0.921,
+      0.947,
+      0.967,
+      0.98,
+      0.99,
       0.996,
-      0.998,
+      0.999,
       1,
       1
     ],
-    "intermediateCount": 6,
+    "intermediateCount": 10,
     "monotonic": true
   },
   "checks": {
@@ -238,7 +367,7 @@
     "resetView": {
       "stage": "idle",
       "rotation": [
-        21,
+        20.9,
         -18,
         0
       ],
@@ -267,76 +396,68 @@
           "scale": 512,
           "center": [
             -103.6,
-            44.8
-          ]
-        },
-        {
-          "regionMix": 0,
-          "scale": 527,
-          "center": [
-            -103.3,
             44.7
           ]
         },
         {
           "regionMix": 0,
-          "scale": 584,
+          "scale": 513,
           "center": [
-            -102.5,
+            -103.6,
+            44.8
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 571,
+          "center": [
+            -102.7,
             44.5
           ]
         },
         {
           "regionMix": 0,
-          "scale": 641,
+          "scale": 700,
           "center": [
-            -101.8,
-            44.3
+            -101,
+            44.1
           ]
         },
         {
           "regionMix": 0,
-          "scale": 1184,
+          "scale": 822,
           "center": [
-            -96.8,
-            42.9
+            -99.7,
+            43.7
           ]
         },
         {
           "regionMix": 0,
-          "scale": 1786,
+          "scale": 1811,
           "center": [
-            -93.5,
+            -93.3,
             41.9
           ]
         },
         {
           "regionMix": 0.01,
-          "scale": 2288,
+          "scale": 2324,
           "center": [
-            -91.4,
+            -91.3,
             41.4
           ]
         },
         {
-          "regionMix": 0.73,
-          "scale": 6324,
+          "regionMix": 0.68,
+          "scale": 5938,
           "center": [
             -79.5,
             38
           ]
         },
         {
-          "regionMix": 0.94,
-          "scale": 8768,
-          "center": [
-            -79.5,
-            38
-          ]
-        },
-        {
-          "regionMix": 0.99,
-          "scale": 10425,
+          "regionMix": 0.97,
+          "scale": 9465,
           "center": [
             -79.5,
             38
@@ -344,15 +465,7 @@
         },
         {
           "regionMix": 1,
-          "scale": 11004,
-          "center": [
-            -79.5,
-            38
-          ]
-        },
-        {
-          "regionMix": 1,
-          "scale": 11273,
+          "scale": 11289,
           "center": [
             -79.5,
             38
@@ -378,6 +491,13 @@
       "legend": "Required income / year (2026)",
       "url": "?region=virginia&rdata=make-it",
       "breadcrumb": "World›United States of America›Virginia"
+    },
+    "regionZoomOut": {
+      "stage": "region",
+      "regionZoom": 0.512,
+      "regionZoomFloor": 0.527,
+      "contextCount": 15,
+      "contextLabelCount": 9
     }
   }
 }

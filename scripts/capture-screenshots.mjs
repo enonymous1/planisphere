@@ -14,6 +14,7 @@
  *   screenshots/desktop-region-dark.png    Virginia drill-down + card
  *   screenshots/desktop-region-light.png   Virginia drill-down, light
  *   screenshots/mobile-region-dark.png     Virginia drill-down, mobile
+ *   screenshots/desktop-region-context-dark.png  zoomed out to surrounding states
  *   screenshots/transition-mid.png         mid-unroll frame
  *   screenshots/manifest.json              shots (with label counts),
  *                                          commit, axe results,
@@ -177,8 +178,8 @@ async function main() {
     const shotSpecs = [
       { name: "desktop-dark", width: 1440, height: 900, scheme: "dark", url: base },
       { name: "desktop-light", width: 1440, height: 900, scheme: "light", url: base },
-      { name: "mobile-dark", width: 390, height: 844, scheme: "dark", url: base },
-      { name: "mobile-light", width: 390, height: 844, scheme: "light", url: base },
+      { name: "mobile-dark", width: 390, height: 844, scheme: "dark", url: base, mobile: true },
+      { name: "mobile-light", width: 390, height: 844, scheme: "light", url: base, mobile: true },
       {
         name: "desktop-globe-dark",
         width: 1440,
@@ -220,13 +221,34 @@ async function main() {
         height: 844,
         scheme: "dark",
         url: `${base}?region=virginia&rdata=make-it`,
+        mobile: true,
+      },
+      {
+        name: "desktop-region-context-dark",
+        width: 1440,
+        height: 900,
+        scheme: "dark",
+        url: `${base}?region=virginia`,
+        zoomOutToContext: true,
       },
     ];
     for (const spec of shotSpecs) {
+      // Mobile shots use real device emulation (metrics, touch,
+      // mobile UA, overlay scrollbars), never a narrow desktop
+      // window; the manifest records the markers per shot.
       const context = await browser.newContext({
         viewport: { width: spec.width, height: spec.height },
         colorScheme: spec.scheme,
         reducedMotion: "reduce",
+        ...(spec.mobile
+          ? {
+              deviceScaleFactor: 3,
+              isMobile: true,
+              hasTouch: true,
+              userAgent:
+                "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+            }
+          : { deviceScaleFactor: 1, isMobile: false, hasTouch: false }),
       });
       const page = await context.newPage();
       await page.goto(spec.url, { waitUntil: "networkidle" });
@@ -238,6 +260,18 @@ async function main() {
           null,
           { timeout: 15000 },
         );
+        await page.waitForTimeout(400);
+      }
+      if (spec.zoomOutToContext) {
+        // Zoom out with the keyboard to the surrounding-states floor
+        // (v0.3.3), stopping at the floor instead of exiting.
+        await page.locator("canvas").focus();
+        for (let i = 0; i < 12; i += 1) {
+          const snap = await page.evaluate(() => window.planisphere.getSnapshot());
+          if (snap.regionZoom <= snap.regionZoomFloor * 1.05) break;
+          await page.keyboard.press("-");
+          await page.waitForTimeout(120);
+        }
         await page.waitForTimeout(400);
       }
       if (spec.name.includes("flat")) {
@@ -253,8 +287,13 @@ async function main() {
       const snapshot = await page.evaluate(() => window.planisphere.getSnapshot());
       manifest.shots.push({
         file,
+        device: spec.mobile ? "Pixel 7 (emulated)" : "Desktop Chrome (emulated)",
         width: spec.width,
         height: spec.height,
+        deviceScaleFactor: spec.mobile ? 3 : 1,
+        isMobile: Boolean(spec.mobile),
+        hasTouch: Boolean(spec.mobile),
+        userAgent: spec.mobile ? "Pixel 7 / Chrome Mobile" : "Desktop Chrome",
         theme: spec.scheme,
         stage: snapshot.stage,
         datasetId: snapshot.datasetId,
@@ -264,6 +303,10 @@ async function main() {
         labelCounts: snapshot.labelCounts,
         markerCount: snapshot.markerCount,
         shieldCount: snapshot.shieldCount,
+        contextCount: snapshot.contextCount,
+        contextLabelCount: snapshot.contextLabelCount,
+        regionZoom: Number(snapshot.regionZoom.toFixed(3)),
+        regionZoomFloor: Number(snapshot.regionZoomFloor.toFixed(3)),
       });
       console.log(
         `shot ${file} stage=${snapshot.stage} data=${snapshot.datasetId} ` +
@@ -473,6 +516,51 @@ async function main() {
       console.error("FAIL drill-down did not enter Virginia/make-it");
       failures += 1;
     }
+    // Zoom-out tier (v0.3.3): minus zooms to the surrounding-states
+    // floor without exiting; one more step past it exits to world.
+    await page.locator("canvas").focus();
+    for (let i = 0; i < 12; i += 1) {
+      const snap = await page.evaluate(() => window.planisphere.getSnapshot());
+      if (snap.regionZoom <= snap.regionZoomFloor * 1.05) break;
+      await page.keyboard.press("-");
+      await page.waitForTimeout(120);
+    }
+    const zoomedOut = await page.evaluate(() => window.planisphere.getSnapshot());
+    manifest.checks.regionZoomOut = {
+      stage: zoomedOut.stage,
+      regionZoom: Number(zoomedOut.regionZoom.toFixed(3)),
+      regionZoomFloor: Number(zoomedOut.regionZoomFloor.toFixed(3)),
+      contextCount: zoomedOut.contextCount,
+      contextLabelCount: zoomedOut.contextLabelCount,
+    };
+    console.log(`region zoom-out check: ${JSON.stringify(manifest.checks.regionZoomOut)}`);
+    if (
+      zoomedOut.stage !== "region" ||
+      zoomedOut.regionZoom > zoomedOut.regionZoomFloor * 1.1 ||
+      zoomedOut.regionZoom < zoomedOut.regionZoomFloor * 0.8 ||
+      zoomedOut.contextCount !== 15 ||
+      zoomedOut.contextLabelCount < 8
+    ) {
+      console.error("FAIL region zoom-out did not land on the surrounding-states floor");
+      failures += 1;
+    }
+    await page.keyboard.press("-");
+    await page.waitForTimeout(200);
+    await page.keyboard.press("-");
+    await page.waitForFunction(
+      () => window.planisphere.getSnapshot().stage === "flat",
+      null,
+      { timeout: 8000 },
+    );
+    console.log("zooming out past the context floor exited to flat world");
+    // Re-enter for the Esc check below.
+    await page.getByRole("button", { name: "Drill into Virginia" }).click();
+    await page.waitForFunction(
+      () => window.planisphere.getSnapshot().stage === "region" &&
+        window.planisphere.getSnapshot().regionMix === 1,
+      null,
+      { timeout: 8000 },
+    );
     await page.keyboard.press("Escape");
     // Canvas must hold focus for the engine key handler.
     await page.locator("canvas").focus();

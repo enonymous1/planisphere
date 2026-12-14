@@ -467,7 +467,7 @@ export function App() {
           .join(" and ")} for orientation.`
       : "";
   const contextNote = activePack?.context
-    ? " Neighboring areas are shown muted for context and carry no data."
+    ? " Surrounding areas are shown muted for context and carry no data; zooming out past the pack shows them in full before returning to the world."
     : "";
   const canvasLabel = inRegion && activePack && regionDescriptor
     ? `${activePack.label} locality map of ${regionDescriptor.title.toLowerCase()}, ${regionDescriptor.year}. Arrow keys pan, plus and minus zoom, Escape returns to the world map. Use the locality search or data table for exact values.${markerNote}${contextNote}`

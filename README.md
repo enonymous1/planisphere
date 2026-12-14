@@ -77,9 +77,11 @@ itself back into a globe.
   collision-free space. Richmond (capital) and Washington, DC carry
   star markers, interstate routes with shields draw as an
   orientation overlay (clipped to the drawn geography), and the
-  neighboring states (MD, WV, KY, TN, NC, DC) render muted behind
-  Virginia with state-name labels for context — no data, never
-  selectable. Packs are data-source-open:
+  surrounding states (every state intersecting the fit viewport or
+  the zoom-out extent) render muted behind Virginia with state-name
+  labels for context — no data, never selectable. Zooming out past
+  Virginia fit reaches a surrounding-states extent before exiting
+  to the world. Packs are data-source-open:
   see [`docs/region-packs.md`](docs/region-packs.md).
 - **Roll up:** zoom out past the threshold or press **Roll up** and
   the morph reverses smoothly back into a globe.
@@ -247,13 +249,13 @@ data directory plus a descriptor — [`docs/region-packs.md`](docs/region-packs.
 
 ## Bundle
 
-Measured v0.3.2 production build, enforced by
+Measured v0.3.3 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 
 | Payload | Gzip | Budget |
 | --- | ---: | ---: |
-| Initial JS + CSS | 103,357 B | 115 KB |
+| Initial JS + CSS | 104,603 B | 115 KB |
 | `countries-110m.json` (first load) | 38,423 B | 48 KB |
 | `population-density.json` (first load) | 7,267 B | 10 KB |
 | `gdp-per-capita.json` (lazy, on switch) | 7,069 B | 10 KB |
@@ -263,6 +265,7 @@ raising one is a deliberate change):
 | `virginia-make-it.json` (lazy) | 6,100 B | 10 KB |
 | `virginia-wages.json` (lazy) | 4,613 B | 10 KB |
 | `virginia-interstates.json` (lazy, on drill-in) | 19,421 B | 32 KB |
+| `virginia-context.json` (lazy, on drill-in) | 40,815 B | 48 KB |
 
 ## Develop
 

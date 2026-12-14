@@ -7,8 +7,10 @@ import {
   EQUAL_EARTH_Y_EXTENT,
   easeInOutCubic,
   fadeWindow,
+  fitScaleForUnitBounds,
   interpolatedRaw,
   interpolateLogScale,
+  regionZoomFloor,
 } from "../src/lib/projection";
 
 describe("projection interpolation endpoints", () => {
@@ -116,5 +118,29 @@ describe("drill camera path", () => {
     expect(fadeWindow(0.45, 0.45, 1)).toBe(0);
     expect(fadeWindow(0.725, 0.45, 1)).toBeCloseTo(0.5, 6);
     expect(fadeWindow(1, 0.45, 1)).toBe(1);
+  });
+});
+
+describe("region zoom-out tier math (v0.3.3)", () => {
+  it("fitScaleForUnitBounds fits the tighter axis with padding fractions", () => {
+    // Unit box 0.2 x 0.1 in 1440x900 at 0.94/0.88: width allows
+    // 6768, height allows 7920, so width rules.
+    expect(
+      fitScaleForUnitBounds([[-0.1, -0.05], [0.1, 0.05]], { width: 1440, height: 900 }, 0.94, 0.88),
+    ).toBeCloseTo(6768, 6);
+    // Tall box: height rules.
+    expect(
+      fitScaleForUnitBounds([[-0.05, -0.1], [0.05, 0.1]], { width: 1440, height: 900 }, 0.94, 0.88),
+    ).toBeCloseTo(3960, 6);
+  });
+
+  it("regionZoomFloor is the context/pack fit ratio, clamped sane", () => {
+    // Virginia-scale numbers: pack fit ~11298, context extent fit
+    // ~5700 at 1440x900, so the floor sits near half of fit zoom.
+    expect(regionZoomFloor(11298, 5700)).toBeCloseTo(0.5045, 3);
+    expect(regionZoomFloor(11298, null)).toBe(1);
+    expect(regionZoomFloor(11298, 20000)).toBe(1);
+    expect(regionZoomFloor(11298, 10)).toBe(0.05);
+    expect(regionZoomFloor(0, 5700)).toBe(1);
   });
 });

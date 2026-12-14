@@ -189,3 +189,34 @@ export function fadeWindow(t: number, start: number, end: number): number {
   const clamped = Math.min(1, Math.max(0, (t - start) / (end - start)));
   return clamped * clamped * (3 - 2 * clamped);
 }
+
+/**
+ * Fit scale for a projected unit-space bounds box inside a viewport,
+ * keeping the given fraction of each axis (padding for shell chrome).
+ * Pure; the region pack fit and its context zoom-out tier share it.
+ */
+export function fitScaleForUnitBounds(
+  bounds: readonly [readonly [number, number], readonly [number, number]],
+  viewport: { width: number; height: number },
+  widthFraction: number,
+  heightFraction: number,
+): number {
+  const unitWidth = Math.max(1e-9, bounds[1][0] - bounds[0][0]);
+  const unitHeight = Math.max(1e-9, bounds[1][1] - bounds[0][1]);
+  return Math.min(
+    (viewport.width * widthFraction) / unitWidth,
+    (viewport.height * heightFraction) / unitHeight,
+  );
+}
+
+/**
+ * Region zoom floor (v0.3.3): the smallest regionZoom (relative to
+ * pack fit = 1) the view may reach — the scale at which the context
+ * zoom-out extent fills the viewport, as a ratio of pack fit scale.
+ * Never above 1 (a pack without a wider context keeps the old floor
+ * behavior via the exit threshold) and never degenerate.
+ */
+export function regionZoomFloor(packFitScale: number, contextFitScale: number | null): number {
+  if (!contextFitScale || !Number.isFinite(contextFitScale) || packFitScale <= 0) return 1;
+  return Math.min(1, Math.max(0.05, contextFitScale / packFitScale));
+}

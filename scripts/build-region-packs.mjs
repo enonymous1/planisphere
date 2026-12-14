@@ -222,9 +222,35 @@ export function buildOverlay(config, overlay, geojson) {
   };
 }
 
+/**
+ * Validate a context zoom-out extent [west, south, east, north].
+ * Pure; unit-tested. Returns the bounds or null when unset.
+ */
+export function validateZoomOutBounds(config, bounds) {
+  if (bounds == null) return null;
+  const ok =
+    Array.isArray(bounds) &&
+    bounds.length === 4 &&
+    bounds.every((v) => Number.isFinite(v)) &&
+    bounds[0] >= -180 &&
+    bounds[2] <= 180 &&
+    bounds[1] >= -90 &&
+    bounds[3] <= 90 &&
+    bounds[0] < bounds[2] &&
+    bounds[1] < bounds[3];
+  if (!ok) {
+    fail(
+      `${config.id}/context: zoomOutBounds must be [west, south, east, north] ` +
+        `with west < east and south < north, got ${JSON.stringify(bounds)}`,
+    );
+  }
+  return bounds;
+}
+
 /** Validate + normalize one context extract. Pure; unit-tested. */
 export function buildContext(config, context, geojson) {
   if (!Array.isArray(geojson.features)) fail(`${config.id}/context: no features array`);
+  const zoomOutBounds = validateZoomOutBounds(config, context.zoomOutBounds);
   const idProperty = context.idProperty ?? "id";
   const nameProperty = context.nameProperty ?? "name";
   const seen = new Set();
@@ -238,6 +264,7 @@ export function buildContext(config, context, geojson) {
     if (geometry.type !== "Polygon" && geometry.type !== "MultiPolygon") {
       fail(`${config.id}/context: ${id} (${name}) is not a polygon geometry`);
     }
+    const bbox = [Infinity, Infinity, -Infinity, -Infinity];
     const checkCoords = (value) => {
       if (typeof value === "number") return;
       if (!Array.isArray(value) || value.length === 0) {
@@ -248,11 +275,27 @@ export function buildContext(config, context, geojson) {
         if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) {
           fail(`${config.id}/context: ${id} (${name}) coordinate out of range`);
         }
+        bbox[0] = Math.min(bbox[0], lon);
+        bbox[1] = Math.min(bbox[1], lat);
+        bbox[2] = Math.max(bbox[2], lon);
+        bbox[3] = Math.max(bbox[3], lat);
         return;
       }
       value.forEach(checkCoords);
     };
     checkCoords(geometry.coordinates);
+    if (
+      zoomOutBounds &&
+      (bbox[2] < zoomOutBounds[0] ||
+        bbox[0] > zoomOutBounds[2] ||
+        bbox[3] < zoomOutBounds[1] ||
+        bbox[1] > zoomOutBounds[3])
+    ) {
+      fail(
+        `${config.id}/context: ${id} (${name}) does not intersect zoomOutBounds; ` +
+          "context features must fill the fit viewport / zoom-out extent",
+      );
+    }
     const normalized = normalizeWinding(geometry);
     return {
       type: "Feature",
@@ -270,7 +313,12 @@ export function buildContext(config, context, geojson) {
   }
   features.sort((a, b) => a.properties.name.localeCompare(b.properties.name));
   return {
-    metadata: { pack: config.id, ...context.metadata, featureCount: features.length },
+    metadata: {
+      pack: config.id,
+      ...context.metadata,
+      ...(zoomOutBounds ? { zoomOutBounds } : {}),
+      featureCount: features.length,
+    },
     type: "FeatureCollection",
     features,
   };

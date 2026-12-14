@@ -159,6 +159,8 @@ export interface RegionContextFile {
     sourceUrl: string;
     license: string;
     note: string;
+    /** Zoom-out extent [west, south, east, north], when the pack has one. */
+    zoomOutBounds?: [number, number, number, number];
     featureCount: number;
   };
   type: "FeatureCollection";

@@ -95,17 +95,23 @@ export interface RegionOverlayDescriptor {
 }
 
 /**
- * Neighboring-area context layer (v0.3.2): muted polygons around the
- * pack (e.g. bordering states) so the pack does not float in blank
- * background and overlay lines have somewhere to run. Lazy geometry
- * built from a committed extract; label anchors are curated lon/lat
- * inside each context area. Orientation only — never selectable,
- * never in search/table, carries no data value.
+ * Neighboring-area context layer (v0.3.2, widened v0.3.3): muted
+ * polygons around the pack (every area intersecting the pack fit
+ * viewport or the zoom-out extent, e.g. surrounding states) so the
+ * pack does not float in blank background and overlay lines have
+ * somewhere to run. Lazy geometry built from a committed extract;
+ * label anchors are curated lon/lat inside the visible slice of
+ * each context area. `zoomOutBounds` [west, south, east, north]
+ * frames the region view's zoom-out tier: the pack still lands at
+ * fit zoom, but the user can zoom out until this extent fills the
+ * viewport, and zooming out past it exits to the world. Orientation
+ * only — never selectable, never in search/table, no data value.
  */
 export interface RegionContextDescriptor {
   /** Same-origin file under public/data/regions/. */
   file: string;
   labels: readonly { name: string; lon: number; lat: number }[];
+  zoomOutBounds?: readonly [number, number, number, number];
   source: {
     name: string;
     license: string;
@@ -182,16 +188,29 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
     ],
     context: {
       file: "virginia-context.json",
-      // Curated anchors inside each neighboring state, placed to be
-      // visible in the pack fit framing; DC is omitted (its star
-      // marker already labels it).
+      // Curated anchors inside the visible slice of each surrounding
+      // state at Virginia fit framing (v0.3.3: NC/TN anchors moved
+      // into frame; PA/OH/DE added; SC/GA/IN anchors sit in the
+      // zoom-out extent and appear there). DC is omitted (its star
+      // marker already labels it); NJ/NY/AL enter frame only as
+      // corner slices, so they fill without a label.
       labels: [
         { name: "MARYLAND", lon: -76.85, lat: 39.05 },
         { name: "WEST VIRGINIA", lon: -80.7, lat: 38.75 },
         { name: "KENTUCKY", lon: -82.9, lat: 37.85 },
-        { name: "TENNESSEE", lon: -81.9, lat: 36.2 },
-        { name: "NORTH CAROLINA", lon: -78.2, lat: 35.95 },
+        { name: "TENNESSEE", lon: -82.2, lat: 36.1 },
+        { name: "NORTH CAROLINA", lon: -77.8, lat: 36.05 },
+        { name: "PENNSYLVANIA", lon: -77.6, lat: 39.95 },
+        { name: "OHIO", lon: -82.4, lat: 39.6 },
+        { name: "DELAWARE", lon: -75.5, lat: 39.0 },
+        { name: "SOUTH CAROLINA", lon: -81.0, lat: 34.6 },
+        { name: "GEORGIA", lon: -83.5, lat: 34.3 },
+        { name: "INDIANA", lon: -85.2, lat: 39.9 },
       ],
+      // Surrounding-states extent: every state intersecting this
+      // rectangle is in the context extract, so zooming out to it
+      // never reveals blank land wedges (ocean stays background).
+      zoomOutBounds: [-86, 33.8, -73.8, 41.2],
       source: {
         name: "U.S. Census Bureau Cartographic Boundary Files 2025 (cb_2025_us_state_500k)",
         license: "Public domain (Census Bureau); acknowledgment requested",

@@ -25,8 +25,10 @@ import {
   createMorphProjection,
   easeInOutCubic,
   fadeWindow,
+  fitScaleForUnitBounds,
   FLAT_HALF_WIDTH,
   interpolateLogScale,
+  regionZoomFloor,
 } from "../lib/projection";
 import { binColor, binColorFor, valueBin } from "../lib/scale";
 import type {
@@ -237,6 +239,8 @@ export class GlobeEngine {
   private regionContext: RegionContextFile | null = null;
   private regionZoom = 1;
   private regionUnitBounds: [[number, number], [number, number]] | null = null;
+  /** Projected unit bounds of the context zoom-out extent, if any. */
+  private regionContextUnitBounds: [[number, number], [number, number]] | null = null;
   private selectedLocalitySlug: string | null = null;
   private hoverLocalitySlug: string | null = null;
   private theme: ResolvedTheme;
@@ -248,6 +252,7 @@ export class GlobeEngine {
   private lastLabelCounts = { continent: 0, country: 0 };
   private lastMarkerCount = 0;
   private lastShieldCount = 0;
+  private lastContextLabelCount = 0;
   private lastRegionLabelTiers = { within: 0, overflow: 0 };
 
   private pointers = new Map<number, { x: number; y: number }>();
@@ -349,6 +354,10 @@ export class GlobeEngine {
     markerCount: number;
     shieldCount: number;
     contextCount: number;
+    contextLabelCount: number;
+    /** Region zoom relative to pack fit (1 = fit, <1 = zoom-out tier). */
+    regionZoom: number;
+    regionZoomFloor: number;
     regionLabelTiers: { within: number; overflow: number };
     /** Geographic center of the current camera (region layer when drilled). */
     viewCenter: [number, number] | null;
@@ -372,6 +381,9 @@ export class GlobeEngine {
       markerCount: this.lastMarkerCount,
       shieldCount: this.lastShieldCount,
       contextCount: this.regionContext?.features.length ?? 0,
+      contextLabelCount: this.lastContextLabelCount,
+      regionZoom: this.regionZoom,
+      regionZoomFloor: this.regionZoomFloorValue(),
       regionLabelTiers: { ...this.lastRegionLabelTiers },
       viewCenter: this.viewCenter(),
     };
@@ -638,6 +650,7 @@ export class GlobeEngine {
     this.regionOverlays = overlays;
     this.regionContext = context;
     this.regionUnitBounds = this.computeRegionUnitBounds();
+    this.regionContextUnitBounds = this.computeContextUnitBounds();
     this.selectedLocalitySlug = localitySlug;
     this.setStage("region");
     const target = localitySlug
@@ -850,12 +863,63 @@ export class GlobeEngine {
     return bounds;
   }
 
+  /**
+   * Projected unit bounds of the context zoom-out extent rectangle.
+   * Edges are sampled (the Albers top/bottom edges curve), not just
+   * corners, so the fitted extent never clips its own frame.
+   */
+  private computeContextUnitBounds(): [[number, number], [number, number]] | null {
+    const bounds = this.regionPack?.context?.zoomOutBounds;
+    if (!bounds) return null;
+    const [west, south, east, north] = bounds;
+    const projection = this.regionProjection({
+      ...this.view,
+      scale: 1,
+      translate: [0, 0],
+      regionMix: 1,
+      regionScale: 1,
+      regionTranslate: [0, 0],
+    });
+    let unit: [[number, number], [number, number]] | null = null;
+    const steps = 24;
+    for (let i = 0; i <= steps; i += 1) {
+      const lon = west + ((east - west) * i) / steps;
+      const lat = south + ((north - south) * i) / steps;
+      for (const point of [
+        projection([lon, south]),
+        projection([lon, north]),
+        projection([west, lat]),
+        projection([east, lat]),
+      ]) {
+        if (!point) continue;
+        if (!unit) unit = [[point[0], point[1]], [point[0], point[1]]];
+        else {
+          unit[0][0] = Math.min(unit[0][0], point[0]);
+          unit[0][1] = Math.min(unit[0][1], point[1]);
+          unit[1][0] = Math.max(unit[1][0], point[0]);
+          unit[1][1] = Math.max(unit[1][1], point[1]);
+        }
+      }
+    }
+    return unit;
+  }
+
   private regionFitScale(): number {
     const bounds = this.regionUnitBounds;
     if (!bounds) return 1000;
-    const unitWidth = Math.max(1e-9, bounds[1][0] - bounds[0][0]);
-    const unitHeight = Math.max(1e-9, bounds[1][1] - bounds[0][1]);
-    return Math.min((this.width * 0.92) / unitWidth, (this.height * 0.8) / unitHeight);
+    return fitScaleForUnitBounds(bounds, { width: this.width, height: this.height }, 0.92, 0.8);
+  }
+
+  /** Scale at which the context zoom-out extent fills the viewport. */
+  private contextFitScale(): number | null {
+    const bounds = this.regionContextUnitBounds;
+    if (!bounds) return null;
+    return fitScaleForUnitBounds(bounds, { width: this.width, height: this.height }, 0.94, 0.88);
+  }
+
+  /** Smallest regionZoom: the surrounding-states extent (v0.3.3). */
+  private regionZoomFloorValue(): number {
+    return regionZoomFloor(this.regionFitScale(), this.contextFitScale());
   }
 
   private regionFitView(): ViewState {
@@ -1190,7 +1254,9 @@ export class GlobeEngine {
           this.height / 2 + (this.view.translate[1] - this.height / 2) * ratio,
         ];
         this.view.scale = nextScale;
-        if (this.regionZoom <= 1.01) this.view.translate = target.translate;
+        // Snap only at pack fit; the zoom-out tier (<1) keeps its
+        // center through the resize ratio scaling above.
+        if (Math.abs(this.regionZoom - 1) <= 0.01) this.view.translate = target.translate;
         this.view.regionScale = this.view.scale;
         this.view.regionTranslate = [...this.view.translate];
       } else if (this.stage === "flat" && this.flatZoom > 1 && !initial) {
@@ -1496,11 +1562,15 @@ export class GlobeEngine {
       });
     }
 
-    // Context area names: muted, letter-spaced, priority below
-    // locality labels and shields. Phone fit view skips them (the
-    // anchors sit near the frame edges there); zooming in shows them.
+    // Context area names: muted, letter-spaced. Priority sits below
+    // within-bounds locality labels (the v0.3.2 guarantee) but above
+    // overflow locality labels and shields, so a state name in frame
+    // is never suppressed by a spill-over county label (v0.3.3: NC/TN
+    // were drawn but unlabeled at fit). Phone fit view skips them
+    // (anchors near the frame edges); the zoom-out tier and zooming
+    // in both show them.
     for (const label of this.regionPack?.context?.labels ?? []) {
-      if (this.width < 560 && effectiveZoom < 1.4) continue;
+      if (this.width < 560 && effectiveZoom >= 0.9 && effectiveZoom < 1.4) continue;
       const point = projection([label.lon, label.lat]);
       if (!point) continue;
       if (point[0] < 0 || point[0] > this.width) continue;
@@ -1509,7 +1579,7 @@ export class GlobeEngine {
         text: spaced(label.name),
         x: point[0],
         y: point[1],
-        priority: 1e-6,
+        priority: 5e-4,
         fontSize: 11,
         alpha,
         weight: 600,
@@ -1548,6 +1618,7 @@ export class GlobeEngine {
     let localityCount = 0;
     let markerCount = 0;
     let shieldCount = 0;
+    let contextLabelCount = 0;
     const tierCounts = { within: 0, overflow: 0 };
     for (const label of placed) {
       ctx.font = `${label.weight ?? 500} ${label.fontSize}px system-ui, sans-serif`;
@@ -1569,6 +1640,7 @@ export class GlobeEngine {
         continue;
       }
       if (label.kind === "marker") markerCount += 1;
+      else if (label.kind === "context") contextLabelCount += 1;
       else if (label.kind === "locality") {
         localityCount += 1;
         if (label.tier) tierCounts[label.tier] += 1;
@@ -1597,6 +1669,7 @@ export class GlobeEngine {
     this.lastLabelCounts = { continent: 0, country: localityCount };
     this.lastMarkerCount = markerCount;
     this.lastShieldCount = shieldCount;
+    this.lastContextLabelCount = contextLabelCount;
     this.lastRegionLabelTiers = tierCounts;
   }
 
@@ -2070,8 +2143,13 @@ export class GlobeEngine {
         return;
       }
     } else if (this.stage === "region") {
-      this.regionZoom = Math.max(0.6, Math.min(14, this.regionZoom * factor));
-      if (this.regionZoom < ROLLUP_ZOOM_THRESHOLD) {
+      // Zoom-out tier (v0.3.3): the floor is the surrounding-states
+      // extent, not pack fit; zooming out past it by the same ratio
+      // that used to exit from fit (ROLLUP_ZOOM_THRESHOLD) exits to
+      // the world, so wheel/pinch/keyboard feel is unchanged.
+      const floor = this.regionZoomFloorValue();
+      this.regionZoom = Math.max(floor * 0.5, Math.min(14, this.regionZoom * factor));
+      if (this.regionZoom < floor * ROLLUP_ZOOM_THRESHOLD) {
         this.exitRegion();
         return;
       }
@@ -2136,8 +2214,30 @@ export class GlobeEngine {
     scale: number,
     anchor: [number, number],
   ): [number, number] {
-    const bounds = this.regionUnitBounds;
-    if (!bounds) return translate;
+    const packBounds = this.regionUnitBounds;
+    if (!packBounds) return translate;
+    // Pan extent blends pack -> context extent as zoom drops below
+    // fit (v0.3.3): at/above fit the pack bounds rule (no loose
+    // panning), at the zoom-out floor the full surrounding-states
+    // extent rules, so neither tier shoots or snaps on first drag.
+    const contextBounds = this.regionContextUnitBounds;
+    const floor = this.regionZoomFloorValue();
+    const blend =
+      contextBounds && floor < 1
+        ? clamp((1 - this.regionZoom) / (1 - floor), 0, 1)
+        : 0;
+    const bounds: [[number, number], [number, number]] = contextBounds
+      ? [
+          [
+            packBounds[0][0] + blend * (contextBounds[0][0] - packBounds[0][0]),
+            packBounds[0][1] + blend * (contextBounds[0][1] - packBounds[0][1]),
+          ],
+          [
+            packBounds[1][0] + blend * (contextBounds[1][0] - packBounds[1][0]),
+            packBounds[1][1] + blend * (contextBounds[1][1] - packBounds[1][1]),
+          ],
+        ]
+      : packBounds;
     const margin = 80;
     const unitCenter: [number, number] = [
       (bounds[0][0] + bounds[1][0]) / 2,

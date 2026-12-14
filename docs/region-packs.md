@@ -54,13 +54,21 @@ a descriptor entry, not engine surgery.
    tiers 2/3 as the view zooms in) and `context` (muted
    neighboring-area polygons behind the pack: a GeoJSON extract of
    Polygon/MultiPolygon features with id/name properties, a
-   `context` entry in `pack.config.json` with metadata/license and
-   an `expected` id list the builder validates fail-loud, and a
-   descriptor entry with file, curated label anchors
-   `{name, lon, lat}`, and source. Context renders below fills,
-   overlays clip to context + pack, labels are muted and
-   collision-arbitrated below locality labels; never data, never
-   picked).
+   `context` entry in `pack.config.json` with metadata/license, an
+   `expected` id list, and optional `zoomOutBounds`
+   `[west, south, east, north]` — all validated fail-loud by the
+   builder (bounds sane, every context feature intersecting the
+   extent) — and a descriptor entry with file, curated label anchors
+   `{name, lon, lat}` inside the visible slice of each context area,
+   the same `zoomOutBounds`, and source. Include every area
+   intersecting the pack fit viewport or the zoom-out extent so
+   zooming out never reveals blank land wedges. Context renders
+   below fills, overlays clip to context + pack, labels are muted
+   and collision-arbitrated below within-bounds locality labels
+   (above overflow labels/shields); never data, never picked. The
+   region view lands at pack fit zoom and can zoom out to the
+   `zoomOutBounds` extent (the zoom floor); zooming out past it by
+   the roll-up ratio exits to the world).
    Legend, detail card, data table, search, breadcrumb, deep links
    (`?region=<pack>&locality=<slug>&rdata=<dataset>`), and the
    drill affordance on the parent country pick it up from the
@@ -101,8 +109,13 @@ a descriptor entry, not engine surgery.
   Drill-in/out follows a camera path: home centered on the parent
   country first if needed, then pan the geographic center to the
   pack while zooming (reverse on exit).
-- Context (v0.3.2): neighboring states MD/WV/KY/TN/NC + DC from
-  Census cartographic boundary files 2025 (`cb_2025_us_state_500k`,
-  public domain), muted below the lowest choropleth bin in both
-  themes, state-name labels (DC omitted — its star labels it),
-  interstates clipped to context + Virginia.
+- Context (v0.3.2, widened v0.3.3): every state intersecting the
+  Virginia fit viewport or the zoom-out extent
+  `[-86, 33.8, -73.8, 41.2]` — AL, DE, DC, GA, IN, KY, MD, NJ, NY,
+  NC, OH, PA, SC, TN, WV — from Census cartographic boundary files
+  2025 (`cb_2025_us_state_500k`, public domain), muted below the
+  lowest choropleth bin in both themes, state-name labels anchored
+  in each state's visible slice (DC omitted — its star labels it;
+  NJ/NY/AL are corner slices and fill unlabeled), interstates
+  clipped to context + Virginia. Zooming out past Virginia fit
+  reaches the surrounding-states extent; past that, exit to world.

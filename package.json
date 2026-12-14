@@ -32,14 +32,14 @@
     "build": "tsc --noEmit && vite build",
     "check:bundle": "node scripts/check-bundle.mjs",
     "data:build": "node scripts/build-data.mjs",
+    "data:regions": "node scripts/build-region-packs.mjs",
     "dev": "node scripts/serve.mjs dev",
     "preview": "node scripts/serve.mjs preview",
     "screenshots": "node scripts/capture-screenshots.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
-    "data:regions": "node scripts/build-region-packs.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "type": "module",
-  "version": "0.3.2"
+  "version": "0.3.3"
 }

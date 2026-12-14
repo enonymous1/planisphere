@@ -30,7 +30,9 @@ const BUDGETS = {
   regionGeometryGzip: 96 * 1024,
   regionDatasetGzip: 10 * 1024,
   regionOverlayGzip: 32 * 1024,
-  regionContextGzip: 40 * 1024,
+  // v0.3.3: context widened 6 -> 15 states (every state intersecting
+  // the fit viewport / zoom-out extent); measured ~40.9 KB gzip.
+  regionContextGzip: 48 * 1024,
 };
 
 if (!existsSync(DIST)) {
