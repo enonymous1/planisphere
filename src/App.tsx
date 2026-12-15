@@ -472,9 +472,9 @@ export function App() {
   const canvasLabel = inRegion && activePack && regionDescriptor
     ? `${activePack.label} locality map of ${regionDescriptor.title.toLowerCase()}, ${regionDescriptor.year}. Arrow keys pan, plus and minus zoom, Escape returns to the world map. Use the locality search or data table for exact values.${markerNote}${contextNote}`
     : state.stage === "idle"
-      ? `Globe of the Earth showing ${descriptor.title.toLowerCase()} when expanded. Drag or use arrow keys to rotate it, press R to reset the view, press Enter to expand it, then unroll it into a flat map.`
+      ? `Globe of the Earth showing ${descriptor.title.toLowerCase()} when expanded. Drag or use arrow keys to rotate it, two-finger twist rolls it, press R to reset the view, press Enter to expand it, then unroll it into a flat map.`
       : state.stage === "globe"
-        ? `Expanded globe colored by ${descriptor.title.toLowerCase()}, ${descriptor.year}. Arrow keys rotate, plus and minus zoom, Enter unrolls into a flat map, Escape collapses.`
+        ? `Expanded globe colored by ${descriptor.title.toLowerCase()}, ${descriptor.year}. Drag to rotate, two-finger twist rolls, arrow keys rotate, plus and minus zoom, Enter unrolls into a flat map, Escape collapses.`
         : `Flat world map of ${descriptor.title.toLowerCase()} by country, ${descriptor.year}. Arrow keys pan, plus and minus zoom, Escape rolls the map back into a globe. Use the country search or data table for exact values.`;
 
   return (

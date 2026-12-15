@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14T15:19:33.235Z",
-  "commit": "8b49764b1b5fa50f6ca12a1f1808ec4e8eae969e",
+  "generated": "2026-12-15T04:38:36.194Z",
+  "commit": "0872248d1d833e71ceaadf897a502744ea0854ac",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
@@ -332,28 +332,32 @@
   "transition": {
     "samples": [
       0,
-      0,
-      0.003,
-      0.009,
-      0.018,
-      0.031,
-      0.049,
-      0.083,
-      0.13,
-      0.175,
-      0.272,
-      0.398,
-      0.921,
-      0.947,
-      0.967,
-      0.98,
-      0.99,
-      0.996,
+      0.001,
+      0.007,
+      0.011,
+      0.025,
+      0.042,
+      0.072,
+      0.104,
+      0.143,
+      0.174,
+      0.248,
+      0.316,
+      0.425,
+      0.846,
+      0.899,
+      0.93,
+      0.954,
+      0.971,
+      0.984,
+      0.992,
+      0.997,
       0.999,
+      1,
       1,
       1
     ],
-    "intermediateCount": 10,
+    "intermediateCount": 14,
     "monotonic": true
   },
   "checks": {
@@ -372,6 +376,14 @@
         0
       ],
       "scale": 180
+    },
+    "gestures": {
+      "maxFlickStepRadPerSec": 6.68,
+      "coastRadPerSec": 3.81,
+      "twistStage": "idle",
+      "twistGamma": -30.1,
+      "pinchStage": "globe",
+      "pinchScale": 510
     },
     "datasetSwitch": {
       "datasetId": "gdp",
@@ -401,7 +413,7 @@
         },
         {
           "regionMix": 0,
-          "scale": 513,
+          "scale": 512,
           "center": [
             -103.6,
             44.8
@@ -409,55 +421,55 @@
         },
         {
           "regionMix": 0,
-          "scale": 571,
+          "scale": 549,
           "center": [
-            -102.7,
-            44.5
+            -103,
+            44.6
           ]
         },
         {
           "regionMix": 0,
-          "scale": 700,
+          "scale": 776,
           "center": [
-            -101,
-            44.1
+            -100.2,
+            43.8
           ]
         },
         {
           "regionMix": 0,
-          "scale": 822,
+          "scale": 877,
           "center": [
-            -99.7,
-            43.7
+            -99.2,
+            43.5
           ]
         },
         {
           "regionMix": 0,
-          "scale": 1811,
+          "scale": 1618,
           "center": [
-            -93.3,
-            41.9
+            -94.3,
+            42.2
           ]
         },
         {
           "regionMix": 0.01,
-          "scale": 2324,
+          "scale": 2330,
           "center": [
             -91.3,
-            41.4
+            41.3
           ]
         },
         {
-          "regionMix": 0.68,
-          "scale": 5938,
+          "regionMix": 0.83,
+          "scale": 7255,
           "center": [
             -79.5,
             38
           ]
         },
         {
-          "regionMix": 0.97,
-          "scale": 9465,
+          "regionMix": 0.99,
+          "scale": 10247,
           "center": [
             -79.5,
             38
@@ -465,7 +477,7 @@
         },
         {
           "regionMix": 1,
-          "scale": 11289,
+          "scale": 11276,
           "center": [
             -79.5,
             38

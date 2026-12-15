@@ -30,6 +30,18 @@ import {
   interpolateLogScale,
   regionZoomFloor,
 } from "../lib/projection";
+import {
+  accumulateTwist,
+  capInertiaDelta,
+  clampPointToDisc,
+  limitQuaternionStep,
+  maxSpinStep,
+  pinchGeometry,
+  refillSpinBudget,
+  quaternionAngle,
+  rollQuaternion,
+  twistAngleDelta,
+} from "../lib/gestures";
 import { binColor, binColorFor, valueBin } from "../lib/scale";
 import type {
   Country,
@@ -263,6 +275,22 @@ export class GlobeEngine {
   /** Per-frame rotation step, decayed toward identity each frame. */
   private inertia: { delta: Quaternion; speed: number } | null = null;
   private pinchDistance: number | null = null;
+  /** Two-pointer axis angle / centroid from the last move (twist+drag). */
+  private pinchAngle: number | null = null;
+  private pinchCentroid: [number, number] | null = null;
+  /** Sub-deadband twist carried between move events. */
+  private twistResidual = 0;
+  /**
+   * Pinch zoom factor accumulated through a 1% deadband. Touch
+   * moves arrive one finger at a time, so a pure twist makes the
+   * measured distance jitter down then up; without the deadband the
+   * up-jitter reads as pinch-out and expands the idle globe.
+   */
+  private pinchZoomResidual = 1;
+  /** performance.now() of the last drag/twist move; spin-cap dt base. */
+  private lastGestureMoveTime = 0;
+  /** Spin-cap token bucket, radians; refills at the ceiling rate. */
+  private spinBudget = maxSpinStep(16.7);
   private lastFrameTime = 0;
   private dirty = true;
 
@@ -330,6 +358,11 @@ export class GlobeEngine {
     this.tween = null;
     this.inertia = null;
     this.pointers.clear();
+    this.pinchDistance = null;
+    this.pinchAngle = null;
+    this.pinchCentroid = null;
+    this.twistResidual = 0;
+    this.pinchZoomResidual = 1;
   }
 
   get isMounted(): boolean {
@@ -1201,12 +1234,14 @@ export class GlobeEngine {
       // Slow idle rotation: one revolution in about two minutes.
       // Lambda increases, so land drifts right — the Earth-like
       // eastward spin (verified against geoOrthographic: a fixed
-      // lon/lat projects further right as lambda grows).
+      // lon/lat projects further right as lambda grows). Roll
+      // (gamma, e.g. left by a two-finger twist) eases back to
+      // north-up over ~1.5s as the spin resumes; the expanded globe
+      // keeps a deliberate roll, idle does not (v0.3.4).
       const degrees = (dt / 1000) * 3;
-      this.view.quaternion = multiply(
-        this.view.quaternion,
-        quaternionFromRotation([degrees, 0, 0]),
-      );
+      const [lambda, phi, gamma] = rotationFromQuaternion(this.view.quaternion);
+      const easedGamma = Math.abs(gamma) < 0.01 ? 0 : gamma * Math.exp(-dt / 1500);
+      this.view.quaternion = quaternionFromRotation([lambda + degrees, phi, easedGamma]);
       this.dirty = true;
       active = true;
     }
@@ -1850,17 +1885,38 @@ export class GlobeEngine {
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     this.inertia = null;
     this.finishTween();
+    this.lastGestureMoveTime = performance.now();
+    this.spinBudget = maxSpinStep(16.7);
     if (this.pointers.size === 1) {
       this.dragSamples = [];
       this.dragStart = { x: event.clientX, y: event.clientY, time: performance.now(), moved: false };
       const projection = this.projectionFor(this.view);
-      const inverted = projection.invert?.(this.localPoint(event));
+      const inverted = projection.invert?.(this.discPoint(this.localPoint(event)));
       this.lastDragPoint = inverted ? [inverted[0], inverted[1]] : null;
       this.lastDragQuaternion = this.view.quaternion;
     } else if (this.pointers.size === 2) {
+      // Second finger: pinch zoom + twist roll + centroid drag take
+      // over from the one-finger versor drag. Samples restart so
+      // release inertia reflects the two-finger motion only.
       const [a, b] = [...this.pointers.values()];
-      this.pinchDistance = a && b ? Math.hypot(a.x - b.x, a.y - b.y) : null;
+      if (a && b) {
+        const geometry = pinchGeometry(a, b);
+        this.pinchDistance = geometry.distance;
+        this.pinchAngle = geometry.angle;
+        this.pinchCentroid = geometry.centroid;
+      }
+      this.twistResidual = 0;
+      this.pinchZoomResidual = 1;
+      this.dragSamples = [];
       this.dragStart = null;
+      this.lastDragPoint = null;
+      this.lastDragQuaternion = null;
+    } else {
+      this.pinchDistance = null;
+      this.pinchAngle = null;
+      this.pinchCentroid = null;
+      this.twistResidual = 0;
+      this.pinchZoomResidual = 1;
     }
   };
 
@@ -1900,13 +1956,91 @@ export class GlobeEngine {
       this.dragStart.moved = true;
     }
 
-    if (this.pointers.size === 2 && this.pinchDistance) {
+    if (this.pointers.size === 2 && this.pinchDistance != null) {
       const [a, b] = [...this.pointers.values()];
-      const distance = a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
-      if (distance > 0) this.zoomBy(distance / this.pinchDistance);
-      this.pinchDistance = distance;
+      if (!a || !b) return;
+      const geometry = pinchGeometry(a, b);
+      const stageBefore = this.stage;
+      if (geometry.distance > 0 && this.pinchDistance > 0) {
+        this.pinchZoomResidual *= geometry.distance / this.pinchDistance;
+        if (Math.abs(Math.log(this.pinchZoomResidual)) >= 0.01) {
+          this.zoomBy(this.pinchZoomResidual);
+          this.pinchZoomResidual = 1;
+        }
+      }
+      // Twist roll + centroid versor drag, globe stages only. Flat
+      // and region keep pinch zoom alone (twist ignored there — a
+      // rolled flat map has no north-up to return to). If the pinch
+      // just crossed a stage boundary (expand/collapse/unroll), skip
+      // rotation this event; the next move applies it in the new
+      // stage, so channels never fight a transition.
+      if (
+        (this.stage === "idle" || this.stage === "globe") &&
+        this.stage === stageBefore &&
+        this.pinchAngle != null &&
+        this.pinchCentroid != null
+      ) {
+        const now = performance.now();
+        let candidate = this.view.quaternion;
+        // Centroid drag: incremental versor step between the clamped
+        // previous and current centroids under the current view.
+        const projection = this.projectionFor(this.view);
+        const from = projection.invert?.(
+          this.discPoint(this.clientToLocal(this.pinchCentroid[0], this.pinchCentroid[1])),
+        );
+        const to = projection.invert?.(
+          this.discPoint(this.clientToLocal(geometry.centroid[0], geometry.centroid[1])),
+        );
+        if (from && to) {
+          candidate = multiply(
+            candidate,
+            deltaQuaternion(cartesian([from[0], from[1]]), cartesian([to[0], to[1]])),
+          );
+        }
+        // Twist: axis-angle delta through the deadband, rolled
+        // around the view axis (clockwise fingers, clockwise globe).
+        const twist = accumulateTwist(
+          this.twistResidual,
+          twistAngleDelta(this.pinchAngle, geometry.angle),
+        );
+        if (twist.apply !== 0) candidate = rollQuaternion(candidate, twist.apply);
+        // One spin cap over the combined step; unapplied twist
+        // carries over so a fast twist catches up instead of losing
+        // angle to the cap.
+        this.spinBudget = refillSpinBudget(
+          this.spinBudget,
+          now - this.lastGestureMoveTime,
+        );
+        const stepBudget = this.spinBudget;
+        const limited = limitQuaternionStep(this.view.quaternion, candidate, stepBudget);
+        this.spinBudget -= quaternionAngle(
+          multiply(conjugate(this.view.quaternion), limited),
+        );
+        if (limited !== candidate && twist.apply !== 0) {
+          const totalAngle = quaternionAngle(
+            multiply(conjugate(this.view.quaternion), candidate),
+          );
+          const appliedFraction = totalAngle > 0 ? stepBudget / totalAngle : 1;
+          this.twistResidual = twist.apply * (1 - appliedFraction);
+        } else {
+          this.twistResidual = twist.residual;
+        }
+        this.view.quaternion = limited;
+        this.dragSamples.push({ time: now, quaternion: limited });
+        this.dragSamples = this.dragSamples.filter((s) => now - s.time <= 150);
+        this.lastGestureMoveTime = now;
+      } else {
+        this.twistResidual = 0;
+        this.lastGestureMoveTime = performance.now();
+      }
+      this.pinchDistance = geometry.distance;
+      this.pinchAngle = geometry.angle;
+      this.pinchCentroid = geometry.centroid;
+      this.dirty = true;
+      this.startLoop();
       return;
     }
+    if (this.pointers.size > 2) return;
     if (!this.dragStart?.moved) return;
 
     if (this.stage === "flat" || this.stage === "region") {
@@ -1922,16 +2056,34 @@ export class GlobeEngine {
         ...this.view,
         quaternion: this.lastDragQuaternion ?? this.view.quaternion,
       });
-      const inverted = projection.invert?.(this.localPoint(event));
+      const inverted = projection.invert?.(this.discPoint(this.localPoint(event)));
       if (inverted && this.lastDragPoint && this.lastDragQuaternion) {
         const delta = deltaQuaternion(
           cartesian(this.lastDragPoint),
           cartesian([inverted[0], inverted[1]]),
         );
-        const next = multiply(this.lastDragQuaternion, delta);
+        const desired = multiply(this.lastDragQuaternion, delta);
+        // Spin cap (v0.3.4): the absolute drag target is approached
+        // at most MAX_GLOBE_SPIN_RAD_PER_SEC, so a beyond-limb flick
+        // cannot whip the globe around; below the cap the grabbed
+        // point still tracks the pointer exactly. The target stays
+        // absolute, so a capped drag catches up as moves continue.
+        const now = performance.now();
+        this.spinBudget = refillSpinBudget(
+          this.spinBudget,
+          now - this.lastGestureMoveTime,
+        );
+        const next = limitQuaternionStep(
+          this.view.quaternion,
+          desired,
+          this.spinBudget,
+        );
+        this.spinBudget -= quaternionAngle(
+          multiply(conjugate(this.view.quaternion), next),
+        );
+        this.lastGestureMoveTime = now;
         this.view.quaternion = next;
         // Sample for release velocity (inertia), windowed at pointerup.
-        const now = performance.now();
         this.dragSamples.push({ time: now, quaternion: next });
         this.dragSamples = this.dragSamples.filter((s) => now - s.time <= 150);
       }
@@ -1943,8 +2095,59 @@ export class GlobeEngine {
   private onPointerUp = (event: PointerEvent): void => {
     const wasDrag = this.dragStart?.moved;
     const start = this.dragStart;
+    const wasPinching = this.pointers.size === 2 && this.pinchDistance != null;
     this.pointers.delete(event.pointerId);
-    if (this.pointers.size < 2) this.pinchDistance = null;
+    if (this.pointers.size === 2) {
+      // Third finger lifted: resync pinch/twist state to the pair
+      // that remains, so the next move has no angle/distance jump.
+      const [a, b] = [...this.pointers.values()];
+      if (a && b) {
+        const geometry = pinchGeometry(a, b);
+        this.pinchDistance = geometry.distance;
+        this.pinchAngle = geometry.angle;
+        this.pinchCentroid = geometry.centroid;
+      }
+      this.twistResidual = 0;
+      this.pinchZoomResidual = 1;
+      this.lastGestureMoveTime = performance.now();
+      return;
+    }
+    if (this.pointers.size === 1 && wasPinching) {
+      // One finger of a pinch/twist lifted: re-anchor the remaining
+      // finger as a fresh drag at its current position, so one-finger
+      // dragging continues with no jump and no click on release.
+      // Samples carry over, so lifting the second finger right away
+      // still flings with the two-finger velocity (capped).
+      const [remaining] = [...this.pointers.values()];
+      this.pinchDistance = null;
+      this.pinchAngle = null;
+      this.pinchCentroid = null;
+      this.twistResidual = 0;
+      this.pinchZoomResidual = 1;
+      if (remaining) {
+        const now = performance.now();
+        this.dragStart = { x: remaining.x, y: remaining.y, time: now, moved: true };
+        const projection = this.projectionFor(this.view);
+        const inverted = projection.invert?.(
+          this.discPoint(this.clientToLocal(remaining.x, remaining.y)),
+        );
+        this.lastDragPoint = inverted ? [inverted[0], inverted[1]] : null;
+        this.lastDragQuaternion = this.view.quaternion;
+        this.lastGestureMoveTime = now;
+        this.dragSamples.push({ time: now, quaternion: this.view.quaternion });
+      }
+      this.noteInteraction();
+      this.dirty = true;
+      this.startLoop();
+      return;
+    }
+    if (this.pointers.size < 2) {
+      this.pinchDistance = null;
+      this.pinchAngle = null;
+      this.pinchCentroid = null;
+      this.twistResidual = 0;
+      this.pinchZoomResidual = 1;
+    }
     this.dragStart = null;
     this.lastDragPoint = null;
     this.lastDragQuaternion = null;
@@ -2013,7 +2216,9 @@ export class GlobeEngine {
     const dt = last.time - first.time;
     if (dt < 16) return null;
     const total = multiply(conjugate(first.quaternion), last.quaternion);
-    const delta = slerp([1, 0, 0, 0], total, 16.7 / dt);
+    // Same spin ceiling as dragging (v0.3.4): a beyond-limb flick
+    // releases at most MAX_GLOBE_SPIN_RAD_PER_SEC of coast.
+    const delta = capInertiaDelta(slerp([1, 0, 0, 0], total, 16.7 / dt));
     const speed = quaternionAngle(delta);
     return speed > 0.0004 ? { delta, speed } : null;
   }
@@ -2319,6 +2524,21 @@ export class GlobeEngine {
     const rect = this.canvas.getBoundingClientRect();
     return [event.clientX - rect.left, event.clientY - rect.top];
   }
+
+  private clientToLocal(x: number, y: number): [number, number] {
+    const rect = this.canvas.getBoundingClientRect();
+    return [x - rect.left, y - rect.top];
+  }
+
+  /**
+   * Effective drag point clamped to the globe disc (v0.3.4): beyond
+   * the limb the projection inverse blows up, so the pointer is
+   * pulled back to the perimeter along its direction — dragging
+   * outside the globe still rotates it, at limb rate.
+   */
+  private discPoint(point: [number, number]): [number, number] {
+    return clampPointToDisc(point, this.view.translate, this.view.scale);
+  }
 }
 
 // ------------------------------------------------------------ helpers
@@ -2336,10 +2556,6 @@ function angularDistance(a: LonLat, b: LonLat): number {
   const vb = cartesian(b);
   const dot = va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2];
   return Math.acos(Math.min(1, Math.max(-1, dot)));
-}
-
-function quaternionAngle(q: Quaternion): number {
-  return 2 * Math.acos(Math.min(1, Math.abs(q[0])));
 }
 
 function clamp(value: number, min: number, max: number): number {

@@ -140,6 +140,44 @@ async function waitForGlobe(page) {
   await page.waitForTimeout(350);
 }
 
+/**
+ * Angle between two D3 rotation triples [lambda, phi, gamma], via
+ * R = Rx(gamma) * Ry(-phi) * Rz(lambda) and the trace formula.
+ * Used by the gesture checks to measure actual spin speed.
+ */
+function rotationAngleBetween(a, b) {
+  const matrix = ([lambda, phi, gamma]) => {
+    const l = (lambda * Math.PI) / 180;
+    const p = (-phi * Math.PI) / 180;
+    const g = (gamma * Math.PI) / 180;
+    const rz = [
+      [Math.cos(l), -Math.sin(l), 0],
+      [Math.sin(l), Math.cos(l), 0],
+      [0, 0, 1],
+    ];
+    const ry = [
+      [Math.cos(p), 0, Math.sin(p)],
+      [0, 1, 0],
+      [-Math.sin(p), 0, Math.cos(p)],
+    ];
+    const rx = [
+      [1, 0, 0],
+      [0, Math.cos(g), -Math.sin(g)],
+      [0, Math.sin(g), Math.cos(g)],
+    ];
+    const mul = (x, y) =>
+      x.map((row, i) => row.map((_, j) => x[i][0] * y[0][j] + x[i][1] * y[1][j] + x[i][2] * y[2][j]));
+    return mul(rx, mul(ry, rz));
+  };
+  const ra = matrix(a);
+  const rb = matrix(b);
+  let trace = 0;
+  for (let i = 0; i < 3; i += 1) {
+    for (let j = 0; j < 3; j += 1) trace += ra[j][i] * rb[j][i];
+  }
+  return Math.acos(Math.min(1, Math.max(-1, (trace - 1) / 2)));
+}
+
 async function runAxe(page, label, results) {
   const axeSource = readFileSync(join(ROOT, "node_modules/axe-core/axe.min.js"), "utf8");
   await page.evaluate(axeSource);
@@ -416,6 +454,107 @@ async function main() {
       console.error("FAIL reset view did not return to the default orientation");
       failures += 1;
     }
+
+    // Gestures (v0.3.4): beyond-limb flick spin cap + two-finger
+    // twist/pinch, driven with synthetic PointerEvents. Synthetic
+    // pointer ids are not active pointers, so setPointerCapture is
+    // stubbed; everything else is the real engine path.
+    await page.evaluate(() => {
+      document.querySelector("canvas").setPointerCapture = () => undefined;
+    });
+    const dispatchPointer = (type, pointerId, x, y) =>
+      page.evaluate(
+        ([t, id, cx, cy]) => {
+          document.querySelector("canvas").dispatchEvent(
+            new PointerEvent(t, {
+              pointerId: id,
+              clientX: cx,
+              clientY: cy,
+              pointerType: "touch",
+              bubbles: true,
+            }),
+          );
+        },
+        [type, pointerId, x, y],
+      );
+    const rotationNow = async () =>
+      (await page.evaluate(() => window.planisphere.getSnapshot())).rotation;
+    // Flick from center far past the limb (idle radius ~180px here).
+    await dispatchPointer("pointerdown", 11, 720, 450);
+    let previousRotation = await rotationNow();
+    let maxStepRadPerSec = 0;
+    for (let i = 1; i <= 10; i += 1) {
+      await page.waitForTimeout(20);
+      await dispatchPointer("pointermove", 11, 720 + i * 60, 450);
+      const rotation = await rotationNow();
+      const speed = rotationAngleBetween(previousRotation, rotation) / 0.02;
+      maxStepRadPerSec = Math.max(maxStepRadPerSec, speed);
+      previousRotation = rotation;
+    }
+    await dispatchPointer("pointerup", 11, 1320, 450);
+    const releaseRotation = await rotationNow();
+    await page.waitForTimeout(120);
+    const coastRotation = await rotationNow();
+    const coastRadPerSec = rotationAngleBetween(releaseRotation, coastRotation) / 0.12;
+    await page.waitForTimeout(900); // let inertia settle
+    // Two-finger twist, 30 degrees clockwise around the center.
+    await page.getByRole("button", { name: "Reset view" }).click();
+    await page.waitForTimeout(1100);
+    await dispatchPointer("pointerdown", 21, 600, 450);
+    await dispatchPointer("pointerdown", 22, 840, 450);
+    for (let i = 1; i <= 6; i += 1) {
+      await page.waitForTimeout(20);
+      const angle = ((30 * i) / 6) * (Math.PI / 180);
+      const dx = 120 * Math.cos(angle);
+      const dy = 120 * Math.sin(angle);
+      await dispatchPointer("pointermove", 21, 720 - dx, 450 - dy);
+      await dispatchPointer("pointermove", 22, 720 + dx, 450 + dy);
+    }
+    const afterTwist = await page.evaluate(() => window.planisphere.getSnapshot());
+    // Pinch out from the twisted position: expands the idle globe.
+    // +40% total: past expand, short of the unroll threshold.
+    for (let i = 1; i <= 4; i += 1) {
+      await page.waitForTimeout(20);
+      const radius = 120 + i * 12;
+      const angle = (30 * Math.PI) / 180;
+      const dx = radius * Math.cos(angle);
+      const dy = radius * Math.sin(angle);
+      await dispatchPointer("pointermove", 21, 720 - dx, 450 - dy);
+      await dispatchPointer("pointermove", 22, 720 + dx, 450 + dy);
+    }
+    await dispatchPointer("pointerup", 21, 720 - 146, 450 - 84);
+    await dispatchPointer("pointerup", 22, 720 + 146, 450 + 84);
+    await page.waitForTimeout(1200);
+    const afterPinch = await page.evaluate(() => window.planisphere.getSnapshot());
+    manifest.checks.gestures = {
+      maxFlickStepRadPerSec: Number(maxStepRadPerSec.toFixed(2)),
+      coastRadPerSec: Number(coastRadPerSec.toFixed(2)),
+      twistStage: afterTwist.stage,
+      twistGamma: Number(afterTwist.rotation[2].toFixed(1)),
+      pinchStage: afterPinch.stage,
+      pinchScale: Number(afterPinch.scale.toFixed(1)),
+    };
+    console.log(`gesture check: ${JSON.stringify(manifest.checks.gestures)}`);
+    if (
+      // Cap is 8 rad/s; allow frame-allowance slack on the first step
+      // and timer jitter in the harness waits.
+      maxStepRadPerSec > 11 ||
+      coastRadPerSec > 8.5 ||
+      afterTwist.stage !== "idle" ||
+      afterTwist.rotation[2] > -18 ||
+      afterTwist.rotation[2] < -42 ||
+      afterPinch.stage !== "globe"
+    ) {
+      console.error("FAIL gesture cap/twist/pinch check");
+      failures += 1;
+    }
+    await page.getByRole("button", { name: "Collapse" }).click();
+    await page.waitForFunction(
+      () => window.planisphere.getSnapshot().stage === "idle",
+      null,
+      { timeout: 5000 },
+    );
+    await page.waitForTimeout(1100);
 
     // Dataset switch on the expanded globe: colors, legend, URL.
     await page.getByRole("button", { name: "Expand globe" }).click();

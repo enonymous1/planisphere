@@ -39,13 +39,16 @@ itself back into a globe.
 - **Idle:** near-empty screen, slowly rotating monochrome globe with
   continent labels, Light/Dark/Auto theme picker (Auto default,
   follows the OS live). Drag to rotate it in place (auto-rotation
-  resumes ~3s after you let go); **Reset view** (or `R`) tweens back
+  resumes ~3s after you let go, easing any two-finger-twist roll
+  back to north-up); **Reset view** (or `R`) tweens back
   to the default orientation and resumes the spin; click to expand.
 - **Expanded globe:** click/tap to expand with the clicked point
   rotating to center, fill crossfading from monochrome to the active
   dataset's choropleth; drag to rotate freely (versor/quaternion
-  dragging with inertia — the sphere moves as one rigid body);
-  wheel/pinch to zoom; country labels fade in as continent labels
+  dragging with inertia — the sphere moves as one rigid body, spin
+  capped at 8 rad/s so beyond-the-limb flicks cannot whip it
+  around); wheel/pinch to zoom, two-finger twist to roll (the
+  expanded globe keeps a deliberate roll); country labels fade in as continent labels
   fade out (front-facing, footprint-checked, collision-suppressed);
   click any country to select it and rotate it to center (your zoom
   is preserved).
@@ -249,13 +252,13 @@ data directory plus a descriptor — [`docs/region-packs.md`](docs/region-packs.
 
 ## Bundle
 
-Measured v0.3.3 production build, enforced by
+Measured v0.3.4 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 
 | Payload | Gzip | Budget |
 | --- | ---: | ---: |
-| Initial JS + CSS | 104,603 B | 115 KB |
+| Initial JS + CSS | 105,537 B | 115 KB |
 | `countries-110m.json` (first load) | 38,423 B | 48 KB |
 | `population-density.json` (first load) | 7,267 B | 10 KB |
 | `gdp-per-capita.json` (lazy, on switch) | 7,069 B | 10 KB |
@@ -297,7 +300,8 @@ desktop/mobile × dark/light set plus expanded-globe, flat (both
 datasets), and mid-transition frames into `screenshots/` with a
 manifest (including per-shot label counts), runs axe on desktop views
 in both themes (fails on any violation), samples the unroll
-transition for smoothness, and verifies idle-drag rotation and the
+transition for smoothness, and verifies idle-drag rotation, the
+spin cap / two-finger twist / pinch gestures, and the
 dataset switch in a real browser. It needs a local Chrome/Chromium
 (`CHROME_PATH` overrides discovery).
 
@@ -323,7 +327,7 @@ Settings → Pages → Source must be **GitHub Actions**.
 
 ## Tests
 
-121 Vitest unit tests cover the pure parts: stage state machine
+147 Vitest unit tests cover the pure parts: stage state machine
 (including region enter/exit),
 projection interpolation endpoints (t=0 exactly orthographic, t=1
 exactly Equal Earth, invert round-trips), versor/quaternion math
@@ -335,7 +339,8 @@ overlay (committed file + builder snap/validation), theme/URL state
 (including region deep links), label collision, globe-label and
 footprint-aware region-label selection, drill camera-path math,
 idle reset view,
-idle-drag rotation, auto-rotation resume, colorMix/regionMix
+idle-drag rotation, auto-rotation resume, spin cap / disc clamp /
+two-finger twist math and engine gesture flows, colorMix/regionMix
 transitions, region pan bounds/click-home/Esc, and the engine's
 StrictMode mount/destroy symmetry.
 

@@ -5,7 +5,17 @@ import {
   idleViewIsDefault,
 } from "../src/engine/GlobeEngine";
 import { datasetById } from "../src/lib/datasets";
+import {
+  MAX_GLOBE_SPIN_RAD_PER_SEC,
+  maxSpinStep,
+  quaternionAngle,
+} from "../src/lib/gestures";
 import { createMorphProjection, FLAT_HALF_WIDTH } from "../src/lib/projection";
+import {
+  conjugate,
+  multiply,
+  quaternionFromRotation,
+} from "../src/lib/versor";
 import type { Country, Stage } from "../src/lib/types";
 
 /**
@@ -285,6 +295,243 @@ describe("GlobeEngine lifecycle", () => {
     expect(phiSettled - phiAtRelease).toBeLessThan(35);
     expect(engine.getSnapshot().rotation[1]).toBeCloseTo(phiSettled, 9);
     expect(Math.abs(engine.getSnapshot().rotation[0] - 20)).toBeLessThan(2);
+    engine.destroy();
+  });
+
+  /**
+   * v0.3.4 spin cap (Justin's touch report): dragging/flicking
+   * beyond the globe perimeter spun it far too fast — the morph
+   * inverse beyond the disc jumped rotation by hundreds of degrees
+   * per 16ms step. The drag point now clamps to the disc and every
+   * move step is capped at MAX_GLOBE_SPIN_RAD_PER_SEC.
+   */
+  function rotationAngleBetween(
+    a: [number, number, number],
+    b: [number, number, number],
+  ): number {
+    return quaternionAngle(
+      multiply(conjugate(quaternionFromRotation(a)), quaternionFromRotation(b)),
+    );
+  }
+
+  it("beyond-limb flick is capped per move and on release", () => {
+    let fakeNow = 0;
+    vi.stubGlobal("performance", { now: () => fakeNow });
+    const { engine, dispatch } = makeEngine(false);
+    engine.mount(); // idle: scale 160, center [600, 400]
+    dispatch("pointerdown", { pointerId: 1, clientX: 600, clientY: 400, pointerType: "touch" });
+    let previous = engine.getSnapshot().rotation;
+    const flushFrame = () => {
+      const callbacks = [...rafCallbacks.values()];
+      rafCallbacks.clear();
+      for (const cb of callbacks) cb(fakeNow);
+    };
+    for (let i = 1; i <= 10; i += 1) {
+      fakeNow = i * 16.7;
+      dispatch("pointermove", {
+        pointerId: 1,
+        clientX: 600 + i * 50, // to x=1100, far beyond the limb at 760
+        clientY: 400,
+        pointerType: "touch",
+      });
+      flushFrame(); // frames run during a real drag; keep dt honest
+      const rotation = engine.getSnapshot().rotation;
+      const step = rotationAngleBetween(previous, rotation);
+      expect(step).toBeLessThanOrEqual(maxSpinStep(16.7) + 1e-9);
+      previous = rotation;
+    }
+    // Still rotated substantially in the drag direction (lambda up),
+    // just bounded: 10 capped steps, no wild jumps.
+    expect(previous[0]).toBeGreaterThan(40);
+    fakeNow = 11 * 16.7;
+    dispatch("pointerup", { pointerId: 1, clientX: 1100, clientY: 400, pointerType: "touch" });
+    const atRelease = engine.getSnapshot().rotation;
+    // First coast frame cannot exceed the same ceiling.
+    fakeNow += 16.7;
+    const callbacks = [...rafCallbacks.values()];
+    rafCallbacks.clear();
+    for (const cb of callbacks) cb(fakeNow);
+    const coastStep = rotationAngleBetween(atRelease, engine.getSnapshot().rotation);
+    expect(coastStep).toBeLessThanOrEqual(
+      (MAX_GLOBE_SPIN_RAD_PER_SEC * 16.7) / 1000 + 1e-9,
+    );
+    engine.destroy();
+  });
+
+  /**
+   * v0.3.4 two-finger twist: axis-angle delta rolls the globe around
+   * the view axis, composed with pinch zoom and centroid drag.
+   * Clockwise fingers = clockwise globe = gamma decreases.
+   */
+  function twistPointers(
+    dispatch: (type: string, event: Record<string, unknown>) => void,
+    setNow: (t: number) => void,
+    startAt: number,
+    totalDegrees: number,
+    steps = 6,
+  ): void {
+    // Two fingers opposite each other around the globe center
+    // [600, 400], radius 100, rotating clockwise in equal steps.
+    // Centroid and distance stay constant: pure twist.
+    for (let i = 1; i <= steps; i += 1) {
+      setNow(startAt + i * 16.7);
+      const angle = ((totalDegrees * i) / steps) * (Math.PI / 180);
+      const dx = 100 * Math.cos(angle);
+      const dy = 100 * Math.sin(angle);
+      dispatch("pointermove", {
+        pointerId: 1,
+        clientX: 600 - dx,
+        clientY: 400 - dy,
+        pointerType: "touch",
+      });
+      dispatch("pointermove", {
+        pointerId: 2,
+        clientX: 600 + dx,
+        clientY: 400 + dy,
+        pointerType: "touch",
+      });
+    }
+  }
+
+  it("two-finger twist rolls the expanded globe and keeps the roll", () => {
+    let fakeNow = 0;
+    vi.stubGlobal("performance", { now: () => fakeNow });
+    const { engine, dispatch } = makeEngine(false);
+    engine.mount();
+    engine.expand();
+    // Snap-complete the expand tween via a first pointerdown.
+    dispatch("pointerdown", { pointerId: 1, clientX: 500, clientY: 400, pointerType: "touch" });
+    dispatch("pointerdown", { pointerId: 2, clientX: 700, clientY: 400, pointerType: "touch" });
+    const scaleBefore = engine.getSnapshot().scale;
+    twistPointers(dispatch, (t) => { fakeNow = t; }, 0, 30);
+    const rotation = engine.getSnapshot().rotation;
+    expect(rotation[2]).toBeLessThan(-25); // ~-30 gamma, capped steps still land
+    expect(rotation[2]).toBeGreaterThan(-35);
+    expect(Math.abs(rotation[0] - 20)).toBeLessThan(2);
+    expect(engine.getSnapshot().scale).toBeCloseTo(scaleBefore, 6); // no pinch
+    // Release both fingers; expanded globe keeps the deliberate roll
+    // (no north-up ease outside idle), even after frames pass.
+    fakeNow += 200;
+    dispatch("pointerup", { pointerId: 1, clientX: 513, clientY: 350, pointerType: "touch" });
+    dispatch("pointerup", { pointerId: 2, clientX: 687, clientY: 450, pointerType: "touch" });
+    for (let i = 0; i < 120; i += 1) {
+      fakeNow += 16.7;
+      const callbacks = [...rafCallbacks.values()];
+      rafCallbacks.clear();
+      for (const cb of callbacks) cb(fakeNow);
+    }
+    expect(engine.getSnapshot().rotation[2]).toBeLessThan(-20);
+    engine.destroy();
+  });
+
+  it("pinch still zooms and centroid drag still rotates (two fingers)", () => {
+    let fakeNow = 0;
+    vi.stubGlobal("performance", { now: () => fakeNow });
+    const { engine, dispatch } = makeEngine(false);
+    engine.mount();
+    engine.expand();
+    dispatch("pointerdown", { pointerId: 1, clientX: 500, clientY: 400, pointerType: "touch" });
+    dispatch("pointerdown", { pointerId: 2, clientX: 700, clientY: 400, pointerType: "touch" });
+    const scaleBefore = engine.getSnapshot().scale;
+    // Spread fingers: distance 200 -> 260, centroid/angle constant.
+    fakeNow = 16.7;
+    dispatch("pointermove", { pointerId: 1, clientX: 470, clientY: 400, pointerType: "touch" });
+    dispatch("pointermove", { pointerId: 2, clientX: 730, clientY: 400, pointerType: "touch" });
+    expect(engine.getSnapshot().scale).toBeGreaterThan(scaleBefore * 1.15);
+    expect(Math.abs(engine.getSnapshot().rotation[2])).toBeLessThan(1);
+    // Both fingers move right together: centroid versor drag.
+    const lambdaBefore = engine.getSnapshot().rotation[0];
+    for (let i = 1; i <= 4; i += 1) {
+      fakeNow += 16.7;
+      dispatch("pointermove", { pointerId: 1, clientX: 470 + i * 15, clientY: 400, pointerType: "touch" });
+      dispatch("pointermove", { pointerId: 2, clientX: 730 + i * 15, clientY: 400, pointerType: "touch" });
+    }
+    expect(engine.getSnapshot().rotation[0]).toBeGreaterThan(lambdaBefore + 3);
+    engine.destroy();
+  });
+
+  it("idle twist roll eases back to north-up as auto-rotation resumes", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let fakeNow = 10000;
+    vi.stubGlobal("performance", { now: () => fakeNow });
+    try {
+      const { engine, dispatch } = makeEngine(false);
+      engine.mount();
+      dispatch("pointerdown", { pointerId: 1, clientX: 500, clientY: 400, pointerType: "touch" });
+      dispatch("pointerdown", { pointerId: 2, clientX: 700, clientY: 400, pointerType: "touch" });
+      twistPointers(dispatch, (t) => { fakeNow = t; }, 10000, 30);
+      expect(engine.getSnapshot().stage).toBe("idle"); // twist never expands
+      expect(engine.getSnapshot().rotation[2]).toBeLessThan(-25);
+      fakeNow += 200; // hold: no inertia
+      dispatch("pointerup", { pointerId: 1, clientX: 513, clientY: 350, pointerType: "touch" });
+      dispatch("pointerup", { pointerId: 2, clientX: 687, clientY: 450, pointerType: "touch" });
+      const gammaAtRelease = engine.getSnapshot().rotation[2];
+      // Resume timer fires; ~2s of auto-rotation eases gamma to ~0
+      // while lambda keeps drifting east.
+      vi.advanceTimersByTime(3200);
+      fakeNow += 3200;
+      const lambdaBefore = engine.getSnapshot().rotation[0];
+      for (let i = 0; i < 120; i += 1) {
+        fakeNow += 16.7;
+        const callbacks = [...rafCallbacks.values()];
+        rafCallbacks.clear();
+        for (const cb of callbacks) cb(fakeNow);
+      }
+      expect(Math.abs(engine.getSnapshot().rotation[2])).toBeLessThan(
+        Math.abs(gammaAtRelease) / 3,
+      );
+      expect(engine.getSnapshot().rotation[0]).toBeGreaterThan(lambdaBefore);
+      engine.destroy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("twist is ignored in the flat stage; pinch zoom still works there", () => {
+    let fakeNow = 0;
+    vi.stubGlobal("performance", { now: () => fakeNow });
+    const { engine, dispatch } = makeEngine();
+    engine.mount();
+    engine.expand();
+    engine.unroll();
+    expect(engine.getSnapshot().stage).toBe("flat");
+    dispatch("pointerdown", { pointerId: 1, clientX: 500, clientY: 400, pointerType: "touch" });
+    dispatch("pointerdown", { pointerId: 2, clientX: 700, clientY: 400, pointerType: "touch" });
+    twistPointers(dispatch, (t) => { fakeNow = t; }, 0, 30);
+    expect(engine.getSnapshot().rotation[2]).toBeCloseTo(0, 9);
+    const scaleBefore = engine.getSnapshot().scale;
+    fakeNow += 16.7;
+    dispatch("pointermove", { pointerId: 1, clientX: 470, clientY: 380, pointerType: "touch" });
+    dispatch("pointermove", { pointerId: 2, clientX: 730, clientY: 420, pointerType: "touch" });
+    expect(engine.getSnapshot().scale).toBeGreaterThan(scaleBefore);
+    engine.destroy();
+  });
+
+  it("lifting one pinch finger re-anchors without jump or click", () => {
+    let fakeNow = 0;
+    vi.stubGlobal("performance", { now: () => fakeNow });
+    const { engine, dispatch, stages, selects } = makeEngine(false);
+    engine.mount();
+    dispatch("pointerdown", { pointerId: 1, clientX: 500, clientY: 400, pointerType: "touch" });
+    dispatch("pointerdown", { pointerId: 2, clientX: 700, clientY: 400, pointerType: "touch" });
+    twistPointers(dispatch, (t) => { fakeNow = t; }, 0, 20);
+    const beforeLift = engine.getSnapshot().rotation;
+    fakeNow += 16.7;
+    dispatch("pointerup", { pointerId: 1, clientX: 506, clientY: 366, pointerType: "touch" });
+    // No jump, no expand-click, still idle.
+    expect(rotationAngleBetween(beforeLift, engine.getSnapshot().rotation)).toBeLessThan(0.01);
+    expect(engine.getSnapshot().stage).toBe("idle");
+    expect(stages).toEqual([]);
+    // Remaining finger drags on from where it is.
+    fakeNow += 16.7;
+    dispatch("pointermove", { pointerId: 2, clientX: 714, clientY: 434, pointerType: "touch" });
+    fakeNow += 16.7;
+    dispatch("pointermove", { pointerId: 2, clientX: 734, clientY: 434, pointerType: "touch" });
+    expect(engine.getSnapshot().rotation).not.toEqual(beforeLift);
+    fakeNow += 200;
+    dispatch("pointerup", { pointerId: 2, clientX: 734, clientY: 434, pointerType: "touch" });
+    expect(engine.getSnapshot().stage).toBe("idle"); // release is not a click
+    expect(selects).toEqual([]);
     engine.destroy();
   });
 
