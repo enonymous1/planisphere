@@ -93,6 +93,13 @@ a descriptor entry, not engine surgery.
 - Wages: BLS QCEW average weekly wage, 2025 annual average, place of
   work, via virginia-opportunities-map. Public domain, citation
   requested.
+- Broadband (v0.3.5): share of locations with a residential
+  terrestrial 100/20 Mbps offer, FCC Broadband Data Collection as of
+  June 30, 2026 (November 2026 revision) via the CORI mirror,
+  satellite excluded from the numerator, denominator locations with
+  any reported offer. Thresholds [80, 90, 95, 99], counts
+  20/30/16/37/30. Provider-reported maximum advertised speeds;
+  refresh needs the CORI mirror or a free FCC BDC API token.
 
 - Orientation (v0.3.1): Richmond (capital, filled star on the city
   centroid) and Washington, DC (context, hollow star) markers, plus

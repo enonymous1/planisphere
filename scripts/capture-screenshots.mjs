@@ -14,6 +14,8 @@
  *   screenshots/desktop-region-dark.png    Virginia drill-down + card
  *   screenshots/desktop-region-light.png   Virginia drill-down, light
  *   screenshots/mobile-region-dark.png     Virginia drill-down, mobile
+ *   screenshots/desktop-region-broadband-{dark,light}.png  broadband metric + card
+ *   screenshots/mobile-region-broadband-dark.png  broadband metric, mobile
  *   screenshots/desktop-region-context-dark.png  zoomed out to surrounding states
  *   screenshots/transition-mid.png         mid-unroll frame
  *   screenshots/manifest.json              shots (with label counts),
@@ -262,6 +264,28 @@ async function main() {
         mobile: true,
       },
       {
+        name: "desktop-region-broadband-dark",
+        width: 1440,
+        height: 900,
+        scheme: "dark",
+        url: `${base}?region=virginia&locality=spotsylvania-county&rdata=broadband`,
+      },
+      {
+        name: "desktop-region-broadband-light",
+        width: 1440,
+        height: 900,
+        scheme: "light",
+        url: `${base}?region=virginia&locality=craig-county&rdata=broadband`,
+      },
+      {
+        name: "mobile-region-broadband-dark",
+        width: 390,
+        height: 844,
+        scheme: "dark",
+        url: `${base}?region=virginia&rdata=broadband`,
+        mobile: true,
+      },
+      {
         name: "desktop-region-context-dark",
         width: 1440,
         height: 900,
@@ -319,6 +343,103 @@ async function main() {
           { timeout: 15000 },
         );
         await page.waitForTimeout(400);
+      }
+      if (spec.name.includes("region")) {
+        // Four-metric selector must fit without clipping the active
+        // option or widening the page (measured, not eyeballed).
+        const picker = await page.evaluate(() => {
+          const el = document.querySelector(".dataset-picker");
+          const active = el?.querySelector(".dataset-option.active");
+          const rect = el?.getBoundingClientRect();
+          const activeRect = active?.getBoundingClientRect();
+          return {
+            options: el?.querySelectorAll(".dataset-option").length ?? 0,
+            pickerLeft: rect ? Math.round(rect.left) : null,
+            pickerRight: rect ? Math.round(rect.right) : null,
+            activeLeft: activeRect ? Math.round(activeRect.left) : null,
+            activeRight: activeRect ? Math.round(activeRect.right) : null,
+            viewportWidth: window.innerWidth,
+            scrollWidth: document.documentElement.scrollWidth,
+          };
+        });
+        manifest.checks[`picker:${spec.name}`] = picker;
+        console.log(`picker check ${spec.name}: ${JSON.stringify(picker)}`);
+        if (
+          picker.options !== 4 ||
+          picker.pickerLeft < 0 ||
+          picker.pickerRight > picker.viewportWidth ||
+          picker.activeLeft < 0 ||
+          picker.activeRight > picker.viewportWidth ||
+          picker.scrollWidth > picker.viewportWidth
+        ) {
+          console.error(`FAIL dataset picker clips or overflows in ${spec.name}`);
+          failures += 1;
+        }
+      }
+      // Header composition: subtitle, picker, search, theme, and
+      // breadcrumb must not overlap or leave the viewport, and the
+      // search placeholder must fit its input (measured text width
+      // vs content box). The broadband subtitle ran under the
+      // picker in a wider system font and the mobile placeholder
+      // clipped; rendering alone did not catch either.
+      const header = await page.evaluate(() => {
+        const rect = (sel) => {
+          const el = document.querySelector(sel);
+          if (!el || getComputedStyle(el).display === "none") return null;
+          const b = el.getBoundingClientRect();
+          return {
+            left: Math.round(b.left),
+            right: Math.round(b.right),
+            top: Math.round(b.top),
+            bottom: Math.round(b.bottom),
+          };
+        };
+        const overlaps = (a, b) =>
+          Boolean(a && b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+        const sub = rect(".wordmark-sub");
+        const picker = rect(".dataset-picker");
+        const search = rect(".search input");
+        const theme = rect(".theme-picker");
+        const crumb = rect(".breadcrumb");
+        const input = document.querySelector(".search input");
+        let placeholder = null;
+        if (input) {
+          const cs = getComputedStyle(input);
+          const ctx = document.createElement("canvas").getContext("2d");
+          ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          const textWidth = Math.round(ctx.measureText(input.placeholder).width);
+          const available = Math.round(
+            input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+          );
+          placeholder = { text: input.placeholder, textWidth, available, fits: textWidth <= available };
+        }
+        const named = { sub, picker, search, theme, crumb };
+        const pairs = [
+          ["sub", "picker"],
+          ["sub", "search"],
+          ["sub", "theme"],
+          ["sub", "crumb"],
+          ["picker", "crumb"],
+          ["search", "crumb"],
+          ["theme", "crumb"],
+        ];
+        return {
+          ...named,
+          placeholder,
+          overlaps: pairs.filter(([a, b]) => overlaps(named[a], named[b])).map(([a, b]) => `${a}/${b}`),
+          viewportWidth: window.innerWidth,
+        };
+      });
+      manifest.checks[`header:${spec.name}`] = header;
+      console.log(`header check ${spec.name}: ${JSON.stringify(header)}`);
+      const headerEls = [header.sub, header.picker, header.search, header.theme, header.crumb].filter(Boolean);
+      if (
+        header.overlaps.length > 0 ||
+        headerEls.some((r) => r.left < 0 || r.right > header.viewportWidth) ||
+        (header.placeholder && !header.placeholder.fits)
+      ) {
+        console.error(`FAIL header overlaps, clips, or leaves viewport in ${spec.name}`);
+        failures += 1;
       }
       const file = `screenshots/${spec.name}.png`;
       await page.screenshot({ path: join(ROOT, file) });
@@ -653,6 +774,29 @@ async function main() {
       !drilled.url.includes("rdata=make-it")
     ) {
       console.error("FAIL drill-down did not enter Virginia/make-it");
+      failures += 1;
+    }
+    await page.getByRole("button", { name: "Broadband 100/20" }).click();
+    await page.waitForTimeout(900);
+    const broadband = await page.evaluate(() => ({
+      snapshot: window.planisphere.getSnapshot(),
+      legend: document.querySelector(".legend h2")?.textContent ?? "",
+      url: window.location.search,
+    }));
+    manifest.checks.broadbandSwitch = {
+      regionDatasetId: broadband.snapshot.regionDatasetId,
+      regionCount: broadband.snapshot.regionCount,
+      legend: broadband.legend.trim(),
+      url: broadband.url,
+    };
+    console.log(`broadband switch check: ${JSON.stringify(manifest.checks.broadbandSwitch)}`);
+    if (
+      broadband.snapshot.regionDatasetId !== "broadband" ||
+      broadband.snapshot.regionCount !== 133 ||
+      !broadband.legend.includes("100/20") ||
+      !broadband.url.includes("rdata=broadband")
+    ) {
+      console.error("FAIL broadband switch did not update legend/URL");
       failures += 1;
     }
     // Zoom-out tier (v0.3.3): minus zooms to the surrounding-states

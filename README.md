@@ -13,7 +13,8 @@ the top bar; keep zooming — or press **Unroll map** — and the globe
 *unrolls* into a flat choropleth of every country. Select the United
 States and **Drill into Virginia** zooms further, into all 133
 Virginia localities colored by combined sales tax rate, required
-income, or average weekly wage. Zoom back out and the map rolls
+income, average weekly wage, or share of locations with a
+residential terrestrial 100/20 Mbps broadband offer. Zoom back out and the map rolls
 itself back into a globe.
 
 ![planisphere idle globe, dark theme](screenshots/desktop-dark.png)
@@ -33,6 +34,10 @@ itself back into a globe.
 | Virginia drill-down (`?region=virginia&locality=spotsylvania-county`) | Virginia on mobile (`?region=virginia&rdata=make-it`) |
 | --- | --- |
 | ![Virginia localities colored by combined sales tax rate, Spotsylvania County detail card](screenshots/desktop-region-dark.png) | ![Virginia localities colored by required income on mobile](screenshots/mobile-region-dark.png) |
+
+| Virginia broadband (`?region=virginia&locality=spotsylvania-county&rdata=broadband`) | Virginia broadband on mobile (`?region=virginia&rdata=broadband`) |
+| --- | --- |
+| ![Virginia localities colored by share of locations with a residential terrestrial 100/20 Mbps offer, Spotsylvania County detail card](screenshots/desktop-region-broadband-dark.png) | ![Virginia localities colored by broadband 100/20 offer share on mobile](screenshots/mobile-region-broadband-dark.png) |
 
 ## What it does
 
@@ -65,11 +70,14 @@ itself back into a globe.
   and **Drill into Virginia** — or search "Virginia" — zooms/crossfades
   into an Albers locality choropleth with breadcrumb
   (World › United States of America › Virginia), pan/zoom, click-to-home
-  localities, and three switchable metrics: combined sales tax rate
+  localities, and four switchable metrics: combined sales tax rate
   (Virginia Tax, 2026), required income for 1 adult and 0 children
-  (EPI Family Budget Calculator 2026, CC BY-NC-SA 4.0), and average
-  weekly wage at place of work (BLS QCEW, 2025) — each 133/133
-  localities, each detail card linking out to its full companion map.
+  (EPI Family Budget Calculator 2026, CC BY-NC-SA 4.0), average
+  weekly wage at place of work (BLS QCEW, 2025), and share of
+  locations with a residential terrestrial 100/20 Mbps broadband
+  offer (FCC Broadband Data Collection, June 30, 2026, satellite
+  excluded) — each 133/133 localities, each detail card linking
+  out to its companion map or post.
   Esc, the breadcrumb, **Back to world**, or zooming out returns to
   the flat world with the USA selected. Drill-in/out follows a
   camera path — home centered on the USA first if needed, then pan
@@ -228,12 +236,20 @@ creeping back into components).
 | Combined sales tax rate (2026) | Virginia Tax via virginia-sales-tax-map | 133/133 | Public (Commonwealth of Virginia) |
 | Required income, 1 adult 0 children (2026, 2025 $) | EPI Family Budget Calculator via virginia-make-it-map | 133/133 | CC BY-NC-SA 4.0 |
 | Average weekly wage, place of work (2025) | BLS QCEW via virginia-opportunities-map | 133/133 | Public domain (BLS) |
+| Locations with a residential terrestrial 100/20 Mbps offer (2026) | FCC Broadband Data Collection via CORI mirror | 133/133 | Public (FCC BDC) |
 
 Locality boundaries are Census cartographic boundary files (public
 domain) in a Virginia-tuned Albers projection (parallels 37.0/39.5,
 origin 37.8, meridian −78.5). Sales tax has only four distinct
 combined rates (5.3/6.0/6.3/7.0%), so its scale has four honest bins
-labeled with the exact rates. The EPI-derived make-it data is
+labeled with the exact rates. Broadband is the share of locations
+where at least one provider reports a residential terrestrial
+(fiber, cable, DSL, or fixed wireless) offer of 100/20 Mbps or
+faster, satellite excluded, over locations with any reported offer
+(FCC Broadband Data Collection as of June 30, 2026, November 2026
+revision, via the CORI mirror; provider-reported maximum advertised
+speeds, so availability, not subscription, measured speed, price, or
+an address-level guarantee). The EPI-derived make-it data is
 **CC BY-NC-SA 4.0** — attributed in-app, kept in its own labeled
 files, never relicensed under MIT; this site is non-commercial (no
 ads, paywall, or sponsor solicitation). Source extracts live in
@@ -252,13 +268,13 @@ data directory plus a descriptor — [`docs/region-packs.md`](docs/region-packs.
 
 ## Bundle
 
-Measured v0.3.4 production build, enforced by
+Measured v0.3.5 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 
 | Payload | Gzip | Budget |
 | --- | ---: | ---: |
-| Initial JS + CSS | 105,537 B | 115 KB |
+| Initial JS + CSS | 106,189 B | 115 KB |
 | `countries-110m.json` (first load) | 38,423 B | 48 KB |
 | `population-density.json` (first load) | 7,267 B | 10 KB |
 | `gdp-per-capita.json` (lazy, on switch) | 7,069 B | 10 KB |
@@ -267,6 +283,7 @@ raising one is a deliberate change):
 | `virginia-sales-tax.json` (lazy) | 2,565 B | 10 KB |
 | `virginia-make-it.json` (lazy) | 6,100 B | 10 KB |
 | `virginia-wages.json` (lazy) | 4,613 B | 10 KB |
+| `virginia-broadband.json` (lazy) | 5,812 B | 10 KB |
 | `virginia-interstates.json` (lazy, on drill-in) | 19,421 B | 32 KB |
 | `virginia-context.json` (lazy, on drill-in) | 40,815 B | 48 KB |
 
@@ -327,7 +344,7 @@ Settings → Pages → Source must be **GitHub Actions**.
 
 ## Tests
 
-147 Vitest unit tests cover the pure parts: stage state machine
+151 Vitest unit tests cover the pure parts: stage state machine
 (including region enter/exit),
 projection interpolation endpoints (t=0 exactly orthographic, t=1
 exactly Equal Earth, invert round-trips), versor/quaternion math
@@ -348,6 +365,7 @@ StrictMode mount/destroy symmetry.
 
 Code: MIT. Data: World Bank CC BY-4.0, Natural Earth and Census
 boundaries/roads public domain, BLS public domain, Virginia Tax public,
+FCC Broadband Data Collection public,
 and EPI-derived make-it data CC BY-NC-SA 4.0 (non-commercial,
 share-alike; not relicensed under MIT) — see
 [`data/NOTICE.md`](data/NOTICE.md) and

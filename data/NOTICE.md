@@ -52,7 +52,7 @@ not shipped) to map World Bank ISO3 codes to ISO 3166-1 numeric ids.
 `data/regions/virginia/` holds the committed source extracts and
 `public/data/regions/virginia-*.json` the lazy runtime files built by
 `scripts/build-region-packs.mjs` (see `docs/region-packs.md`). All
-three metrics cover 133/133 localities with no no-data rows.
+four metrics cover 133/133 localities with no no-data rows.
 
 - **Boundaries** (`geometry.geojson`): U.S. Census Bureau Cartographic
   Boundary Files 2025 (`cb_2025_us_county_500k`), via the companion
@@ -79,6 +79,23 @@ three metrics cover 133/133 localities with no no-data rows.
   citation requested. Mean wage for jobs located in the locality
   (place of work, not residence), covered employment only.
   <https://www.bls.gov/cew/>
+
+- **Broadband 100/20 offers** (`broadband.csv`): FCC Broadband Data
+  Collection, data as of June 30, 2026 (November 2026 revision),
+  pulled 2026-12-28 via the CORI `cori.data.fcc` mirror because the
+  FCC direct download and BDC public data API are token-gated.
+  Headline is locations with a residential terrestrial (fiber,
+  cable, DSL, or fixed wireless) offer of 100/20 Mbps or faster as a
+  share of locations with any reported offer; satellite is excluded
+  from the numerator, which satellite coverage makes the denominator
+  effectively all broadband-serviceable locations. Context: fiber
+  and cable shares of locations, median wired providers at 100/20,
+  locations below 100/20, and the denominator. Provider-reported
+  maximum advertised speeds; availability is not subscription,
+  measured speed, price, or a guarantee an order succeeds at a given
+  address. County aggregates only, no Fabric location data. FCC BDC
+  data is offered free with no copyright restriction; attribution
+  requested. <https://broadbandmap.fcc.gov/about>
 
 - **Surrounding-state context** (`context.geojson` →
   `public/data/regions/virginia-context.json`): U.S. Census Bureau

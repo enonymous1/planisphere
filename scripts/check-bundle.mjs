@@ -56,6 +56,7 @@ const regionGeometry = gzipSize(join(DIST, "data/regions/virginia-geometry.json"
 const regionSalesTax = gzipSize(join(DIST, "data/regions/virginia-sales-tax.json"));
 const regionMakeIt = gzipSize(join(DIST, "data/regions/virginia-make-it.json"));
 const regionWages = gzipSize(join(DIST, "data/regions/virginia-wages.json"));
+const regionBroadband = gzipSize(join(DIST, "data/regions/virginia-broadband.json"));
 const regionInterstates = gzipSize(join(DIST, "data/regions/virginia-interstates.json"));
 const regionContext = gzipSize(join(DIST, "data/regions/virginia-context.json"));
 
@@ -69,6 +70,7 @@ const rows = [
   ["virginia-sales-tax.json (gzip, lazy)", regionSalesTax, BUDGETS.regionDatasetGzip],
   ["virginia-make-it.json (gzip, lazy)", regionMakeIt, BUDGETS.regionDatasetGzip],
   ["virginia-wages.json (gzip, lazy)", regionWages, BUDGETS.regionDatasetGzip],
+  ["virginia-broadband.json (gzip, lazy)", regionBroadband, BUDGETS.regionDatasetGzip],
   ["virginia-interstates.json (gzip, lazy on drill-in)", regionInterstates, BUDGETS.regionOverlayGzip],
   ["virginia-context.json (gzip, lazy on drill-in)", regionContext, BUDGETS.regionContextGzip],
 ];
@@ -93,6 +95,8 @@ const allowed = [
   "https://www.tax.virginia.gov/",
   "https://www.epi.org/",
   "https://www.bls.gov/",
+  "https://broadbandmap.fcc.gov/",
+  "https://justinlyons.dev/",
   "https://www2.census.gov/",
   "https://enonymous1.github.io/virginia-",
   "https://react.dev/errors/",

@@ -1,0 +1,1745 @@
+{
+ "metadata": {
+  "pack": "virginia",
+  "dataset": "broadband",
+  "indicator": "headline_pct: locations with a residential terrestrial 100/20 Mbps offer, share of locations with any reported offer (satellite excluded from numerator)",
+  "license": "Public (FCC BDC; no copyright restriction, attribution requested)",
+  "note": "Provider-reported maximum advertised speeds, FCC Broadband Data Collection as of June 30, 2026 (November 2026 revision), pulled 2026-12-28 via the CORI cori.data.fcc mirror because the FCC direct download and BDC API are token-gated. Terrestrial technologies only (fiber, cable, DSL, fixed wireless) in the numerator; satellite excluded. Denominator is locations with any reported offer, which satellite coverage makes effectively all locations. County aggregates only; no Fabric location data. Availability is not subscription, measured speed, price, or a guarantee an order succeeds at a given address.",
+  "source": "FCC Broadband Data Collection via CORI cori.data.fcc mirror (June 30, 2026 vintage, November 2026 revision)",
+  "sourceUrl": "https://broadbandmap.fcc.gov/about",
+  "title": "Locations with a residential terrestrial 100/20 Mbps offer by Virginia locality",
+  "year": 2026
+ },
+ "regions": [
+  {
+   "id": "51001",
+   "slug": "accomack-county",
+   "name": "Accomack County",
+   "value": 87.97,
+   "context": {
+    "fiber_pct": 73.8,
+    "cable_pct": 69.2,
+    "median_wired_providers_100": 2,
+    "below_100_20": 2694,
+    "denom_locations": 22397
+   }
+  },
+  {
+   "id": "51003",
+   "slug": "albemarle-county",
+   "name": "Albemarle County",
+   "value": 88.56,
+   "context": {
+    "fiber_pct": 50.27,
+    "cable_pct": 66.41,
+    "median_wired_providers_100": 1,
+    "below_100_20": 4531,
+    "denom_locations": 39606
+   }
+  },
+  {
+   "id": "51510",
+   "slug": "alexandria-city",
+   "name": "Alexandria City",
+   "value": 99.93,
+   "context": {
+    "fiber_pct": 82.43,
+    "cable_pct": 99.81,
+    "median_wired_providers_100": 2,
+    "below_100_20": 17,
+    "denom_locations": 24656
+   }
+  },
+  {
+   "id": "51005",
+   "slug": "alleghany-county",
+   "name": "Alleghany County",
+   "value": 84.07,
+   "context": {
+    "fiber_pct": 70.7,
+    "cable_pct": 58.13,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1347,
+    "denom_locations": 8458
+   }
+  },
+  {
+   "id": "51007",
+   "slug": "amelia-county",
+   "name": "Amelia County",
+   "value": 39.33,
+   "context": {
+    "fiber_pct": 9.22,
+    "cable_pct": 28.78,
+    "median_wired_providers_100": 1,
+    "below_100_20": 3921,
+    "denom_locations": 6463
+   }
+  },
+  {
+   "id": "51009",
+   "slug": "amherst-county",
+   "name": "Amherst County",
+   "value": 98.05,
+   "context": {
+    "fiber_pct": 39.24,
+    "cable_pct": 59.78,
+    "median_wired_providers_100": 1,
+    "below_100_20": 295,
+    "denom_locations": 15133
+   }
+  },
+  {
+   "id": "51011",
+   "slug": "appomattox-county",
+   "name": "Appomattox County",
+   "value": 93.28,
+   "context": {
+    "fiber_pct": 63.68,
+    "cable_pct": 39.03,
+    "median_wired_providers_100": 1,
+    "below_100_20": 547,
+    "denom_locations": 8137
+   }
+  },
+  {
+   "id": "51013",
+   "slug": "arlington-county",
+   "name": "Arlington County",
+   "value": 99.95,
+   "context": {
+    "fiber_pct": 94.9,
+    "cable_pct": 99.8,
+    "median_wired_providers_100": 2,
+    "below_100_20": 17,
+    "denom_locations": 36613
+   }
+  },
+  {
+   "id": "51015",
+   "slug": "augusta-county",
+   "name": "Augusta County",
+   "value": 87.19,
+   "context": {
+    "fiber_pct": 50.34,
+    "cable_pct": 63.13,
+    "median_wired_providers_100": 1,
+    "below_100_20": 4227,
+    "denom_locations": 33007
+   }
+  },
+  {
+   "id": "51017",
+   "slug": "bath-county",
+   "name": "Bath County",
+   "value": 90,
+   "context": {
+    "fiber_pct": 90,
+    "cable_pct": 0.03,
+    "median_wired_providers_100": 1,
+    "below_100_20": 335,
+    "denom_locations": 3351
+   }
+  },
+  {
+   "id": "51019",
+   "slug": "bedford-county",
+   "name": "Bedford County",
+   "value": 83.54,
+   "context": {
+    "fiber_pct": 39.8,
+    "cable_pct": 64.81,
+    "median_wired_providers_100": 1,
+    "below_100_20": 6307,
+    "denom_locations": 38318
+   }
+  },
+  {
+   "id": "51021",
+   "slug": "bland-county",
+   "name": "Bland County",
+   "value": 60.33,
+   "context": {
+    "fiber_pct": 40.2,
+    "cable_pct": 9.84,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1504,
+    "denom_locations": 3791
+   }
+  },
+  {
+   "id": "51023",
+   "slug": "botetourt-county",
+   "name": "Botetourt County",
+   "value": 90.85,
+   "context": {
+    "fiber_pct": 66.92,
+    "cable_pct": 53.23,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1460,
+    "denom_locations": 15959
+   }
+  },
+  {
+   "id": "51520",
+   "slug": "bristol-city",
+   "name": "Bristol City",
+   "value": 99.86,
+   "context": {
+    "fiber_pct": 99.36,
+    "cable_pct": 92.11,
+    "median_wired_providers_100": 3,
+    "below_100_20": 11,
+    "denom_locations": 7931
+   }
+  },
+  {
+   "id": "51025",
+   "slug": "brunswick-county",
+   "name": "Brunswick County",
+   "value": 67.44,
+   "context": {
+    "fiber_pct": 44.72,
+    "cable_pct": 16.34,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2871,
+    "denom_locations": 8817
+   }
+  },
+  {
+   "id": "51027",
+   "slug": "buchanan-county",
+   "name": "Buchanan County",
+   "value": 92.35,
+   "context": {
+    "fiber_pct": 69.31,
+    "cable_pct": 62.26,
+    "median_wired_providers_100": 2,
+    "below_100_20": 749,
+    "denom_locations": 9796
+   }
+  },
+  {
+   "id": "51029",
+   "slug": "buckingham-county",
+   "name": "Buckingham County",
+   "value": 89.29,
+   "context": {
+    "fiber_pct": 72.9,
+    "cable_pct": 24.18,
+    "median_wired_providers_100": 1,
+    "below_100_20": 833,
+    "denom_locations": 7780
+   }
+  },
+  {
+   "id": "51530",
+   "slug": "buena-vista-city",
+   "name": "Buena Vista City",
+   "value": 98.84,
+   "context": {
+    "fiber_pct": 91.56,
+    "cable_pct": 98.23,
+    "median_wired_providers_100": 2,
+    "below_100_20": 32,
+    "denom_locations": 2761
+   }
+  },
+  {
+   "id": "51031",
+   "slug": "campbell-county",
+   "name": "Campbell County",
+   "value": 87.12,
+   "context": {
+    "fiber_pct": 37.6,
+    "cable_pct": 70.78,
+    "median_wired_providers_100": 2,
+    "below_100_20": 3265,
+    "denom_locations": 25349
+   }
+  },
+  {
+   "id": "51033",
+   "slug": "caroline-county",
+   "name": "Caroline County",
+   "value": 83.05,
+   "context": {
+    "fiber_pct": 25.26,
+    "cable_pct": 54.73,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2399,
+    "denom_locations": 14154
+   }
+  },
+  {
+   "id": "51035",
+   "slug": "carroll-county",
+   "name": "Carroll County",
+   "value": 77.23,
+   "context": {
+    "fiber_pct": 26.69,
+    "cable_pct": 38.58,
+    "median_wired_providers_100": 1,
+    "below_100_20": 4090,
+    "denom_locations": 17965
+   }
+  },
+  {
+   "id": "51036",
+   "slug": "charles-city-county",
+   "name": "Charles City County",
+   "value": 71.63,
+   "context": {
+    "fiber_pct": 1.31,
+    "cable_pct": 68.87,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1041,
+    "denom_locations": 3669
+   }
+  },
+  {
+   "id": "51037",
+   "slug": "charlotte-county",
+   "name": "Charlotte County",
+   "value": 87.08,
+   "context": {
+    "fiber_pct": 79.04,
+    "cable_pct": 21.3,
+    "median_wired_providers_100": 1,
+    "below_100_20": 871,
+    "denom_locations": 6741
+   }
+  },
+  {
+   "id": "51540",
+   "slug": "charlottesville-city",
+   "name": "Charlottesville City",
+   "value": 99.97,
+   "context": {
+    "fiber_pct": 76.74,
+    "cable_pct": 99.82,
+    "median_wired_providers_100": 2,
+    "below_100_20": 4,
+    "denom_locations": 13082
+   }
+  },
+  {
+   "id": "51550",
+   "slug": "chesapeake-city",
+   "name": "Chesapeake City",
+   "value": 97.73,
+   "context": {
+    "fiber_pct": 88.18,
+    "cable_pct": 90.66,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1829,
+    "denom_locations": 80541
+   }
+  },
+  {
+   "id": "51041",
+   "slug": "chesterfield-county",
+   "name": "Chesterfield County",
+   "value": 99.44,
+   "context": {
+    "fiber_pct": 87.25,
+    "cable_pct": 96.55,
+    "median_wired_providers_100": 2,
+    "below_100_20": 739,
+    "denom_locations": 131118
+   }
+  },
+  {
+   "id": "51043",
+   "slug": "clarke-county",
+   "name": "Clarke County",
+   "value": 62.27,
+   "context": {
+    "fiber_pct": 19.47,
+    "cable_pct": 55.48,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2568,
+    "denom_locations": 6806
+   }
+  },
+  {
+   "id": "51570",
+   "slug": "colonial-heights-city",
+   "name": "Colonial Heights City",
+   "value": 99.83,
+   "context": {
+    "fiber_pct": 0,
+    "cable_pct": 99.77,
+    "median_wired_providers_100": 1,
+    "below_100_20": 12,
+    "denom_locations": 6984
+   }
+  },
+  {
+   "id": "51580",
+   "slug": "covington-city",
+   "name": "Covington City",
+   "value": 98.39,
+   "context": {
+    "fiber_pct": 85.28,
+    "cable_pct": 97.19,
+    "median_wired_providers_100": 2,
+    "below_100_20": 52,
+    "denom_locations": 3234
+   }
+  },
+  {
+   "id": "51045",
+   "slug": "craig-county",
+   "name": "Craig County",
+   "value": 26.36,
+   "context": {
+    "fiber_pct": 3.02,
+    "cable_pct": 17.87,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2246,
+    "denom_locations": 3050
+   }
+  },
+  {
+   "id": "51047",
+   "slug": "culpeper-county",
+   "name": "Culpeper County",
+   "value": 82.57,
+   "context": {
+    "fiber_pct": 50.46,
+    "cable_pct": 72.92,
+    "median_wired_providers_100": 2,
+    "below_100_20": 3407,
+    "denom_locations": 19545
+   }
+  },
+  {
+   "id": "51049",
+   "slug": "cumberland-county",
+   "name": "Cumberland County",
+   "value": 64.34,
+   "context": {
+    "fiber_pct": 60.35,
+    "cable_pct": 9.85,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1923,
+    "denom_locations": 5392
+   }
+  },
+  {
+   "id": "51590",
+   "slug": "danville-city",
+   "name": "Danville City",
+   "value": 99.56,
+   "context": {
+    "fiber_pct": 45.1,
+    "cable_pct": 98.94,
+    "median_wired_providers_100": 1,
+    "below_100_20": 83,
+    "denom_locations": 18819
+   }
+  },
+  {
+   "id": "51051",
+   "slug": "dickenson-county",
+   "name": "Dickenson County",
+   "value": 85.86,
+   "context": {
+    "fiber_pct": 80.88,
+    "cable_pct": 42.19,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1028,
+    "denom_locations": 7269
+   }
+  },
+  {
+   "id": "51053",
+   "slug": "dinwiddie-county",
+   "name": "Dinwiddie County",
+   "value": 64.52,
+   "context": {
+    "fiber_pct": 9.67,
+    "cable_pct": 48.81,
+    "median_wired_providers_100": 1,
+    "below_100_20": 4634,
+    "denom_locations": 13062
+   }
+  },
+  {
+   "id": "51595",
+   "slug": "emporia-city",
+   "name": "Emporia City",
+   "value": 99.27,
+   "context": {
+    "fiber_pct": 17.78,
+    "cable_pct": 97.78,
+    "median_wired_providers_100": 1,
+    "below_100_20": 18,
+    "denom_locations": 2475
+   }
+  },
+  {
+   "id": "51057",
+   "slug": "essex-county",
+   "name": "Essex County",
+   "value": 76.44,
+   "context": {
+    "fiber_pct": 28.57,
+    "cable_pct": 44.07,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1486,
+    "denom_locations": 6308
+   }
+  },
+  {
+   "id": "51600",
+   "slug": "fairfax-city",
+   "name": "Fairfax City",
+   "value": 97.45,
+   "context": {
+    "fiber_pct": 93.79,
+    "cable_pct": 92.59,
+    "median_wired_providers_100": 2,
+    "below_100_20": 174,
+    "denom_locations": 6829
+   }
+  },
+  {
+   "id": "51059",
+   "slug": "fairfax-county",
+   "name": "Fairfax County",
+   "value": 99.02,
+   "context": {
+    "fiber_pct": 95.76,
+    "cable_pct": 96.1,
+    "median_wired_providers_100": 2,
+    "below_100_20": 2501,
+    "denom_locations": 254381
+   }
+  },
+  {
+   "id": "51610",
+   "slug": "falls-church-city",
+   "name": "Falls Church City",
+   "value": 99.85,
+   "context": {
+    "fiber_pct": 97.81,
+    "cable_pct": 98.86,
+    "median_wired_providers_100": 3,
+    "below_100_20": 5,
+    "denom_locations": 3328
+   }
+  },
+  {
+   "id": "51061",
+   "slug": "fauquier-county",
+   "name": "Fauquier County",
+   "value": 73.14,
+   "context": {
+    "fiber_pct": 13.99,
+    "cable_pct": 62.09,
+    "median_wired_providers_100": 1,
+    "below_100_20": 7447,
+    "denom_locations": 27721
+   }
+  },
+  {
+   "id": "51063",
+   "slug": "floyd-county",
+   "name": "Floyd County",
+   "value": 95.56,
+   "context": {
+    "fiber_pct": 95.1,
+    "cable_pct": 0.17,
+    "median_wired_providers_100": 1,
+    "below_100_20": 392,
+    "denom_locations": 8822
+   }
+  },
+  {
+   "id": "51065",
+   "slug": "fluvanna-county",
+   "name": "Fluvanna County",
+   "value": 95.73,
+   "context": {
+    "fiber_pct": 91.1,
+    "cable_pct": 60.75,
+    "median_wired_providers_100": 2,
+    "below_100_20": 520,
+    "denom_locations": 12173
+   }
+  },
+  {
+   "id": "51620",
+   "slug": "franklin-city",
+   "name": "Franklin City",
+   "value": 92.67,
+   "context": {
+    "fiber_pct": 0.21,
+    "cable_pct": 91.95,
+    "median_wired_providers_100": 1,
+    "below_100_20": 244,
+    "denom_locations": 3328
+   }
+  },
+  {
+   "id": "51067",
+   "slug": "franklin-county",
+   "name": "Franklin County",
+   "value": 79.51,
+   "context": {
+    "fiber_pct": 16.61,
+    "cable_pct": 60.16,
+    "median_wired_providers_100": 1,
+    "below_100_20": 5949,
+    "denom_locations": 29031
+   }
+  },
+  {
+   "id": "51069",
+   "slug": "frederick-county",
+   "name": "Frederick County",
+   "value": 84.55,
+   "context": {
+    "fiber_pct": 54.2,
+    "cable_pct": 75.44,
+    "median_wired_providers_100": 2,
+    "below_100_20": 5916,
+    "denom_locations": 38300
+   }
+  },
+  {
+   "id": "51630",
+   "slug": "fredericksburg-city",
+   "name": "Fredericksburg City",
+   "value": 96.61,
+   "context": {
+    "fiber_pct": 85.72,
+    "cable_pct": 88.24,
+    "median_wired_providers_100": 2,
+    "below_100_20": 254,
+    "denom_locations": 7486
+   }
+  },
+  {
+   "id": "51640",
+   "slug": "galax-city",
+   "name": "Galax City",
+   "value": 99.54,
+   "context": {
+    "fiber_pct": 89.83,
+    "cable_pct": 97.91,
+    "median_wired_providers_100": 2,
+    "below_100_20": 14,
+    "denom_locations": 3068
+   }
+  },
+  {
+   "id": "51071",
+   "slug": "giles-county",
+   "name": "Giles County",
+   "value": 83.34,
+   "context": {
+    "fiber_pct": 27,
+    "cable_pct": 52.28,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1490,
+    "denom_locations": 8945
+   }
+  },
+  {
+   "id": "51073",
+   "slug": "gloucester-county",
+   "name": "Gloucester County",
+   "value": 81.39,
+   "context": {
+    "fiber_pct": 1.48,
+    "cable_pct": 75.37,
+    "median_wired_providers_100": 1,
+    "below_100_20": 3305,
+    "denom_locations": 17756
+   }
+  },
+  {
+   "id": "51075",
+   "slug": "goochland-county",
+   "name": "Goochland County",
+   "value": 96.66,
+   "context": {
+    "fiber_pct": 47.86,
+    "cable_pct": 59.68,
+    "median_wired_providers_100": 1,
+    "below_100_20": 405,
+    "denom_locations": 12138
+   }
+  },
+  {
+   "id": "51077",
+   "slug": "grayson-county",
+   "name": "Grayson County",
+   "value": 62.99,
+   "context": {
+    "fiber_pct": 27.83,
+    "cable_pct": 31.99,
+    "median_wired_providers_100": 1,
+    "below_100_20": 3839,
+    "denom_locations": 10372
+   }
+  },
+  {
+   "id": "51079",
+   "slug": "greene-county",
+   "name": "Greene County",
+   "value": 95.41,
+   "context": {
+    "fiber_pct": 45.49,
+    "cable_pct": 61.15,
+    "median_wired_providers_100": 1,
+    "below_100_20": 406,
+    "denom_locations": 8838
+   }
+  },
+  {
+   "id": "51081",
+   "slug": "greensville-county",
+   "name": "Greensville County",
+   "value": 81.3,
+   "context": {
+    "fiber_pct": 72.42,
+    "cable_pct": 29.3,
+    "median_wired_providers_100": 1,
+    "below_100_20": 852,
+    "denom_locations": 4557
+   }
+  },
+  {
+   "id": "51083",
+   "slug": "halifax-county",
+   "name": "Halifax County",
+   "value": 96.63,
+   "context": {
+    "fiber_pct": 84.48,
+    "cable_pct": 37.59,
+    "median_wired_providers_100": 1,
+    "below_100_20": 655,
+    "denom_locations": 19463
+   }
+  },
+  {
+   "id": "51650",
+   "slug": "hampton-city",
+   "name": "Hampton City",
+   "value": 98.37,
+   "context": {
+    "fiber_pct": 70.77,
+    "cable_pct": 94.76,
+    "median_wired_providers_100": 2,
+    "below_100_20": 737,
+    "denom_locations": 45323
+   }
+  },
+  {
+   "id": "51085",
+   "slug": "hanover-county",
+   "name": "Hanover County",
+   "value": 94.76,
+   "context": {
+    "fiber_pct": 67.15,
+    "cable_pct": 76.51,
+    "median_wired_providers_100": 2,
+    "below_100_20": 2356,
+    "denom_locations": 44946
+   }
+  },
+  {
+   "id": "51660",
+   "slug": "harrisonburg-city",
+   "name": "Harrisonburg City",
+   "value": 98.41,
+   "context": {
+    "fiber_pct": 72.78,
+    "cable_pct": 97.25,
+    "median_wired_providers_100": 2,
+    "below_100_20": 190,
+    "denom_locations": 11949
+   }
+  },
+  {
+   "id": "51087",
+   "slug": "henrico-county",
+   "name": "Henrico County",
+   "value": 99.5,
+   "context": {
+    "fiber_pct": 90.67,
+    "cable_pct": 98.48,
+    "median_wired_providers_100": 2,
+    "below_100_20": 524,
+    "denom_locations": 103948
+   }
+  },
+  {
+   "id": "51089",
+   "slug": "henry-county",
+   "name": "Henry County",
+   "value": 88.99,
+   "context": {
+    "fiber_pct": 33.29,
+    "cable_pct": 86.66,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2831,
+    "denom_locations": 25706
+   }
+  },
+  {
+   "id": "51091",
+   "slug": "highland-county",
+   "name": "Highland County",
+   "value": 87,
+   "context": {
+    "fiber_pct": 87,
+    "cable_pct": 0,
+    "median_wired_providers_100": 1,
+    "below_100_20": 301,
+    "denom_locations": 2315
+   }
+  },
+  {
+   "id": "51670",
+   "slug": "hopewell-city",
+   "name": "Hopewell City",
+   "value": 99.68,
+   "context": {
+    "fiber_pct": 56.43,
+    "cable_pct": 99.43,
+    "median_wired_providers_100": 2,
+    "below_100_20": 28,
+    "denom_locations": 8844
+   }
+  },
+  {
+   "id": "51093",
+   "slug": "isle-of-wight-county",
+   "name": "Isle of Wight County",
+   "value": 92.9,
+   "context": {
+    "fiber_pct": 18.91,
+    "cable_pct": 74.29,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1201,
+    "denom_locations": 16924
+   }
+  },
+  {
+   "id": "51095",
+   "slug": "james-city-county",
+   "name": "James City County",
+   "value": 96.32,
+   "context": {
+    "fiber_pct": 56.21,
+    "cable_pct": 90.41,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1131,
+    "denom_locations": 30696
+   }
+  },
+  {
+   "id": "51097",
+   "slug": "king-and-queen-county",
+   "name": "King and Queen County",
+   "value": 85.32,
+   "context": {
+    "fiber_pct": 82.48,
+    "cable_pct": 15.62,
+    "median_wired_providers_100": 1,
+    "below_100_20": 579,
+    "denom_locations": 3944
+   }
+  },
+  {
+   "id": "51099",
+   "slug": "king-george-county",
+   "name": "King George County",
+   "value": 89.97,
+   "context": {
+    "fiber_pct": 23.64,
+    "cable_pct": 64.13,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1078,
+    "denom_locations": 10749
+   }
+  },
+  {
+   "id": "51101",
+   "slug": "king-william-county",
+   "name": "King William County",
+   "value": 85.08,
+   "context": {
+    "fiber_pct": 60.86,
+    "cable_pct": 21.19,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1260,
+    "denom_locations": 8446
+   }
+  },
+  {
+   "id": "51103",
+   "slug": "lancaster-county",
+   "name": "Lancaster County",
+   "value": 88.46,
+   "context": {
+    "fiber_pct": 39.91,
+    "cable_pct": 58.26,
+    "median_wired_providers_100": 1,
+    "below_100_20": 951,
+    "denom_locations": 8243
+   }
+  },
+  {
+   "id": "51105",
+   "slug": "lee-county",
+   "name": "Lee County",
+   "value": 99.48,
+   "context": {
+    "fiber_pct": 98.23,
+    "cable_pct": 35.17,
+    "median_wired_providers_100": 2,
+    "below_100_20": 63,
+    "denom_locations": 12170
+   }
+  },
+  {
+   "id": "51678",
+   "slug": "lexington-city",
+   "name": "Lexington City",
+   "value": 99.86,
+   "context": {
+    "fiber_pct": 91.37,
+    "cable_pct": 99.55,
+    "median_wired_providers_100": 2,
+    "below_100_20": 3,
+    "denom_locations": 2214
+   }
+  },
+  {
+   "id": "51107",
+   "slug": "loudoun-county",
+   "name": "Loudoun County",
+   "value": 95.38,
+   "context": {
+    "fiber_pct": 85.51,
+    "cable_pct": 73.63,
+    "median_wired_providers_100": 2,
+    "below_100_20": 4998,
+    "denom_locations": 108236
+   }
+  },
+  {
+   "id": "51109",
+   "slug": "louisa-county",
+   "name": "Louisa County",
+   "value": 98.4,
+   "context": {
+    "fiber_pct": 84.93,
+    "cable_pct": 20.3,
+    "median_wired_providers_100": 1,
+    "below_100_20": 324,
+    "denom_locations": 20214
+   }
+  },
+  {
+   "id": "51111",
+   "slug": "lunenburg-county",
+   "name": "Lunenburg County",
+   "value": 53.72,
+   "context": {
+    "fiber_pct": 44.72,
+    "cable_pct": 28.48,
+    "median_wired_providers_100": 1,
+    "below_100_20": 3144,
+    "denom_locations": 6794
+   }
+  },
+  {
+   "id": "51680",
+   "slug": "lynchburg-city",
+   "name": "Lynchburg City",
+   "value": 99.11,
+   "context": {
+    "fiber_pct": 80.98,
+    "cable_pct": 97.41,
+    "median_wired_providers_100": 2,
+    "below_100_20": 225,
+    "denom_locations": 25419
+   }
+  },
+  {
+   "id": "51113",
+   "slug": "madison-county",
+   "name": "Madison County",
+   "value": 95.41,
+   "context": {
+    "fiber_pct": 64.2,
+    "cable_pct": 35.36,
+    "median_wired_providers_100": 1,
+    "below_100_20": 310,
+    "denom_locations": 6757
+   }
+  },
+  {
+   "id": "51683",
+   "slug": "manassas-city",
+   "name": "Manassas City",
+   "value": 99.91,
+   "context": {
+    "fiber_pct": 87.36,
+    "cable_pct": 99.39,
+    "median_wired_providers_100": 2,
+    "below_100_20": 9,
+    "denom_locations": 9506
+   }
+  },
+  {
+   "id": "51685",
+   "slug": "manassas-park-city",
+   "name": "Manassas Park City",
+   "value": 99.86,
+   "context": {
+    "fiber_pct": 93.9,
+    "cable_pct": 99.46,
+    "median_wired_providers_100": 2,
+    "below_100_20": 5,
+    "denom_locations": 3543
+   }
+  },
+  {
+   "id": "51690",
+   "slug": "martinsville-city",
+   "name": "Martinsville City",
+   "value": 99.85,
+   "context": {
+    "fiber_pct": 95.66,
+    "cable_pct": 99.55,
+    "median_wired_providers_100": 2,
+    "below_100_20": 9,
+    "denom_locations": 6176
+   }
+  },
+  {
+   "id": "51115",
+   "slug": "mathews-county",
+   "name": "Mathews County",
+   "value": 83.69,
+   "context": {
+    "fiber_pct": 4.23,
+    "cable_pct": 74.55,
+    "median_wired_providers_100": 1,
+    "below_100_20": 980,
+    "denom_locations": 6007
+   }
+  },
+  {
+   "id": "51117",
+   "slug": "mecklenburg-county",
+   "name": "Mecklenburg County",
+   "value": 96.77,
+   "context": {
+    "fiber_pct": 77.71,
+    "cable_pct": 32.68,
+    "median_wired_providers_100": 1,
+    "below_100_20": 665,
+    "denom_locations": 20608
+   }
+  },
+  {
+   "id": "51119",
+   "slug": "middlesex-county",
+   "name": "Middlesex County",
+   "value": 79.81,
+   "context": {
+    "fiber_pct": 12.83,
+    "cable_pct": 61.97,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1598,
+    "denom_locations": 7913
+   }
+  },
+  {
+   "id": "51121",
+   "slug": "montgomery-county",
+   "name": "Montgomery County",
+   "value": 90.04,
+   "context": {
+    "fiber_pct": 17.6,
+    "cable_pct": 82.6,
+    "median_wired_providers_100": 2,
+    "below_100_20": 3203,
+    "denom_locations": 32171
+   }
+  },
+  {
+   "id": "51125",
+   "slug": "nelson-county",
+   "name": "Nelson County",
+   "value": 99.47,
+   "context": {
+    "fiber_pct": 99.31,
+    "cable_pct": 0.01,
+    "median_wired_providers_100": 1,
+    "below_100_20": 54,
+    "denom_locations": 10101
+   }
+  },
+  {
+   "id": "51127",
+   "slug": "new-kent-county",
+   "name": "New Kent County",
+   "value": 92.03,
+   "context": {
+    "fiber_pct": 87.62,
+    "cable_pct": 3.04,
+    "median_wired_providers_100": 1,
+    "below_100_20": 885,
+    "denom_locations": 11106
+   }
+  },
+  {
+   "id": "51700",
+   "slug": "newport-news-city",
+   "name": "Newport News City",
+   "value": 97.65,
+   "context": {
+    "fiber_pct": 92.89,
+    "cable_pct": 93.66,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1166,
+    "denom_locations": 49557
+   }
+  },
+  {
+   "id": "51710",
+   "slug": "norfolk-city",
+   "name": "Norfolk City",
+   "value": 95.66,
+   "context": {
+    "fiber_pct": 13.48,
+    "cable_pct": 83.94,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2660,
+    "denom_locations": 61296
+   }
+  },
+  {
+   "id": "51131",
+   "slug": "northampton-county",
+   "name": "Northampton County",
+   "value": 94.35,
+   "context": {
+    "fiber_pct": 83.17,
+    "cable_pct": 68.55,
+    "median_wired_providers_100": 2,
+    "below_100_20": 455,
+    "denom_locations": 8052
+   }
+  },
+  {
+   "id": "51133",
+   "slug": "northumberland-county",
+   "name": "Northumberland County",
+   "value": 81.53,
+   "context": {
+    "fiber_pct": 23.24,
+    "cable_pct": 62.47,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1852,
+    "denom_locations": 10027
+   }
+  },
+  {
+   "id": "51720",
+   "slug": "norton-city",
+   "name": "Norton City",
+   "value": 99.88,
+   "context": {
+    "fiber_pct": 82.63,
+    "cable_pct": 99.23,
+    "median_wired_providers_100": 2,
+    "below_100_20": 2,
+    "denom_locations": 1693
+   }
+  },
+  {
+   "id": "51135",
+   "slug": "nottoway-county",
+   "name": "Nottoway County",
+   "value": 74.12,
+   "context": {
+    "fiber_pct": 61.39,
+    "cable_pct": 44.8,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1853,
+    "denom_locations": 7159
+   }
+  },
+  {
+   "id": "51137",
+   "slug": "orange-county",
+   "name": "Orange County",
+   "value": 97.05,
+   "context": {
+    "fiber_pct": 68.74,
+    "cable_pct": 60.63,
+    "median_wired_providers_100": 1,
+    "below_100_20": 480,
+    "denom_locations": 16247
+   }
+  },
+  {
+   "id": "51139",
+   "slug": "page-county",
+   "name": "Page County",
+   "value": 62.86,
+   "context": {
+    "fiber_pct": 7.37,
+    "cable_pct": 59.11,
+    "median_wired_providers_100": 1,
+    "below_100_20": 4838,
+    "denom_locations": 13026
+   }
+  },
+  {
+   "id": "51141",
+   "slug": "patrick-county",
+   "name": "Patrick County",
+   "value": 42.83,
+   "context": {
+    "fiber_pct": 16.07,
+    "cable_pct": 21.31,
+    "median_wired_providers_100": 1,
+    "below_100_20": 6337,
+    "denom_locations": 11085
+   }
+  },
+  {
+   "id": "51730",
+   "slug": "petersburg-city",
+   "name": "Petersburg City",
+   "value": 99.27,
+   "context": {
+    "fiber_pct": 5.16,
+    "cable_pct": 98.87,
+    "median_wired_providers_100": 1,
+    "below_100_20": 92,
+    "denom_locations": 12653
+   }
+  },
+  {
+   "id": "51143",
+   "slug": "pittsylvania-county",
+   "name": "Pittsylvania County",
+   "value": 73.31,
+   "context": {
+    "fiber_pct": 30.87,
+    "cable_pct": 48.48,
+    "median_wired_providers_100": 1,
+    "below_100_20": 8849,
+    "denom_locations": 33153
+   }
+  },
+  {
+   "id": "51735",
+   "slug": "poquoson-city",
+   "name": "Poquoson City",
+   "value": 99.32,
+   "context": {
+    "fiber_pct": 96.41,
+    "cable_pct": 88.36,
+    "median_wired_providers_100": 2,
+    "below_100_20": 35,
+    "denom_locations": 5127
+   }
+  },
+  {
+   "id": "51740",
+   "slug": "portsmouth-city",
+   "name": "Portsmouth City",
+   "value": 98.35,
+   "context": {
+    "fiber_pct": 89.15,
+    "cable_pct": 94,
+    "median_wired_providers_100": 2,
+    "below_100_20": 548,
+    "denom_locations": 33248
+   }
+  },
+  {
+   "id": "51145",
+   "slug": "powhatan-county",
+   "name": "Powhatan County",
+   "value": 92.8,
+   "context": {
+    "fiber_pct": 28.25,
+    "cable_pct": 74.51,
+    "median_wired_providers_100": 1,
+    "below_100_20": 927,
+    "denom_locations": 12876
+   }
+  },
+  {
+   "id": "51147",
+   "slug": "prince-edward-county",
+   "name": "Prince Edward County",
+   "value": 88.16,
+   "context": {
+    "fiber_pct": 77.09,
+    "cable_pct": 34.35,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1028,
+    "denom_locations": 8681
+   }
+  },
+  {
+   "id": "51149",
+   "slug": "prince-george-county",
+   "name": "Prince George County",
+   "value": 95.95,
+   "context": {
+    "fiber_pct": 40.12,
+    "cable_pct": 69.84,
+    "median_wired_providers_100": 1,
+    "below_100_20": 487,
+    "denom_locations": 12030
+   }
+  },
+  {
+   "id": "51153",
+   "slug": "prince-william-county",
+   "name": "Prince William County",
+   "value": 99.47,
+   "context": {
+    "fiber_pct": 93.55,
+    "cable_pct": 94.86,
+    "median_wired_providers_100": 2,
+    "below_100_20": 607,
+    "denom_locations": 113862
+   }
+  },
+  {
+   "id": "51155",
+   "slug": "pulaski-county",
+   "name": "Pulaski County",
+   "value": 86.11,
+   "context": {
+    "fiber_pct": 25.39,
+    "cable_pct": 74.89,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2319,
+    "denom_locations": 16697
+   }
+  },
+  {
+   "id": "51750",
+   "slug": "radford-city",
+   "name": "Radford City",
+   "value": 98.59,
+   "context": {
+    "fiber_pct": 88.85,
+    "cable_pct": 11.4,
+    "median_wired_providers_100": 1,
+    "below_100_20": 60,
+    "denom_locations": 4244
+   }
+  },
+  {
+   "id": "51157",
+   "slug": "rappahannock-county",
+   "name": "Rappahannock County",
+   "value": 43.63,
+   "context": {
+    "fiber_pct": 4.4,
+    "cable_pct": 37.47,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2424,
+    "denom_locations": 4300
+   }
+  },
+  {
+   "id": "51760",
+   "slug": "richmond-city",
+   "name": "Richmond City",
+   "value": 99.82,
+   "context": {
+    "fiber_pct": 91.04,
+    "cable_pct": 99.06,
+    "median_wired_providers_100": 2,
+    "below_100_20": 117,
+    "denom_locations": 65219
+   }
+  },
+  {
+   "id": "51159",
+   "slug": "richmond-county",
+   "name": "Richmond County",
+   "value": 84.43,
+   "context": {
+    "fiber_pct": 45.21,
+    "cable_pct": 33.46,
+    "median_wired_providers_100": 1,
+    "below_100_20": 636,
+    "denom_locations": 4085
+   }
+  },
+  {
+   "id": "51770",
+   "slug": "roanoke-city",
+   "name": "Roanoke City",
+   "value": 96.69,
+   "context": {
+    "fiber_pct": 90.93,
+    "cable_pct": 83.06,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1194,
+    "denom_locations": 36084
+   }
+  },
+  {
+   "id": "51161",
+   "slug": "roanoke-county",
+   "name": "Roanoke County",
+   "value": 96.71,
+   "context": {
+    "fiber_pct": 67.02,
+    "cable_pct": 85.24,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1232,
+    "denom_locations": 37489
+   }
+  },
+  {
+   "id": "51163",
+   "slug": "rockbridge-county",
+   "name": "Rockbridge County",
+   "value": 85.7,
+   "context": {
+    "fiber_pct": 74.52,
+    "cable_pct": 32.26,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1670,
+    "denom_locations": 11679
+   }
+  },
+  {
+   "id": "51165",
+   "slug": "rockingham-county",
+   "name": "Rockingham County",
+   "value": 84.17,
+   "context": {
+    "fiber_pct": 34.64,
+    "cable_pct": 71.82,
+    "median_wired_providers_100": 1,
+    "below_100_20": 5820,
+    "denom_locations": 36777
+   }
+  },
+  {
+   "id": "51167",
+   "slug": "russell-county",
+   "name": "Russell County",
+   "value": 95.53,
+   "context": {
+    "fiber_pct": 88.24,
+    "cable_pct": 45.54,
+    "median_wired_providers_100": 2,
+    "below_100_20": 631,
+    "denom_locations": 14126
+   }
+  },
+  {
+   "id": "51775",
+   "slug": "salem-city",
+   "name": "Salem City",
+   "value": 99.65,
+   "context": {
+    "fiber_pct": 86.9,
+    "cable_pct": 99.43,
+    "median_wired_providers_100": 2,
+    "below_100_20": 34,
+    "denom_locations": 9658
+   }
+  },
+  {
+   "id": "51169",
+   "slug": "scott-county",
+   "name": "Scott County",
+   "value": 97.69,
+   "context": {
+    "fiber_pct": 97.55,
+    "cable_pct": 6.7,
+    "median_wired_providers_100": 1,
+    "below_100_20": 295,
+    "denom_locations": 12798
+   }
+  },
+  {
+   "id": "51171",
+   "slug": "shenandoah-county",
+   "name": "Shenandoah County",
+   "value": 96.5,
+   "context": {
+    "fiber_pct": 34.39,
+    "cable_pct": 64.88,
+    "median_wired_providers_100": 1,
+    "below_100_20": 757,
+    "denom_locations": 21599
+   }
+  },
+  {
+   "id": "51173",
+   "slug": "smyth-county",
+   "name": "Smyth County",
+   "value": 99.34,
+   "context": {
+    "fiber_pct": 98.37,
+    "cable_pct": 76.9,
+    "median_wired_providers_100": 2,
+    "below_100_20": 103,
+    "denom_locations": 15676
+   }
+  },
+  {
+   "id": "51175",
+   "slug": "southampton-county",
+   "name": "Southampton County",
+   "value": 91.69,
+   "context": {
+    "fiber_pct": 49.59,
+    "cable_pct": 41.23,
+    "median_wired_providers_100": 1,
+    "below_100_20": 772,
+    "denom_locations": 9291
+   }
+  },
+  {
+   "id": "51177",
+   "slug": "spotsylvania-county",
+   "name": "Spotsylvania County",
+   "value": 92.35,
+   "context": {
+    "fiber_pct": 67.26,
+    "cable_pct": 85.75,
+    "median_wired_providers_100": 2,
+    "below_100_20": 3944,
+    "denom_locations": 51569
+   }
+  },
+  {
+   "id": "51179",
+   "slug": "stafford-county",
+   "name": "Stafford County",
+   "value": 98.53,
+   "context": {
+    "fiber_pct": 77.17,
+    "cable_pct": 91.82,
+    "median_wired_providers_100": 2,
+    "below_100_20": 720,
+    "denom_locations": 49121
+   }
+  },
+  {
+   "id": "51790",
+   "slug": "staunton-city",
+   "name": "Staunton City",
+   "value": 99.48,
+   "context": {
+    "fiber_pct": 89.46,
+    "cable_pct": 97.86,
+    "median_wired_providers_100": 2,
+    "below_100_20": 52,
+    "denom_locations": 10012
+   }
+  },
+  {
+   "id": "51800",
+   "slug": "suffolk-city",
+   "name": "Suffolk City",
+   "value": 96.58,
+   "context": {
+    "fiber_pct": 74.87,
+    "cable_pct": 87.67,
+    "median_wired_providers_100": 2,
+    "below_100_20": 1242,
+    "denom_locations": 36336
+   }
+  },
+  {
+   "id": "51181",
+   "slug": "surry-county",
+   "name": "Surry County",
+   "value": 94.65,
+   "context": {
+    "fiber_pct": 94.14,
+    "cable_pct": 0,
+    "median_wired_providers_100": 1,
+    "below_100_20": 200,
+    "denom_locations": 3739
+   }
+  },
+  {
+   "id": "51183",
+   "slug": "sussex-county",
+   "name": "Sussex County",
+   "value": 96.7,
+   "context": {
+    "fiber_pct": 68.5,
+    "cable_pct": 29.81,
+    "median_wired_providers_100": 1,
+    "below_100_20": 182,
+    "denom_locations": 5508
+   }
+  },
+  {
+   "id": "51185",
+   "slug": "tazewell-county",
+   "name": "Tazewell County",
+   "value": 92.65,
+   "context": {
+    "fiber_pct": 46.68,
+    "cable_pct": 80.69,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1487,
+    "denom_locations": 20239
+   }
+  },
+  {
+   "id": "51810",
+   "slug": "virginia-beach-city",
+   "name": "Virginia Beach City",
+   "value": 98.24,
+   "context": {
+    "fiber_pct": 84.78,
+    "cable_pct": 95.84,
+    "median_wired_providers_100": 2,
+    "below_100_20": 2410,
+    "denom_locations": 136609
+   }
+  },
+  {
+   "id": "51187",
+   "slug": "warren-county",
+   "name": "Warren County",
+   "value": 87.6,
+   "context": {
+    "fiber_pct": 40.18,
+    "cable_pct": 82.51,
+    "median_wired_providers_100": 1,
+    "below_100_20": 2139,
+    "denom_locations": 17248
+   }
+  },
+  {
+   "id": "51191",
+   "slug": "washington-county",
+   "name": "Washington County",
+   "value": 98.19,
+   "context": {
+    "fiber_pct": 91.12,
+    "cable_pct": 67.22,
+    "median_wired_providers_100": 2,
+    "below_100_20": 485,
+    "denom_locations": 26800
+   }
+  },
+  {
+   "id": "51820",
+   "slug": "waynesboro-city",
+   "name": "Waynesboro City",
+   "value": 99.44,
+   "context": {
+    "fiber_pct": 84.72,
+    "cable_pct": 98.98,
+    "median_wired_providers_100": 2,
+    "below_100_20": 53,
+    "denom_locations": 9390
+   }
+  },
+  {
+   "id": "51193",
+   "slug": "westmoreland-county",
+   "name": "Westmoreland County",
+   "value": 89.96,
+   "context": {
+    "fiber_pct": 21.72,
+    "cable_pct": 75.56,
+    "median_wired_providers_100": 1,
+    "below_100_20": 1316,
+    "denom_locations": 13113
+   }
+  },
+  {
+   "id": "51830",
+   "slug": "williamsburg-city",
+   "name": "Williamsburg City",
+   "value": 93.66,
+   "context": {
+    "fiber_pct": 70.54,
+    "cable_pct": 89.4,
+    "median_wired_providers_100": 2,
+    "below_100_20": 214,
+    "denom_locations": 3378
+   }
+  },
+  {
+   "id": "51840",
+   "slug": "winchester-city",
+   "name": "Winchester City",
+   "value": 99.77,
+   "context": {
+    "fiber_pct": 85.82,
+    "cable_pct": 99.56,
+    "median_wired_providers_100": 2,
+    "below_100_20": 21,
+    "denom_locations": 9118
+   }
+  },
+  {
+   "id": "51195",
+   "slug": "wise-county",
+   "name": "Wise County",
+   "value": 96.42,
+   "context": {
+    "fiber_pct": 72.43,
+    "cable_pct": 90.52,
+    "median_wired_providers_100": 2,
+    "below_100_20": 595,
+    "denom_locations": 16635
+   }
+  },
+  {
+   "id": "51197",
+   "slug": "wythe-county",
+   "name": "Wythe County",
+   "value": 97.13,
+   "context": {
+    "fiber_pct": 73.59,
+    "cable_pct": 52.02,
+    "median_wired_providers_100": 1,
+    "below_100_20": 408,
+    "denom_locations": 14199
+   }
+  },
+  {
+   "id": "51199",
+   "slug": "york-county",
+   "name": "York County",
+   "value": 97.38,
+   "context": {
+    "fiber_pct": 87.35,
+    "cable_pct": 85.08,
+    "median_wired_providers_100": 2,
+    "below_100_20": 646,
+    "denom_locations": 24673
+   }
+  }
+ ],
+ "noData": []
+}

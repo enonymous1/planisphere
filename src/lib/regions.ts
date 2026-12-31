@@ -22,7 +22,7 @@ import type { RegionRow } from "./types";
  */
 
 export type RegionPackId = "virginia";
-export type RegionDatasetId = "sales-tax" | "make-it" | "wages";
+export type RegionDatasetId = "sales-tax" | "make-it" | "wages" | "broadband";
 
 export interface RegionContextField {
   key: string;
@@ -315,6 +315,48 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
         companion: {
           label: "Open the Virginia opportunities map",
           url: "https://enonymous1.github.io/virginia-opportunities-map/",
+        },
+      },
+      {
+        id: "broadband",
+        title: "Locations with a residential terrestrial 100/20 offer",
+        shortLabel: "Broadband 100/20",
+        subtitle:
+          "Virginia localities · share of locations with a residential terrestrial 100/20 Mbps offer",
+        legendTitle: "Locations with 100/20 offer",
+        unit: "share of locations; satellite excluded",
+        year: 2026,
+        file: "virginia-broadband.json",
+        source: {
+          name: "FCC Broadband Data Collection via CORI mirror",
+          indicator:
+            "share of locations with a residential terrestrial 100/20 Mbps offer (satellite excluded)",
+          license: "Public (FCC BDC; no copyright restriction, attribution requested)",
+          url: "https://broadbandmap.fcc.gov/about",
+        },
+        // Audit distribution: min 26.36 (Craig), median 95.38, 30 at
+        // or above 99. Bins spread the rural tail and separate the
+        // saturated metro top: counts 20 / 30 / 16 / 37 / 30.
+        thresholds: [80, 90, 95, 99],
+        formatValue: formatPercentRate,
+        formatShort: formatPercentRate,
+        formatEdge: (value) => `${value}%`,
+        contextFields: [
+          { key: "fiber_pct", label: "Fiber share of locations", format: formatPercentRateOrDash },
+          { key: "cable_pct", label: "Cable share of locations", format: formatPercentRateOrDash },
+          {
+            key: "median_wired_providers_100",
+            label: "Median wired providers at 100/20",
+            format: formatCount,
+          },
+          { key: "below_100_20", label: "Locations below 100/20", format: formatCount },
+          { key: "denom_locations", label: "Locations (denominator)", format: formatCount },
+        ],
+        tableSourceNote:
+          "Source: FCC Broadband Data Collection, data as of June 30, 2026 (November 2026 revision), via the CORI cori.data.fcc mirror. Share of broadband-serviceable locations where at least one provider reports a residential terrestrial (fiber, cable, DSL, or fixed wireless) offer of 100/20 Mbps or faster; satellite excluded, denominator is locations with any reported offer. Provider-reported maximum advertised speeds: availability is not subscription, measured speed, price, or a guarantee an order succeeds at a given address, and a locality share is not address availability. Boundaries: U.S. Census Bureau (public domain).",
+        companion: {
+          label: "Read why one wired provider is the norm",
+          url: "https://justinlyons.dev/blog/why-one-wired-provider-is-the-norm/",
         },
       },
     ],

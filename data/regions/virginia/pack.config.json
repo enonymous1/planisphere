@@ -100,6 +100,28 @@
     "year": 2025
    },
    "valueColumn": "avg_weekly_wage"
+  },
+  {
+   "contextColumns": [
+    "fiber_pct",
+    "cable_pct",
+    "median_wired_providers_100",
+    "below_100_20",
+    "denom_locations"
+   ],
+   "file": "broadband.csv",
+   "id": "broadband",
+   "idColumn": "fips",
+   "metadata": {
+    "indicator": "headline_pct: locations with a residential terrestrial 100/20 Mbps offer, share of locations with any reported offer (satellite excluded from numerator)",
+    "license": "Public (FCC BDC; no copyright restriction, attribution requested)",
+    "note": "Provider-reported maximum advertised speeds, FCC Broadband Data Collection as of June 30, 2026 (November 2026 revision), pulled 2026-12-28 via the CORI cori.data.fcc mirror because the FCC direct download and BDC API are token-gated. Terrestrial technologies only (fiber, cable, DSL, fixed wireless) in the numerator; satellite excluded. Denominator is locations with any reported offer, which satellite coverage makes effectively all locations. County aggregates only; no Fabric location data. Availability is not subscription, measured speed, price, or a guarantee an order succeeds at a given address.",
+    "source": "FCC Broadband Data Collection via CORI cori.data.fcc mirror (June 30, 2026 vintage, November 2026 revision)",
+    "sourceUrl": "https://broadbandmap.fcc.gov/about",
+    "title": "Locations with a residential terrestrial 100/20 Mbps offer by Virginia locality",
+    "year": 2026
+   },
+   "valueColumn": "headline_pct"
   }
  ],
  "geometryFile": "geometry.geojson",

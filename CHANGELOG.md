@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.3.5 — 2026-12-31
+
+- **Virginia broadband layer.** Fourth Virginia metric: percent of
+  locations with a residential terrestrial 100/20 Mbps offer (FCC
+  Broadband Data Collection as of June 30, 2026, November 2026
+  revision, via the CORI `cori.data.fcc` mirror; satellite excluded
+  from the numerator, denominator is locations with any reported
+  offer), 133/133 localities, thresholds [80, 90, 95, 99] with bin
+  counts 20/30/16/37/30, statewide 93.37 percent and 193,797
+  locations below 100/20. Detail card context: fiber and cable
+  shares of locations, median wired providers at 100/20, locations
+  below 100/20, and the denominator. Provider-reported maximum
+  advertised speeds; availability is not subscription, measured
+  speed, price, or an address-level guarantee, and the copy says so.
+  Deep link `?region=virginia&rdata=broadband`; the card links to
+  the companion blog post on why one wired provider is the norm.
+  Lazy file inside the existing 10 KB region-dataset budget; zero
+  external calls preserved. Top-provider share is deferred: it needs
+  a provider-level aggregation the audit extract does not carry.
+
 ## v0.3.0 — 2026-12-13
 
 - **Drill-down region packs.** A generic, data-source-open pack system

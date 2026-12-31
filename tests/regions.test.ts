@@ -34,7 +34,7 @@ function loadDataset(file: string): RegionDatasetFile {
 }
 
 describe("region pack registry", () => {
-  it("virginia pack hangs off the USA with Albers hint and three datasets", () => {
+  it("virginia pack hangs off the USA with Albers hint and four datasets", () => {
     expect(REGION_PACKS.map((p) => p.id)).toEqual(["virginia"]);
     const pack = REGION_PACKS[0]!;
     expect(regionPackForCountry("840")?.id).toBe("virginia");
@@ -46,14 +46,14 @@ describe("region pack registry", () => {
       originLatitude: 37.8,
       centralMeridian: -78.5,
     });
-    expect(pack.datasets.map((d) => d.id)).toEqual(["sales-tax", "make-it", "wages"]);
+    expect(pack.datasets.map((d) => d.id)).toEqual(["sales-tax", "make-it", "wages", "broadband"]);
     for (const descriptor of pack.datasets) {
       for (let i = 1; i < descriptor.thresholds.length; i += 1) {
         expect(descriptor.thresholds[i]!).toBeGreaterThan(descriptor.thresholds[i - 1]!);
       }
       expect(descriptor.formatValue(1234.5).length).toBeGreaterThan(0);
       expect(descriptor.contextFields.length).toBeGreaterThan(0);
-      expect(descriptor.companion.url).toContain("enonymous1.github.io");
+      expect(descriptor.companion.url).toMatch(/^https:\/\/(enonymous1\.github\.io|justinlyons\.dev)\//);
     }
   });
 
@@ -78,7 +78,7 @@ describe("region pack registry", () => {
           path !== "src/lib/scale.ts"
         ) {
           const text = readFileSync(join(ROOT, path), "utf8");
-          if (/sales tax|make-it|weekly wage|Virginia/i.test(text)) offenders.push(path);
+          if (/sales tax|make-it|weekly wage|broadband|Virginia/i.test(text)) offenders.push(path);
         }
       }
     };
@@ -155,6 +155,46 @@ describe("region dataset specifics", () => {
     const weekly = wages.regions.map((r) => r.value);
     expect(Math.min(...weekly)).toBeGreaterThan(600);
     expect(Math.max(...weekly)).toBeLessThan(3000);
+  });
+
+  it("broadband: audit distribution, definition, and known localities", () => {
+    const descriptor = regionDatasetById(pack, "broadband");
+    expect(descriptor.thresholds).toEqual([80, 90, 95, 99]);
+    expect(descriptor.title).toContain("residential terrestrial 100/20");
+    expect(descriptor.tableSourceNote).toContain("satellite excluded");
+    expect(descriptor.tableSourceNote).toContain("June 30, 2026");
+    expect(descriptor.tableSourceNote).toContain("CORI");
+    expect(descriptor.companion.url).toBe(
+      "https://justinlyons.dev/blog/why-one-wired-provider-is-the-norm/",
+    );
+    const dataset = loadDataset(descriptor.file);
+    const counts = new Array<number>(5).fill(0);
+    for (const row of dataset.regions) {
+      expect(row.value).toBeGreaterThan(0);
+      expect(row.value).toBeLessThanOrEqual(100);
+      counts[valueBin(row.value, descriptor.thresholds)]! += 1;
+    }
+    expect(counts).toEqual([20, 30, 16, 37, 30]);
+    const craig = dataset.regions.find((r) => r.slug === "craig-county")!;
+    expect(craig.value).toBe(26.36);
+    expect(craig.context.below_100_20).toBe(2246);
+    const spotsylvania = dataset.regions.find((r) => r.slug === "spotsylvania-county")!;
+    expect(spotsylvania.value).toBe(92.35);
+    expect(spotsylvania.context.fiber_pct).toBe(67.26);
+    expect(spotsylvania.context.cable_pct).toBe(85.75);
+    expect(spotsylvania.context.median_wired_providers_100).toBe(2);
+    expect(spotsylvania.context.below_100_20).toBe(3944);
+    expect(spotsylvania.context.denom_locations).toBe(51569);
+    // Statewide location-weighted headline from the audit: 93.37%.
+    const numerator = dataset.regions.reduce(
+      (sum, r) => sum + (r.value / 100) * (r.context.denom_locations ?? 0),
+      0,
+    );
+    const denominator = dataset.regions.reduce(
+      (sum, r) => sum + (r.context.denom_locations ?? 0),
+      0,
+    );
+    expect(Math.round((numerator / denominator) * 10000) / 100).toBe(93.37);
   });
 
   it("validateRegionJoin catches drift", () => {

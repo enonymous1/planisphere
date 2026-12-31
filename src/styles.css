@@ -120,6 +120,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 16px;
   padding: 18px 20px;
   pointer-events: none;
   z-index: 10;
@@ -129,6 +130,11 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  /* Shrinkable flex item: a long metric subtitle wraps inside the
+     space left of the picker instead of running under it (the
+     broadband subtitle did exactly that in a wider system font). */
+  flex: 1 1 auto;
+  min-width: 0;
   pointer-events: none;
   user-select: none;
 }
@@ -141,13 +147,16 @@ body {
 .wordmark-sub {
   font-size: 12px;
   letter-spacing: 0.08em;
+  line-height: 1.35;
   color: var(--muted);
+  max-width: 440px;
 }
 
 .top-bar-actions {
   display: flex;
   gap: 10px;
   align-items: flex-start;
+  flex: 0 0 auto;
   pointer-events: auto;
 }
 
@@ -466,7 +475,10 @@ body {
   font-weight: 620;
   font-variant-numeric: tabular-nums;
   text-align: right;
-  white-space: nowrap;
+  /* Long units (broadband share definition) wrap inside the card
+     instead of widening the grid column and pushing every context
+     value off the right edge. */
+  overflow-wrap: anywhere;
 }
 .detail-card .unit {
   font-size: 12px;
@@ -626,7 +638,10 @@ body {
     display: none;
   }
   .search input {
-    width: 130px;
+    /* 130px clipped the placeholder (measured text 116px plus 28px
+       padding needs 144px before font variance); the picker wraps
+       to its own rows now, so search gets a full second row. */
+    width: min(176px, calc(100vw - 84px));
   }
   .dataset-option {
     padding: 0 10px;
@@ -676,7 +691,8 @@ body {
 .breadcrumb {
   position: absolute;
   left: 20px;
-  top: 76px;
+  /* Below a two-line wordmark subtitle (broadband wraps at 440px). */
+  top: 88px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -707,8 +723,8 @@ body {
 
 /* Region detail card sits below the breadcrumb in the left column. */
 .breadcrumb ~ .detail-card {
-  top: 128px;
-  max-height: calc(100dvh - 128px - 340px);
+  top: 140px;
+  max-height: calc(100dvh - 140px - 340px);
 }
 
 .detail-card a {
@@ -717,9 +733,50 @@ body {
   text-underline-offset: 2px;
 }
 
+/* Intermediate widths: the four-metric picker plus search plus
+   wordmark no longer share one row. Drop the subtitle (the metric
+   definition stays in the legend, card, and table), compact the
+   controls, then wrap the actions under the wordmark. Measured
+   before this: subtitle wrapped into the breadcrumb at 1024px and
+   search ran off-screen at 768px. */
+@media (min-width: 641px) and (max-width: 1180px) {
+  .wordmark-sub {
+    display: none;
+  }
+  .dataset-option {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .search input {
+    width: 180px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .top-bar {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .top-bar-actions {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .breadcrumb {
+    top: 104px;
+  }
+  .breadcrumb ~ .detail-card {
+    top: 156px;
+    max-height: calc(100dvh - 156px - 340px);
+  }
+}
+
 @media (max-width: 640px) {
   .top-bar {
     flex-wrap: wrap;
+    /* The desktop 16px gap would push the search row into the
+       breadcrumb; mobile rows sit tight like before. */
+    row-gap: 2px;
   }
   .top-bar-actions {
     flex-basis: 100%;
@@ -728,7 +785,7 @@ body {
   }
   .breadcrumb {
     left: 14px;
-    top: 158px;
+    top: 166px;
     font-size: 12.5px;
     max-width: calc(100vw - 28px);
     overflow-x: auto;
@@ -742,7 +799,18 @@ body {
     flex-wrap: wrap;
     justify-content: center;
   }
+  /* Four region metrics do not fit one 390px row (measured picker
+     427px wide, active option clipped off-screen); wrap to two rows
+     instead of a scrollable pill that hides the active metric. */
   .dataset-picker {
-    overflow-x: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: calc(100vw - 28px);
+    border-radius: 20px;
+  }
+  .dataset-option {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12.5px;
   }
 }
