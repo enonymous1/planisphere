@@ -18,6 +18,8 @@
  *   screenshots/mobile-region-broadband-dark.png  broadband metric, mobile
  *   screenshots/desktop-region-provider-{dark,light}.png  top-provider metric + card
  *   screenshots/mobile-region-provider-dark.png  top-provider metric, mobile
+ *   screenshots/desktop-region-territory-{dark,light}.png  electric-territory metric + card
+ *   screenshots/mobile-region-territory-dark.png  electric-territory metric, mobile
  *   screenshots/desktop-region-context-dark.png  zoomed out to surrounding states
  *   screenshots/transition-mid.png         mid-unroll frame
  *   screenshots/manifest.json              shots (with label counts),
@@ -310,6 +312,28 @@ async function main() {
         mobile: true,
       },
       {
+        name: "desktop-region-territory-dark",
+        width: 1440,
+        height: 900,
+        scheme: "dark",
+        url: `${base}?region=virginia&locality=spotsylvania-county&rdata=electric-territory`,
+      },
+      {
+        name: "desktop-region-territory-light",
+        width: 1440,
+        height: 900,
+        scheme: "light",
+        url: `${base}?region=virginia&locality=craig-county&rdata=electric-territory`,
+      },
+      {
+        name: "mobile-region-territory-dark",
+        width: 390,
+        height: 844,
+        scheme: "dark",
+        url: `${base}?region=virginia&rdata=electric-territory`,
+        mobile: true,
+      },
+      {
         name: "desktop-region-context-dark",
         width: 1440,
         height: 900,
@@ -369,7 +393,7 @@ async function main() {
         await page.waitForTimeout(400);
       }
       if (spec.name.includes("region")) {
-        // Four-metric selector must fit without clipping the active
+        // Six-metric selector must fit without clipping the active
         // option or widening the page (measured, not eyeballed).
         const picker = await page.evaluate(() => {
           const el = document.querySelector(".dataset-picker");
@@ -389,7 +413,7 @@ async function main() {
         manifest.checks[`picker:${spec.name}`] = picker;
         console.log(`picker check ${spec.name}: ${JSON.stringify(picker)}`);
         if (
-          picker.options !== 5 ||
+          picker.options !== 6 ||
           picker.pickerLeft < 0 ||
           picker.pickerRight > picker.viewportWidth ||
           picker.activeLeft < 0 ||
@@ -500,6 +524,134 @@ async function main() {
       }
       await context.close();
     }
+
+    // Header matrix: every Virginia metric at desktop, intermediate,
+    // and mobile widths in both themes. Six picker options changed
+    // the header geometry, so composition is measured for all 48
+    // combinations, including card and legend bounds where a locality
+    // is selected.
+    const regionMetricIds = [
+      "sales-tax",
+      "make-it",
+      "wages",
+      "broadband",
+      "dominant-provider",
+      "electric-territory",
+    ];
+    const headerMatrix = [];
+    for (const width of [1440, 1024, 768, 390]) {
+      for (const scheme of ["dark", "light"]) {
+        const context = await browser.newContext({
+          viewport: { width, height: width === 390 ? 844 : 900 },
+          colorScheme: scheme,
+          reducedMotion: "reduce",
+          ...(width === 390
+            ? {
+                deviceScaleFactor: 3,
+                isMobile: true,
+                hasTouch: true,
+                userAgent:
+                  "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+              }
+            : { deviceScaleFactor: 1, isMobile: false, hasTouch: false }),
+        });
+        const page = await context.newPage();
+        for (const metric of regionMetricIds) {
+          const locality = width === 390 ? "" : "&locality=spotsylvania-county";
+          await page.goto(`${base}?region=virginia${locality}&rdata=${metric}`, {
+            waitUntil: "networkidle",
+          });
+          await page.waitForFunction(
+            (expected) =>
+              window.planisphere?.getSnapshot().stage === "region" &&
+              window.planisphere?.getSnapshot().regionCount === 133 &&
+              window.planisphere?.getSnapshot().regionDatasetId === expected,
+            metric,
+            { timeout: 15000 },
+          );
+          await page.waitForTimeout(150);
+          const measured = await page.evaluate(() => {
+            const rect = (sel) => {
+              const el = document.querySelector(sel);
+              if (!el || getComputedStyle(el).display === "none") return null;
+              const b = el.getBoundingClientRect();
+              return {
+                left: Math.round(b.left),
+                right: Math.round(b.right),
+                top: Math.round(b.top),
+                bottom: Math.round(b.bottom),
+              };
+            };
+            const overlaps = (a, b) =>
+              Boolean(a && b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+            const named = {
+              sub: rect(".wordmark-sub"),
+              picker: rect(".dataset-picker"),
+              search: rect(".search input"),
+              theme: rect(".theme-picker"),
+              crumb: rect(".breadcrumb"),
+              card: rect(".detail-card"),
+              legend: rect(".legend"),
+            };
+            const pairs = [
+              ["sub", "picker"],
+              ["sub", "search"],
+              ["sub", "theme"],
+              ["sub", "crumb"],
+              ["picker", "crumb"],
+              ["search", "crumb"],
+              ["theme", "crumb"],
+              ["card", "legend"],
+              ["card", "crumb"],
+            ];
+            const pickerEl = document.querySelector(".dataset-picker");
+            const active = pickerEl?.querySelector(".dataset-option.active")?.getBoundingClientRect();
+            const input = document.querySelector(".search input");
+            let placeholderFits = true;
+            if (input) {
+              const cs = getComputedStyle(input);
+              const ctx = document.createElement("canvas").getContext("2d");
+              ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+              placeholderFits =
+                ctx.measureText(input.placeholder).width <=
+                input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            }
+            return {
+              ...named,
+              options: pickerEl?.querySelectorAll(".dataset-option").length ?? 0,
+              activeLeft: active ? Math.round(active.left) : null,
+              activeRight: active ? Math.round(active.right) : null,
+              placeholderFits,
+              overlaps: pairs
+                .filter(([a, b]) => overlaps(named[a], named[b]))
+                .map(([a, b]) => `${a}/${b}`),
+              viewportWidth: window.innerWidth,
+              viewportHeight: window.innerHeight,
+              scrollWidth: document.documentElement.scrollWidth,
+            };
+          });
+          const entry = { width, scheme, metric, ...measured };
+          headerMatrix.push(entry);
+          const els = [measured.sub, measured.picker, measured.search, measured.theme, measured.crumb, measured.card, measured.legend].filter(Boolean);
+          if (
+            measured.options !== 6 ||
+            measured.overlaps.length > 0 ||
+            !measured.placeholderFits ||
+            measured.activeLeft < 0 ||
+            measured.activeRight > measured.viewportWidth ||
+            measured.scrollWidth > measured.viewportWidth ||
+            els.some((r) => r.left < 0 || r.right > measured.viewportWidth || r.top < 0 || r.bottom > measured.viewportHeight)
+          ) {
+            console.error(`FAIL header matrix ${width}/${scheme}/${metric}: ${JSON.stringify(measured)}`);
+            failures += 1;
+          }
+        }
+        await context.close();
+      }
+    }
+    manifest.checks.headerMatrix = headerMatrix;
+    console.log(`header matrix check: ${headerMatrix.length} combinations measured`);
+
 
     // Transition smoothness: expand, then unroll while sampling morph.
     const context = await browser.newContext({
@@ -773,7 +925,7 @@ async function main() {
       null,
       { timeout: 8000 },
     );
-    await page.getByRole("button", { name: "Make-it income" }).click();
+    await page.getByRole("button", { name: "Make-it" }).click();
     await page.waitForTimeout(900);
     const drilled = await page.evaluate(() => ({
       snapshot: window.planisphere.getSnapshot(),
@@ -800,7 +952,7 @@ async function main() {
       console.error("FAIL drill-down did not enter Virginia/make-it");
       failures += 1;
     }
-    await page.getByRole("button", { name: "Broadband 100/20" }).click();
+    await page.getByRole("button", { name: "Broadband" }).click();
     await page.waitForTimeout(900);
     const broadband = await page.evaluate(() => ({
       snapshot: window.planisphere.getSnapshot(),

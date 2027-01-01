@@ -1,0 +1,1878 @@
+{
+ "metadata": {
+  "pack": "virginia",
+  "dataset": "electric-territory",
+  "indicator": "coop_municipal_share_pct: cooperative plus municipal share of mapped electric service territory area in the locality",
+  "license": "Virginia Department of Energy terms (attribution and modification note)",
+  "note": "Derived per-locality area shares from Virginia Department of Energy Utility Service Territories in Virginia 2022 polygons (generalized estimation, statewide coverage 98.686 percent, raw polygons not redistributed), intersected with Census locality boundaries and area-weighted over covered territory inside each locality. Ownership type hand-coded from the Virginia SCC utility list and EIA Form 861 2025. Service territory is not pole ownership, pole count, customers, or attachable plant; telephone joint-use poles and underground plant are not represented.",
+  "source": "Virginia Department of Energy, Utility Service Territories in Virginia 2022; ownership from Virginia SCC list and EIA Form 861 2025",
+  "sourceUrl": "https://services1.arcgis.com/svR4Fvpv5xPThQN4/arcgis/rest/services/Utility_Service_Territories_in_Virginia_2022/FeatureServer/0",
+  "title": "Cooperative and municipal electric territory by Virginia locality",
+  "year": 2022
+ },
+ "regions": [
+  {
+   "id": "51001",
+   "slug": "accomack-county",
+   "name": "Accomack County",
+   "value": 100,
+   "context": {
+    "largest_utility": "A&N Electric Cooperative",
+    "cooperative_share_pct": 100,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 0,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 74.084
+   }
+  },
+  {
+   "id": "51003",
+   "slug": "albemarle-county",
+   "name": "Albemarle County",
+   "value": 23.564,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 23.563,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 76.439,
+    "largest_utility_share_pct": 54.975,
+    "covered_area_pct": 99.998
+   }
+  },
+  {
+   "id": "51510",
+   "slug": "alexandria-city",
+   "name": "Alexandria City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.768
+   }
+  },
+  {
+   "id": "51005",
+   "slug": "alleghany-county",
+   "name": "Alleghany County",
+   "value": 55.826,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 55.827,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 44.173,
+    "largest_utility_share_pct": 44.173,
+    "covered_area_pct": 99.882
+   }
+  },
+  {
+   "id": "51007",
+   "slug": "amelia-county",
+   "name": "Amelia County",
+   "value": 83.615,
+   "context": {
+    "largest_utility": "Southside Electric Cooperative",
+    "cooperative_share_pct": 83.615,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 16.385,
+    "largest_utility_share_pct": 83.615,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51009",
+   "slug": "amherst-county",
+   "name": "Amherst County",
+   "value": 24.241,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 24.222,
+    "municipal_share_pct": 0.02,
+    "investor_share_pct": 75.76,
+    "largest_utility_share_pct": 71.471,
+    "covered_area_pct": 99.996
+   }
+  },
+  {
+   "id": "51011",
+   "slug": "appomattox-county",
+   "name": "Appomattox County",
+   "value": 83.043,
+   "context": {
+    "largest_utility": "Central Virginia Electric Cooperative",
+    "cooperative_share_pct": 83.043,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 16.957,
+    "largest_utility_share_pct": 47.076,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51013",
+   "slug": "arlington-county",
+   "name": "Arlington County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.563
+   }
+  },
+  {
+   "id": "51015",
+   "slug": "augusta-county",
+   "name": "Augusta County",
+   "value": 71.363,
+   "context": {
+    "largest_utility": "Shenandoah Valley Electric Cooperative",
+    "cooperative_share_pct": 71.363,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 28.638,
+    "largest_utility_share_pct": 69.045,
+    "covered_area_pct": 99.993
+   }
+  },
+  {
+   "id": "51017",
+   "slug": "bath-county",
+   "name": "Bath County",
+   "value": 98.771,
+   "context": {
+    "largest_utility": "BARC Electric Cooperative",
+    "cooperative_share_pct": 98.771,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 1.229,
+    "largest_utility_share_pct": 98.749,
+    "covered_area_pct": 99.912
+   }
+  },
+  {
+   "id": "51019",
+   "slug": "bedford-county",
+   "name": "Bedford County",
+   "value": 43.911,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 28.169,
+    "municipal_share_pct": 15.742,
+    "investor_share_pct": 56.089,
+    "largest_utility_share_pct": 55.983,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51021",
+   "slug": "bland-county",
+   "name": "Bland County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.982
+   }
+  },
+  {
+   "id": "51023",
+   "slug": "botetourt-county",
+   "name": "Botetourt County",
+   "value": 42.153,
+   "context": {
+    "largest_utility": "Craig-Botetourt Electric Cooperative",
+    "cooperative_share_pct": 42.139,
+    "municipal_share_pct": 0.014,
+    "investor_share_pct": 57.847,
+    "largest_utility_share_pct": 42.117,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51520",
+   "slug": "bristol-city",
+   "name": "Bristol City",
+   "value": 99.06,
+   "context": {
+    "largest_utility": "Bristol Virginia Utilities",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 99.059,
+    "investor_share_pct": 0.941,
+    "largest_utility_share_pct": 99.059,
+    "covered_area_pct": 99.702
+   }
+  },
+  {
+   "id": "51025",
+   "slug": "brunswick-county",
+   "name": "Brunswick County",
+   "value": 84.606,
+   "context": {
+    "largest_utility": "Mecklenburg Electric Cooperative",
+    "cooperative_share_pct": 84.606,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 15.394,
+    "largest_utility_share_pct": 45.17,
+    "covered_area_pct": 99.993
+   }
+  },
+  {
+   "id": "51027",
+   "slug": "buchanan-county",
+   "name": "Buchanan County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.691
+   }
+  },
+  {
+   "id": "51029",
+   "slug": "buckingham-county",
+   "name": "Buckingham County",
+   "value": 70.663,
+   "context": {
+    "largest_utility": "Central Virginia Electric Cooperative",
+    "cooperative_share_pct": 70.663,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 29.337,
+    "largest_utility_share_pct": 69.797,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51530",
+   "slug": "buena-vista-city",
+   "name": "Buena Vista City",
+   "value": 0.29,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0.29,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 99.71,
+    "largest_utility_share_pct": 99.71,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51031",
+   "slug": "campbell-county",
+   "name": "Campbell County",
+   "value": 52.337,
+   "context": {
+    "largest_utility": "Southside Electric Cooperative",
+    "cooperative_share_pct": 52.337,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 47.663,
+    "largest_utility_share_pct": 52.147,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51033",
+   "slug": "caroline-county",
+   "name": "Caroline County",
+   "value": 97.929,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 97.929,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 2.071,
+    "largest_utility_share_pct": 97.922,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51035",
+   "slug": "carroll-county",
+   "name": "Carroll County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.966
+   }
+  },
+  {
+   "id": "51036",
+   "slug": "charles-city-county",
+   "name": "Charles City County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 95.333
+   }
+  },
+  {
+   "id": "51037",
+   "slug": "charlotte-county",
+   "name": "Charlotte County",
+   "value": 75.484,
+   "context": {
+    "largest_utility": "Southside Electric Cooperative",
+    "cooperative_share_pct": 75.484,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 24.516,
+    "largest_utility_share_pct": 59.329,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51540",
+   "slug": "charlottesville-city",
+   "name": "Charlottesville City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51550",
+   "slug": "chesapeake-city",
+   "name": "Chesapeake City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.747
+   }
+  },
+  {
+   "id": "51041",
+   "slug": "chesterfield-county",
+   "name": "Chesterfield County",
+   "value": 9.493,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 9.493,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 90.507,
+    "largest_utility_share_pct": 90.507,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51043",
+   "slug": "clarke-county",
+   "name": "Clarke County",
+   "value": 95.348,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 95.348,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 4.652,
+    "largest_utility_share_pct": 92.374,
+    "covered_area_pct": 99.983
+   }
+  },
+  {
+   "id": "51570",
+   "slug": "colonial-heights-city",
+   "name": "Colonial Heights City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51580",
+   "slug": "covington-city",
+   "name": "Covington City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51045",
+   "slug": "craig-county",
+   "name": "Craig County",
+   "value": 90.62,
+   "context": {
+    "largest_utility": "Craig-Botetourt Electric Cooperative",
+    "cooperative_share_pct": 90.62,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 9.38,
+    "largest_utility_share_pct": 90.62,
+    "covered_area_pct": 99.948
+   }
+  },
+  {
+   "id": "51047",
+   "slug": "culpeper-county",
+   "name": "Culpeper County",
+   "value": 82.365,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 80.592,
+    "municipal_share_pct": 1.772,
+    "investor_share_pct": 17.645,
+    "largest_utility_share_pct": 80.579,
+    "covered_area_pct": 99.987
+   }
+  },
+  {
+   "id": "51049",
+   "slug": "cumberland-county",
+   "name": "Cumberland County",
+   "value": 61.278,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 61.278,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 38.722,
+    "largest_utility_share_pct": 38.722,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51590",
+   "slug": "danville-city",
+   "name": "Danville City",
+   "value": 98.308,
+   "context": {
+    "largest_utility": "Danville Utilities",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 98.308,
+    "investor_share_pct": 1.693,
+    "largest_utility_share_pct": 98.308,
+    "covered_area_pct": 99.779
+   }
+  },
+  {
+   "id": "51051",
+   "slug": "dickenson-county",
+   "name": "Dickenson County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 98.15,
+    "covered_area_pct": 99.944
+   }
+  },
+  {
+   "id": "51053",
+   "slug": "dinwiddie-county",
+   "name": "Dinwiddie County",
+   "value": 76.777,
+   "context": {
+    "largest_utility": "Southside Electric Cooperative",
+    "cooperative_share_pct": 76.777,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 23.223,
+    "largest_utility_share_pct": 71.301,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51595",
+   "slug": "emporia-city",
+   "name": "Emporia City",
+   "value": 43.733,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 43.733,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 56.267,
+    "largest_utility_share_pct": 56.267,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51057",
+   "slug": "essex-county",
+   "name": "Essex County",
+   "value": 83.136,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 83.137,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 16.864,
+    "largest_utility_share_pct": 83.065,
+    "covered_area_pct": 99.886
+   }
+  },
+  {
+   "id": "51600",
+   "slug": "fairfax-city",
+   "name": "Fairfax City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51059",
+   "slug": "fairfax-county",
+   "name": "Fairfax County",
+   "value": 13.498,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 13.498,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 86.502,
+    "largest_utility_share_pct": 86.502,
+    "covered_area_pct": 99.938
+   }
+  },
+  {
+   "id": "51610",
+   "slug": "falls-church-city",
+   "name": "Falls Church City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51061",
+   "slug": "fauquier-county",
+   "name": "Fauquier County",
+   "value": 44.797,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 44.797,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 55.203,
+    "largest_utility_share_pct": 55.203,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51063",
+   "slug": "floyd-county",
+   "name": "Floyd County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51065",
+   "slug": "fluvanna-county",
+   "name": "Fluvanna County",
+   "value": 75.891,
+   "context": {
+    "largest_utility": "Central Virginia Electric Cooperative",
+    "cooperative_share_pct": 75.891,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 24.109,
+    "largest_utility_share_pct": 75.891,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51620",
+   "slug": "franklin-city",
+   "name": "Franklin City",
+   "value": 98.802,
+   "context": {
+    "largest_utility": "City of Franklin Electric",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 98.802,
+    "investor_share_pct": 1.198,
+    "largest_utility_share_pct": 98.802,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51067",
+   "slug": "franklin-county",
+   "name": "Franklin County",
+   "value": 0.016,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0.016,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 99.984,
+    "largest_utility_share_pct": 99.984,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51069",
+   "slug": "frederick-county",
+   "name": "Frederick County",
+   "value": 100,
+   "context": {
+    "largest_utility": "Shenandoah Valley Electric Cooperative",
+    "cooperative_share_pct": 100,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 0,
+    "largest_utility_share_pct": 77.316,
+    "covered_area_pct": 99.846
+   }
+  },
+  {
+   "id": "51630",
+   "slug": "fredericksburg-city",
+   "name": "Fredericksburg City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51640",
+   "slug": "galax-city",
+   "name": "Galax City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51071",
+   "slug": "giles-county",
+   "name": "Giles County",
+   "value": 1.225,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 1.225,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 98.775,
+    "largest_utility_share_pct": 98.775,
+    "covered_area_pct": 99.854
+   }
+  },
+  {
+   "id": "51073",
+   "slug": "gloucester-county",
+   "name": "Gloucester County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 89.301
+   }
+  },
+  {
+   "id": "51075",
+   "slug": "goochland-county",
+   "name": "Goochland County",
+   "value": 16.077,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 16.077,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 83.923,
+    "largest_utility_share_pct": 83.923,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51077",
+   "slug": "grayson-county",
+   "name": "Grayson County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.794
+   }
+  },
+  {
+   "id": "51079",
+   "slug": "greene-county",
+   "name": "Greene County",
+   "value": 99.87,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 99.87,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 0.13,
+    "largest_utility_share_pct": 97.977,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51081",
+   "slug": "greensville-county",
+   "name": "Greensville County",
+   "value": 63.307,
+   "context": {
+    "largest_utility": "Mecklenburg Electric Cooperative",
+    "cooperative_share_pct": 63.307,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 36.693,
+    "largest_utility_share_pct": 63.279,
+    "covered_area_pct": 99.992
+   }
+  },
+  {
+   "id": "51083",
+   "slug": "halifax-county",
+   "name": "Halifax County",
+   "value": 49.6,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 44.043,
+    "municipal_share_pct": 5.557,
+    "investor_share_pct": 50.401,
+    "largest_utility_share_pct": 50.401,
+    "covered_area_pct": 99.981
+   }
+  },
+  {
+   "id": "51650",
+   "slug": "hampton-city",
+   "name": "Hampton City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 89.944
+   }
+  },
+  {
+   "id": "51085",
+   "slug": "hanover-county",
+   "name": "Hanover County",
+   "value": 48.431,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 48.431,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 51.569,
+    "largest_utility_share_pct": 51.569,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51660",
+   "slug": "harrisonburg-city",
+   "name": "Harrisonburg City",
+   "value": 99.316,
+   "context": {
+    "largest_utility": "Harrisonburg Electric Commission",
+    "cooperative_share_pct": 0.335,
+    "municipal_share_pct": 98.981,
+    "investor_share_pct": 0.684,
+    "largest_utility_share_pct": 98.981,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51087",
+   "slug": "henrico-county",
+   "name": "Henrico County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51089",
+   "slug": "henry-county",
+   "name": "Henry County",
+   "value": 4.453,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 4.453,
+    "investor_share_pct": 95.548,
+    "largest_utility_share_pct": 95.548,
+    "covered_area_pct": 99.955
+   }
+  },
+  {
+   "id": "51091",
+   "slug": "highland-county",
+   "name": "Highland County",
+   "value": 100,
+   "context": {
+    "largest_utility": "BARC Electric Cooperative",
+    "cooperative_share_pct": 100,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 0,
+    "largest_utility_share_pct": 54.689,
+    "covered_area_pct": 99.846
+   }
+  },
+  {
+   "id": "51670",
+   "slug": "hopewell-city",
+   "name": "Hopewell City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51093",
+   "slug": "isle-of-wight-county",
+   "name": "Isle of Wight County",
+   "value": 61.016,
+   "context": {
+    "largest_utility": "Community Electric Cooperative",
+    "cooperative_share_pct": 58.786,
+    "municipal_share_pct": 2.229,
+    "investor_share_pct": 38.985,
+    "largest_utility_share_pct": 58.301,
+    "covered_area_pct": 99.224
+   }
+  },
+  {
+   "id": "51095",
+   "slug": "james-city-county",
+   "name": "James City County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 95.638
+   }
+  },
+  {
+   "id": "51097",
+   "slug": "king-and-queen-county",
+   "name": "King and Queen County",
+   "value": 56.237,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 56.237,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 43.763,
+    "largest_utility_share_pct": 56.237,
+    "covered_area_pct": 98.314
+   }
+  },
+  {
+   "id": "51099",
+   "slug": "king-george-county",
+   "name": "King George County",
+   "value": 25.047,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 25.047,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 74.953,
+    "largest_utility_share_pct": 74.953,
+    "covered_area_pct": 99.281
+   }
+  },
+  {
+   "id": "51101",
+   "slug": "king-william-county",
+   "name": "King William County",
+   "value": 61.407,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 61.408,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 38.593,
+    "largest_utility_share_pct": 61.408,
+    "covered_area_pct": 99.916
+   }
+  },
+  {
+   "id": "51103",
+   "slug": "lancaster-county",
+   "name": "Lancaster County",
+   "value": 43.876,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 43.876,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 56.124,
+    "largest_utility_share_pct": 56.124,
+    "covered_area_pct": 94.322
+   }
+  },
+  {
+   "id": "51105",
+   "slug": "lee-county",
+   "name": "Lee County",
+   "value": 71.424,
+   "context": {
+    "largest_utility": "Powell Valley Electric Cooperative",
+    "cooperative_share_pct": 71.425,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 28.575,
+    "largest_utility_share_pct": 71.425,
+    "covered_area_pct": 99.751
+   }
+  },
+  {
+   "id": "51678",
+   "slug": "lexington-city",
+   "name": "Lexington City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51107",
+   "slug": "loudoun-county",
+   "name": "Loudoun County",
+   "value": 37.561,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 37.562,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 62.439,
+    "largest_utility_share_pct": 62.439,
+    "covered_area_pct": 99.889
+   }
+  },
+  {
+   "id": "51109",
+   "slug": "louisa-county",
+   "name": "Louisa County",
+   "value": 82.079,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 82.079,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 17.921,
+    "largest_utility_share_pct": 66.113,
+    "covered_area_pct": 99.999
+   }
+  },
+  {
+   "id": "51111",
+   "slug": "lunenburg-county",
+   "name": "Lunenburg County",
+   "value": 88.319,
+   "context": {
+    "largest_utility": "Southside Electric Cooperative",
+    "cooperative_share_pct": 88.32,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 11.681,
+    "largest_utility_share_pct": 77.901,
+    "covered_area_pct": 99.999
+   }
+  },
+  {
+   "id": "51680",
+   "slug": "lynchburg-city",
+   "name": "Lynchburg City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51113",
+   "slug": "madison-county",
+   "name": "Madison County",
+   "value": 97.971,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 97.971,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 2.029,
+    "largest_utility_share_pct": 97.913,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51683",
+   "slug": "manassas-city",
+   "name": "Manassas City",
+   "value": 80.186,
+   "context": {
+    "largest_utility": "City of Manassas Electric",
+    "cooperative_share_pct": 0.995,
+    "municipal_share_pct": 79.192,
+    "investor_share_pct": 19.814,
+    "largest_utility_share_pct": 79.192,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51685",
+   "slug": "manassas-park-city",
+   "name": "Manassas Park City",
+   "value": 100,
+   "context": {
+    "largest_utility": "Northern Virginia Electric Cooperative",
+    "cooperative_share_pct": 98.017,
+    "municipal_share_pct": 1.983,
+    "investor_share_pct": 0,
+    "largest_utility_share_pct": 98.017,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51690",
+   "slug": "martinsville-city",
+   "name": "Martinsville City",
+   "value": 98.682,
+   "context": {
+    "largest_utility": "City of Martinsville Electric",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 98.682,
+    "investor_share_pct": 1.318,
+    "largest_utility_share_pct": 98.682,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51115",
+   "slug": "mathews-county",
+   "name": "Mathews County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 89.593
+   }
+  },
+  {
+   "id": "51117",
+   "slug": "mecklenburg-county",
+   "name": "Mecklenburg County",
+   "value": 65.506,
+   "context": {
+    "largest_utility": "Mecklenburg Electric Cooperative",
+    "cooperative_share_pct": 65.506,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 34.495,
+    "largest_utility_share_pct": 63.362,
+    "covered_area_pct": 99.931
+   }
+  },
+  {
+   "id": "51119",
+   "slug": "middlesex-county",
+   "name": "Middlesex County",
+   "value": 0.112,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0.113,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 99.888,
+    "largest_utility_share_pct": 99.888,
+    "covered_area_pct": 95.751
+   }
+  },
+  {
+   "id": "51121",
+   "slug": "montgomery-county",
+   "name": "Montgomery County",
+   "value": 9.067,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 9.054,
+    "municipal_share_pct": 0.013,
+    "investor_share_pct": 89.447,
+    "largest_utility_share_pct": 89.447,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51125",
+   "slug": "nelson-county",
+   "name": "Nelson County",
+   "value": 74.076,
+   "context": {
+    "largest_utility": "Central Virginia Electric Cooperative",
+    "cooperative_share_pct": 74.076,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 25.925,
+    "largest_utility_share_pct": 73.526,
+    "covered_area_pct": 99.999
+   }
+  },
+  {
+   "id": "51127",
+   "slug": "new-kent-county",
+   "name": "New Kent County",
+   "value": 0.079,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0.079,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 99.921,
+    "largest_utility_share_pct": 99.921,
+    "covered_area_pct": 98.284
+   }
+  },
+  {
+   "id": "51700",
+   "slug": "newport-news-city",
+   "name": "Newport News City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.356
+   }
+  },
+  {
+   "id": "51710",
+   "slug": "norfolk-city",
+   "name": "Norfolk City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 93.172
+   }
+  },
+  {
+   "id": "51131",
+   "slug": "northampton-county",
+   "name": "Northampton County",
+   "value": 100,
+   "context": {
+    "largest_utility": "A&N Electric Cooperative",
+    "cooperative_share_pct": 100,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 0,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 47.609
+   }
+  },
+  {
+   "id": "51133",
+   "slug": "northumberland-county",
+   "name": "Northumberland County",
+   "value": 56.382,
+   "context": {
+    "largest_utility": "Northern Neck Electric Cooperative",
+    "cooperative_share_pct": 56.382,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 43.618,
+    "largest_utility_share_pct": 56.382,
+    "covered_area_pct": 98.501
+   }
+  },
+  {
+   "id": "51720",
+   "slug": "norton-city",
+   "name": "Norton City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Old Dominion Power (Kentucky Utilities)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51135",
+   "slug": "nottoway-county",
+   "name": "Nottoway County",
+   "value": 87.922,
+   "context": {
+    "largest_utility": "Southside Electric Cooperative",
+    "cooperative_share_pct": 86.432,
+    "municipal_share_pct": 1.49,
+    "investor_share_pct": 12.078,
+    "largest_utility_share_pct": 86.432,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51137",
+   "slug": "orange-county",
+   "name": "Orange County",
+   "value": 71.639,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 71.639,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 28.361,
+    "largest_utility_share_pct": 69.82,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51139",
+   "slug": "page-county",
+   "name": "Page County",
+   "value": 98.607,
+   "context": {
+    "largest_utility": "Shenandoah Valley Electric Cooperative",
+    "cooperative_share_pct": 98.607,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 1.393,
+    "largest_utility_share_pct": 97.757,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51141",
+   "slug": "patrick-county",
+   "name": "Patrick County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 99.959
+   }
+  },
+  {
+   "id": "51730",
+   "slug": "petersburg-city",
+   "name": "Petersburg City",
+   "value": 3.929,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 3.929,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 96.071,
+    "largest_utility_share_pct": 96.071,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51143",
+   "slug": "pittsylvania-county",
+   "name": "Pittsylvania County",
+   "value": 79.227,
+   "context": {
+    "largest_utility": "Mecklenburg Electric Cooperative",
+    "cooperative_share_pct": 46.006,
+    "municipal_share_pct": 33.222,
+    "investor_share_pct": 20.772,
+    "largest_utility_share_pct": 38.378,
+    "covered_area_pct": 99.998
+   }
+  },
+  {
+   "id": "51735",
+   "slug": "poquoson-city",
+   "name": "Poquoson City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 76.641
+   }
+  },
+  {
+   "id": "51740",
+   "slug": "portsmouth-city",
+   "name": "Portsmouth City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 92.589
+   }
+  },
+  {
+   "id": "51145",
+   "slug": "powhatan-county",
+   "name": "Powhatan County",
+   "value": 63.145,
+   "context": {
+    "largest_utility": "Southside Electric Cooperative",
+    "cooperative_share_pct": 63.145,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 36.867,
+    "largest_utility_share_pct": 63.144,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51147",
+   "slug": "prince-edward-county",
+   "name": "Prince Edward County",
+   "value": 65.274,
+   "context": {
+    "largest_utility": "Southside Electric Cooperative",
+    "cooperative_share_pct": 65.274,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 34.726,
+    "largest_utility_share_pct": 62.588,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51149",
+   "slug": "prince-george-county",
+   "name": "Prince George County",
+   "value": 56.341,
+   "context": {
+    "largest_utility": "Prince George Electric Cooperative",
+    "cooperative_share_pct": 56.34,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 43.66,
+    "largest_utility_share_pct": 55.951,
+    "covered_area_pct": 95.783
+   }
+  },
+  {
+   "id": "51153",
+   "slug": "prince-william-county",
+   "name": "Prince William County",
+   "value": 66.619,
+   "context": {
+    "largest_utility": "Northern Virginia Electric Cooperative",
+    "cooperative_share_pct": 66.531,
+    "municipal_share_pct": 0.088,
+    "investor_share_pct": 33.381,
+    "largest_utility_share_pct": 66.531,
+    "covered_area_pct": 99.965
+   }
+  },
+  {
+   "id": "51155",
+   "slug": "pulaski-county",
+   "name": "Pulaski County",
+   "value": 0.223,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0.223,
+    "investor_share_pct": 99.777,
+    "largest_utility_share_pct": 99.777,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51750",
+   "slug": "radford-city",
+   "name": "Radford City",
+   "value": 61.591,
+   "context": {
+    "largest_utility": "City of Radford Electric",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 61.591,
+    "investor_share_pct": 38.409,
+    "largest_utility_share_pct": 61.591,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51157",
+   "slug": "rappahannock-county",
+   "name": "Rappahannock County",
+   "value": 99.992,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 99.992,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 0.008,
+    "largest_utility_share_pct": 99.942,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51760",
+   "slug": "richmond-city",
+   "name": "Richmond City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51159",
+   "slug": "richmond-county",
+   "name": "Richmond County",
+   "value": 74.032,
+   "context": {
+    "largest_utility": "Northern Neck Electric Cooperative",
+    "cooperative_share_pct": 74.032,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 25.971,
+    "largest_utility_share_pct": 74.024,
+    "covered_area_pct": 99.869
+   }
+  },
+  {
+   "id": "51770",
+   "slug": "roanoke-city",
+   "name": "Roanoke City",
+   "value": 0.109,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0.109,
+    "investor_share_pct": 99.891,
+    "largest_utility_share_pct": 99.891,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51161",
+   "slug": "roanoke-county",
+   "name": "Roanoke County",
+   "value": 18.339,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 18.286,
+    "municipal_share_pct": 0.053,
+    "investor_share_pct": 81.661,
+    "largest_utility_share_pct": 81.661,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51163",
+   "slug": "rockbridge-county",
+   "name": "Rockbridge County",
+   "value": 71.84,
+   "context": {
+    "largest_utility": "BARC Electric Cooperative",
+    "cooperative_share_pct": 71.832,
+    "municipal_share_pct": 0.008,
+    "investor_share_pct": 28.16,
+    "largest_utility_share_pct": 70.549,
+    "covered_area_pct": 99.999
+   }
+  },
+  {
+   "id": "51165",
+   "slug": "rockingham-county",
+   "name": "Rockingham County",
+   "value": 61.739,
+   "context": {
+    "largest_utility": "Shenandoah Valley Electric Cooperative",
+    "cooperative_share_pct": 61.542,
+    "municipal_share_pct": 0.197,
+    "investor_share_pct": 38.261,
+    "largest_utility_share_pct": 61.464,
+    "covered_area_pct": 99.945
+   }
+  },
+  {
+   "id": "51167",
+   "slug": "russell-county",
+   "name": "Russell County",
+   "value": 0.013,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0.013,
+    "investor_share_pct": 99.987,
+    "largest_utility_share_pct": 95.986,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51775",
+   "slug": "salem-city",
+   "name": "Salem City",
+   "value": 97.381,
+   "context": {
+    "largest_utility": "City of Salem Electric",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 97.381,
+    "investor_share_pct": 2.619,
+    "largest_utility_share_pct": 97.381,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51169",
+   "slug": "scott-county",
+   "name": "Scott County",
+   "value": 16.086,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 12.977,
+    "municipal_share_pct": 3.109,
+    "investor_share_pct": 83.914,
+    "largest_utility_share_pct": 83.768,
+    "covered_area_pct": 99.995
+   }
+  },
+  {
+   "id": "51171",
+   "slug": "shenandoah-county",
+   "name": "Shenandoah County",
+   "value": 70.495,
+   "context": {
+    "largest_utility": "Shenandoah Valley Electric Cooperative",
+    "cooperative_share_pct": 70.495,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 29.505,
+    "largest_utility_share_pct": 70.446,
+    "covered_area_pct": 99.917
+   }
+  },
+  {
+   "id": "51173",
+   "slug": "smyth-county",
+   "name": "Smyth County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51175",
+   "slug": "southampton-county",
+   "name": "Southampton County",
+   "value": 62.969,
+   "context": {
+    "largest_utility": "Community Electric Cooperative",
+    "cooperative_share_pct": 59.381,
+    "municipal_share_pct": 3.587,
+    "investor_share_pct": 37.035,
+    "largest_utility_share_pct": 51.678,
+    "covered_area_pct": 99.944
+   }
+  },
+  {
+   "id": "51177",
+   "slug": "spotsylvania-county",
+   "name": "Spotsylvania County",
+   "value": 81.105,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 81.106,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 18.895,
+    "largest_utility_share_pct": 81.098,
+    "covered_area_pct": 99.998
+   }
+  },
+  {
+   "id": "51179",
+   "slug": "stafford-county",
+   "name": "Stafford County",
+   "value": 36.835,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 36.834,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 63.166,
+    "largest_utility_share_pct": 63.166,
+    "covered_area_pct": 99.986
+   }
+  },
+  {
+   "id": "51790",
+   "slug": "staunton-city",
+   "name": "Staunton City",
+   "value": 11.147,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 11.147,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 88.853,
+    "largest_utility_share_pct": 88.853,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51800",
+   "slug": "suffolk-city",
+   "name": "Suffolk City",
+   "value": 41.637,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 41.618,
+    "municipal_share_pct": 0.019,
+    "investor_share_pct": 58.363,
+    "largest_utility_share_pct": 58.363,
+    "covered_area_pct": 98.773
+   }
+  },
+  {
+   "id": "51181",
+   "slug": "surry-county",
+   "name": "Surry County",
+   "value": 76.158,
+   "context": {
+    "largest_utility": "Prince George Electric Cooperative",
+    "cooperative_share_pct": 76.158,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 23.841,
+    "largest_utility_share_pct": 75.995,
+    "covered_area_pct": 99.302
+   }
+  },
+  {
+   "id": "51183",
+   "slug": "sussex-county",
+   "name": "Sussex County",
+   "value": 49.074,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 48.806,
+    "municipal_share_pct": 0.268,
+    "investor_share_pct": 50.926,
+    "largest_utility_share_pct": 50.926,
+    "covered_area_pct": 99.998
+   }
+  },
+  {
+   "id": "51185",
+   "slug": "tazewell-county",
+   "name": "Tazewell County",
+   "value": 0.489,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0.489,
+    "investor_share_pct": 99.515,
+    "largest_utility_share_pct": 99.515,
+    "covered_area_pct": 99.92
+   }
+  },
+  {
+   "id": "51810",
+   "slug": "virginia-beach-city",
+   "name": "Virginia Beach City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 84.016
+   }
+  },
+  {
+   "id": "51187",
+   "slug": "warren-county",
+   "name": "Warren County",
+   "value": 99.981,
+   "context": {
+    "largest_utility": "Rappahannock Electric Cooperative",
+    "cooperative_share_pct": 95.18,
+    "municipal_share_pct": 4.801,
+    "investor_share_pct": 0.019,
+    "largest_utility_share_pct": 81.011,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51191",
+   "slug": "washington-county",
+   "name": "Washington County",
+   "value": 15.925,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 15.925,
+    "investor_share_pct": 84.075,
+    "largest_utility_share_pct": 84.075,
+    "covered_area_pct": 99.993
+   }
+  },
+  {
+   "id": "51820",
+   "slug": "waynesboro-city",
+   "name": "Waynesboro City",
+   "value": 0.033,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0.033,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 99.967,
+    "largest_utility_share_pct": 99.967,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51193",
+   "slug": "westmoreland-county",
+   "name": "Westmoreland County",
+   "value": 50.009,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 50.009,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 49.995,
+    "largest_utility_share_pct": 49.995,
+    "covered_area_pct": 97.215
+   }
+  },
+  {
+   "id": "51830",
+   "slug": "williamsburg-city",
+   "name": "Williamsburg City",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51840",
+   "slug": "winchester-city",
+   "name": "Winchester City",
+   "value": 100,
+   "context": {
+    "largest_utility": "Shenandoah Valley Electric Cooperative",
+    "cooperative_share_pct": 100,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 0,
+    "largest_utility_share_pct": 99.863,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51195",
+   "slug": "wise-county",
+   "name": "Wise County",
+   "value": 0.165,
+   "context": {
+    "largest_utility": "Old Dominion Power (Kentucky Utilities)",
+    "cooperative_share_pct": 0.165,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 99.835,
+    "largest_utility_share_pct": 69.082,
+    "covered_area_pct": 99.851
+   }
+  },
+  {
+   "id": "51197",
+   "slug": "wythe-county",
+   "name": "Wythe County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Appalachian Power",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 100
+   }
+  },
+  {
+   "id": "51199",
+   "slug": "york-county",
+   "name": "York County",
+   "value": 0,
+   "context": {
+    "largest_utility": "Dominion Energy Virginia (VEPCO)",
+    "cooperative_share_pct": 0,
+    "municipal_share_pct": 0,
+    "investor_share_pct": 100,
+    "largest_utility_share_pct": 100,
+    "covered_area_pct": 86.521
+   }
+  }
+ ],
+ "noData": []
+}

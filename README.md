@@ -15,7 +15,8 @@ States and **Drill into Virginia** zooms further, into all 133
 Virginia localities colored by combined sales tax rate, required
 income, average weekly wage, share of locations with a
 residential terrestrial 100/20 Mbps broadband offer, or top wired
-provider reach. Zoom back out and the map rolls
+provider reach, or cooperative and municipal
+electric territory share. Zoom back out and the map rolls
 itself back into a globe.
 
 ![planisphere idle globe, dark theme](screenshots/desktop-dark.png)
@@ -43,6 +44,10 @@ itself back into a globe.
 | Virginia top provider (`?region=virginia&locality=spotsylvania-county&rdata=dominant-provider`) | Virginia top provider on mobile (`?region=virginia&rdata=dominant-provider`) |
 | --- | --- |
 | ![Virginia localities colored by top wired provider reach, Spotsylvania County detail card](screenshots/desktop-region-provider-dark.png) | ![Virginia localities colored by top wired provider reach on mobile](screenshots/mobile-region-provider-dark.png) |
+
+| Virginia electric territory (`?region=virginia&locality=spotsylvania-county&rdata=electric-territory`) | Virginia electric territory on mobile (`?region=virginia&rdata=electric-territory`) |
+| --- | --- |
+| ![Virginia localities colored by cooperative and municipal electric territory share, Spotsylvania County detail card](screenshots/desktop-region-territory-dark.png) | ![Virginia localities colored by cooperative and municipal electric territory share on mobile](screenshots/mobile-region-territory-dark.png) |
 
 ## What it does
 
@@ -75,14 +80,16 @@ itself back into a globe.
   and **Drill into Virginia** — or search "Virginia" — zooms/crossfades
   into an Albers locality choropleth with breadcrumb
   (World › United States of America › Virginia), pan/zoom, click-to-home
-  localities, and five switchable metrics: combined sales tax rate
+  localities, and six switchable metrics: combined sales tax rate
   (Virginia Tax, 2026), required income for 1 adult and 0 children
   (EPI Family Budget Calculator 2026, CC BY-NC-SA 4.0), average
   weekly wage at place of work (BLS QCEW, 2025), and share of
   locations with a residential terrestrial 100/20 Mbps broadband
   offer (FCC Broadband Data Collection, June 30, 2026, satellite
   excluded), and owner-grouped top wired provider reach among wired
-  100/20 locations (same FCC vintage; reach, not subscribers) —
+  100/20 locations (same FCC vintage; reach, not subscribers), and
+  cooperative plus municipal electric territory share (Virginia
+  Department of Energy 2022; territory, not pole ownership) —
   each 133/133 localities, each detail card linking
   out to its companion map or post.
   Esc, the breadcrumb, **Back to world**, or zooming out returns to
@@ -245,6 +252,7 @@ creeping back into components).
 | Average weekly wage, place of work (2025) | BLS QCEW via virginia-opportunities-map | 133/133 | Public domain (BLS) |
 | Locations with a residential terrestrial 100/20 Mbps offer (2026) | FCC Broadband Data Collection via CORI mirror | 133/133 | Public (FCC BDC) |
 | Top wired provider reach (2026) | FCC Broadband Data Collection via CORI mirror | 133/133 | Public (FCC BDC) |
+| Cooperative and municipal electric territory (2022) | Virginia Department of Energy; ownership via SCC list and EIA Form 861 2025 | 133/133 | Virginia Energy terms (attribution) |
 
 Locality boundaries are Census cartographic boundary files (public
 domain) in a Virginia-tuned Albers projection (parallels 37.0/39.5,
@@ -261,7 +269,13 @@ an address-level guarantee). Top provider reach divides the largest
 owner-grouped wired provider's reported 100/20 locations by all
 wired 100/20 locations; it is reach, not subscribers or exclusivity,
 and the card names the dominant provider (Cox labeled "Cox (now
-Spectrum)" for the pre-merger June 2026 vintage). The EPI-derived make-it data is
+Spectrum)" for the pre-merger June 2026 vintage). Electric
+territory is the cooperative plus municipal share of mapped service
+territory area inside each locality (Virginia Department of Energy
+2022 generalized polygons, 98.686 percent statewide coverage,
+ownership classified from the SCC list and EIA Form 861 2025); it is
+not pole ownership, pole count, customers, or attachable plant, and
+the card splits cooperative, municipal, and investor-owned shares. The EPI-derived make-it data is
 **CC BY-NC-SA 4.0** — attributed in-app, kept in its own labeled
 files, never relicensed under MIT; this site is non-commercial (no
 ads, paywall, or sponsor solicitation). Source extracts live in
@@ -280,13 +294,13 @@ data directory plus a descriptor — [`docs/region-packs.md`](docs/region-packs.
 
 ## Bundle
 
-Measured v0.3.6 production build, enforced by
+Measured v0.3.7 production build, enforced by
 `scripts/check-bundle.mjs` in CI (budgets are measured + headroom;
 raising one is a deliberate change):
 
 | Payload | Gzip | Budget |
 | --- | ---: | ---: |
-| Initial JS + CSS | 106,822 B | 115 KB |
+| Initial JS + CSS | 107,620 B | 115 KB |
 | `countries-110m.json` (first load) | 38,423 B | 48 KB |
 | `population-density.json` (first load) | 7,267 B | 10 KB |
 | `gdp-per-capita.json` (lazy, on switch) | 7,069 B | 10 KB |
@@ -297,6 +311,7 @@ raising one is a deliberate change):
 | `virginia-wages.json` (lazy) | 4,613 B | 10 KB |
 | `virginia-broadband.json` (lazy) | 5,812 B | 10 KB |
 | `virginia-dominant-provider.json` (lazy) | 6,100 B | 10 KB |
+| `virginia-electric-territory.json` (lazy) | 5,733 B | 10 KB |
 | `virginia-interstates.json` (lazy, on drill-in) | 19,421 B | 32 KB |
 | `virginia-context.json` (lazy, on drill-in) | 40,815 B | 48 KB |
 
@@ -357,7 +372,7 @@ Settings → Pages → Source must be **GitHub Actions**.
 
 ## Tests
 
-155 Vitest unit tests cover the pure parts: stage state machine
+159 Vitest unit tests cover the pure parts: stage state machine
 (including region enter/exit),
 projection interpolation endpoints (t=0 exactly orthographic, t=1
 exactly Equal Earth, invert round-trips), versor/quaternion math

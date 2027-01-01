@@ -96,6 +96,12 @@ a descriptor entry, not engine surgery.
 - Wages: BLS QCEW average weekly wage, 2025 annual average, place of
   work, via virginia-opportunities-map. Public domain, citation
   requested.
+- Electric territory (v0.3.7): cooperative plus municipal share of
+  mapped electric service territory area, Virginia Department of
+  Energy 2022 generalized polygons (98.686 percent statewide
+  coverage), ownership from the SCC list and EIA Form 861 2025.
+  Thresholds [10, 50, 75, 90], counts 52/20/25/15/21. Territory is
+  not pole ownership; largest utility is a text context field.
 - Dominant provider (v0.3.6): owner-grouped top wired provider
   reach, share of locations with a wired residential 100/20 Mbps
   offer, same FCC BDC June 30, 2026 CORI-mirror vintage. Thresholds

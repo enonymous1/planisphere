@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.7 — 2026-12-31
+
+- **Virginia electric-territory layer.** Sixth Virginia metric:
+  cooperative plus municipal share of mapped electric service
+  territory area (Virginia Department of Energy 2022 territories,
+  ownership classified from the Virginia SCC list and EIA Form 861
+  2025), 133/133 localities, thresholds [10, 50, 75, 90] with bin
+  counts 52/20/25/15/21 and median 43.88 percent. Card context:
+  largest utility name, cooperative/municipal/investor-owned split,
+  largest utility share, and covered-area share. Service territory
+  is not pole ownership, and the copy carries the three
+  pole-attachment regimes (FCC, Va. Code 56-466.1, neither). Deep
+  link `?region=virginia&rdata=electric-territory`. Picker labels
+  shortened so six metrics fit the header.
+
 ## v0.3.6 — 2026-12-31
 
 - **Virginia dominant-provider layer.** Fifth Virginia metric:

@@ -52,7 +52,7 @@ not shipped) to map World Bank ISO3 codes to ISO 3166-1 numeric ids.
 `data/regions/virginia/` holds the committed source extracts and
 `public/data/regions/virginia-*.json` the lazy runtime files built by
 `scripts/build-region-packs.mjs` (see `docs/region-packs.md`). All
-five metrics cover 133/133 localities with no no-data rows.
+six metrics cover 133/133 localities with no no-data rows.
 
 - **Boundaries** (`geometry.geojson`): U.S. Census Bureau Cartographic
   Boundary Files 2025 (`cb_2025_us_county_500k`), via the companion
@@ -110,6 +110,23 @@ five metrics cover 133/133 localities with no no-data rows.
   or exclusivity. County aggregates only, no Fabric location data.
   FCC BDC data is offered free with no copyright restriction;
   attribution requested. <https://broadbandmap.fcc.gov/about>
+
+- **Cooperative and municipal electric territory**
+  (`electric-territory.csv`): derived per-locality area shares from
+  Virginia Department of Energy, Utility Service Territories in
+  Virginia 2022 polygons (generalized estimation; statewide union
+  coverage 98.686 percent), intersected with Census locality
+  boundaries and area-weighted over covered territory inside each
+  locality. Raw polygons are not redistributed. Ownership type was
+  hand-coded from the Virginia SCC utility list and EIA Form 861
+  2025 (EIA material public domain). Context: largest utility name,
+  cooperative/municipal/investor-owned shares of covered territory,
+  largest utility share, and covered-area share. Service territory
+  is not pole ownership, pole count, customers, or attachable
+  plant. Virginia Department of Energy terms require source
+  attribution and a description of modifications (this paragraph),
+  with no implied approval.
+  <https://services1.arcgis.com/svR4Fvpv5xPThQN4/arcgis/rest/services/Utility_Service_Territories_in_Virginia_2022/FeatureServer/0>
 
 - **Surrounding-state context** (`context.geojson` →
   `public/data/regions/virginia-context.json`): U.S. Census Bureau

@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T04:04:35.972Z",
-  "commit": "9afacb851afb3dd17495bd29c4f8999a26a56e7a",
+  "generated": "2027-01-01T04:06:46.371Z",
+  "commit": "33fe11c7af1dcd01944628191dd7ec6c4660d9bb",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
@@ -419,6 +419,84 @@
       "regionZoomFloor": 0.676
     },
     {
+      "file": "screenshots/desktop-region-territory-dark.png",
+      "device": "Desktop Chrome (emulated)",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
+      "theme": "dark",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "electric-territory",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 32
+      },
+      "markerCount": 1,
+      "shieldCount": 4,
+      "contextCount": 15,
+      "contextLabelCount": 0,
+      "regionZoom": 3.537,
+      "regionZoomFloor": 0.527
+    },
+    {
+      "file": "screenshots/desktop-region-territory-light.png",
+      "device": "Desktop Chrome (emulated)",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
+      "theme": "light",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "electric-territory",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 19
+      },
+      "markerCount": 0,
+      "shieldCount": 5,
+      "contextCount": 15,
+      "contextLabelCount": 0,
+      "regionZoom": 4.051,
+      "regionZoomFloor": 0.527
+    },
+    {
+      "file": "screenshots/mobile-region-territory-dark.png",
+      "device": "Pixel 7 (emulated)",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true,
+      "userAgent": "Pixel 7 / Chrome Mobile",
+      "theme": "dark",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "electric-territory",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 6
+      },
+      "markerCount": 2,
+      "shieldCount": 0,
+      "contextCount": 15,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 0.676
+    },
+    {
       "file": "screenshots/desktop-region-context-dark.png",
       "device": "Desktop Chrome (emulated)",
       "width": 1440,
@@ -497,22 +575,30 @@
       "violations": []
     },
     {
+      "label": "desktop-region-territory-dark",
+      "violations": []
+    },
+    {
+      "label": "desktop-region-territory-light",
+      "violations": []
+    },
+    {
       "label": "desktop-region-context-dark",
       "violations": []
     }
   ],
   "transition": {
     "samples": [
-      0.001,
-      0.011,
-      0.036,
-      0.082,
-      0.158,
-      0.27,
-      0.426,
+      0.015,
+      0.043,
+      0.096,
+      0.12,
+      0.234,
+      0.324,
+      0.498,
       1
     ],
-    "intermediateCount": 5,
+    "intermediateCount": 6,
     "monotonic": true
   },
   "checks": {
@@ -712,11 +798,11 @@
       "viewportWidth": 1440
     },
     "picker:desktop-region-dark": {
-      "options": 5,
-      "pickerLeft": 543,
+      "options": 6,
+      "pickerLeft": 630,
       "pickerRight": 1140,
-      "activeLeft": 547,
-      "activeRight": 632,
+      "activeLeft": 634,
+      "activeRight": 719,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -728,7 +814,7 @@
         "bottom": 63
       },
       "picker": {
-        "left": 543,
+        "left": 630,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -761,11 +847,11 @@
       "viewportWidth": 1440
     },
     "picker:desktop-region-light": {
-      "options": 5,
-      "pickerLeft": 543,
+      "options": 6,
+      "pickerLeft": 630,
       "pickerRight": 1140,
-      "activeLeft": 547,
-      "activeRight": 632,
+      "activeLeft": 634,
+      "activeRight": 719,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -777,7 +863,7 @@
         "bottom": 63
       },
       "picker": {
-        "left": 543,
+        "left": 630,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -810,11 +896,11 @@
       "viewportWidth": 1440
     },
     "picker:mobile-region-dark": {
-      "options": 5,
+      "options": 6,
       "pickerLeft": 14,
       "pickerRight": 376,
-      "activeLeft": 126,
-      "activeRight": 238,
+      "activeLeft": 128,
+      "activeRight": 193,
       "viewportWidth": 390,
       "scrollWidth": 390
     },
@@ -854,11 +940,11 @@
       "viewportWidth": 390
     },
     "picker:desktop-region-broadband-dark": {
-      "options": 5,
-      "pickerLeft": 543,
+      "options": 6,
+      "pickerLeft": 630,
       "pickerRight": 1140,
-      "activeLeft": 878,
-      "activeRight": 1025,
+      "activeLeft": 866,
+      "activeRight": 966,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -870,7 +956,7 @@
         "bottom": 79
       },
       "picker": {
-        "left": 543,
+        "left": 630,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -903,11 +989,11 @@
       "viewportWidth": 1440
     },
     "picker:desktop-region-broadband-light": {
-      "options": 5,
-      "pickerLeft": 543,
+      "options": 6,
+      "pickerLeft": 630,
       "pickerRight": 1140,
-      "activeLeft": 878,
-      "activeRight": 1025,
+      "activeLeft": 866,
+      "activeRight": 966,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -919,7 +1005,7 @@
         "bottom": 79
       },
       "picker": {
-        "left": 543,
+        "left": 630,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -952,11 +1038,11 @@
       "viewportWidth": 1440
     },
     "picker:mobile-region-broadband-dark": {
-      "options": 5,
+      "options": 6,
       "pickerLeft": 14,
       "pickerRight": 376,
-      "activeLeft": 81,
-      "activeRight": 212,
+      "activeLeft": 250,
+      "activeRight": 337,
       "viewportWidth": 390,
       "scrollWidth": 390
     },
@@ -996,11 +1082,11 @@
       "viewportWidth": 390
     },
     "picker:desktop-region-provider-dark": {
-      "options": 5,
-      "pickerLeft": 543,
+      "options": 6,
+      "pickerLeft": 630,
       "pickerRight": 1140,
-      "activeLeft": 1027,
-      "activeRight": 1136,
+      "activeLeft": 968,
+      "activeRight": 1050,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -1012,7 +1098,7 @@
         "bottom": 79
       },
       "picker": {
-        "left": 543,
+        "left": 630,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -1045,11 +1131,11 @@
       "viewportWidth": 1440
     },
     "picker:desktop-region-provider-light": {
-      "options": 5,
-      "pickerLeft": 543,
+      "options": 6,
+      "pickerLeft": 630,
       "pickerRight": 1140,
-      "activeLeft": 1027,
-      "activeRight": 1136,
+      "activeLeft": 968,
+      "activeRight": 1050,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -1061,7 +1147,7 @@
         "bottom": 79
       },
       "picker": {
-        "left": 543,
+        "left": 630,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -1094,11 +1180,11 @@
       "viewportWidth": 1440
     },
     "picker:mobile-region-provider-dark": {
-      "options": 5,
+      "options": 6,
       "pickerLeft": 14,
       "pickerRight": 376,
-      "activeLeft": 214,
-      "activeRight": 309,
+      "activeLeft": 123,
+      "activeRight": 193,
       "viewportWidth": 390,
       "scrollWidth": 390
     },
@@ -1137,24 +1223,24 @@
       "overlaps": [],
       "viewportWidth": 390
     },
-    "picker:desktop-region-context-dark": {
-      "options": 5,
-      "pickerLeft": 543,
+    "picker:desktop-region-territory-dark": {
+      "options": 6,
+      "pickerLeft": 630,
       "pickerRight": 1140,
-      "activeLeft": 547,
-      "activeRight": 632,
+      "activeLeft": 1052,
+      "activeRight": 1136,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
-    "header:desktop-region-context-dark": {
+    "header:desktop-region-territory-dark": {
       "sub": {
         "left": 20,
         "right": 460,
         "top": 47,
-        "bottom": 63
+        "bottom": 79
       },
       "picker": {
-        "left": 543,
+        "left": 630,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -1186,6 +1272,2550 @@
       "overlaps": [],
       "viewportWidth": 1440
     },
+    "picker:desktop-region-territory-light": {
+      "options": 6,
+      "pickerLeft": 630,
+      "pickerRight": 1140,
+      "activeLeft": 1052,
+      "activeRight": 1136,
+      "viewportWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "header:desktop-region-territory-light": {
+      "sub": {
+        "left": 20,
+        "right": 460,
+        "top": 47,
+        "bottom": 79
+      },
+      "picker": {
+        "left": 630,
+        "right": 1140,
+        "top": 18,
+        "bottom": 58
+      },
+      "search": {
+        "left": 1150,
+        "right": 1370,
+        "top": 18,
+        "bottom": 58
+      },
+      "theme": {
+        "left": 1380,
+        "right": 1420,
+        "top": 18,
+        "bottom": 58
+      },
+      "crumb": {
+        "left": 20,
+        "right": 338,
+        "top": 88,
+        "bottom": 124
+      },
+      "placeholder": {
+        "text": "Search localities…",
+        "textWidth": 116,
+        "available": 190,
+        "fits": true
+      },
+      "overlaps": [],
+      "viewportWidth": 1440
+    },
+    "picker:mobile-region-territory-dark": {
+      "options": 6,
+      "pickerLeft": 14,
+      "pickerRight": 376,
+      "activeLeft": 195,
+      "activeRight": 267,
+      "viewportWidth": 390,
+      "scrollWidth": 390
+    },
+    "header:mobile-region-territory-dark": {
+      "sub": null,
+      "picker": {
+        "left": 14,
+        "right": 376,
+        "top": 39,
+        "bottom": 109
+      },
+      "search": {
+        "left": 154,
+        "right": 330,
+        "top": 115,
+        "bottom": 155
+      },
+      "theme": {
+        "left": 336,
+        "right": 376,
+        "top": 115,
+        "bottom": 155
+      },
+      "crumb": {
+        "left": 14,
+        "right": 313,
+        "top": 166,
+        "bottom": 201
+      },
+      "placeholder": {
+        "text": "Search localities…",
+        "textWidth": 116,
+        "available": 146,
+        "fits": true
+      },
+      "overlaps": [],
+      "viewportWidth": 390
+    },
+    "picker:desktop-region-context-dark": {
+      "options": 6,
+      "pickerLeft": 630,
+      "pickerRight": 1140,
+      "activeLeft": 634,
+      "activeRight": 719,
+      "viewportWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "header:desktop-region-context-dark": {
+      "sub": {
+        "left": 20,
+        "right": 460,
+        "top": 47,
+        "bottom": 63
+      },
+      "picker": {
+        "left": 630,
+        "right": 1140,
+        "top": 18,
+        "bottom": 58
+      },
+      "search": {
+        "left": 1150,
+        "right": 1370,
+        "top": 18,
+        "bottom": 58
+      },
+      "theme": {
+        "left": 1380,
+        "right": 1420,
+        "top": 18,
+        "bottom": 58
+      },
+      "crumb": {
+        "left": 20,
+        "right": 338,
+        "top": 88,
+        "bottom": 124
+      },
+      "placeholder": {
+        "text": "Search localities…",
+        "textWidth": 116,
+        "available": 190,
+        "fits": true
+      },
+      "overlaps": [],
+      "viewportWidth": 1440
+    },
+    "headerMatrix": [
+      {
+        "width": 1440,
+        "scheme": "dark",
+        "metric": "sales-tax",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 63
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 467
+        },
+        "legend": {
+          "left": 20,
+          "right": 199,
+          "top": 624,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 634,
+        "activeRight": 719,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "dark",
+        "metric": "make-it",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 63
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 515
+        },
+        "legend": {
+          "left": 20,
+          "right": 257,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 721,
+        "activeRight": 798,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "dark",
+        "metric": "wages",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 63
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 449
+        },
+        "legend": {
+          "left": 20,
+          "right": 246,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 800,
+        "activeRight": 864,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "dark",
+        "metric": "broadband",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 79
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 568
+        },
+        "legend": {
+          "left": 20,
+          "right": 285,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 866,
+        "activeRight": 966,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "dark",
+        "metric": "dominant-provider",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 79
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 590
+        },
+        "legend": {
+          "left": 20,
+          "right": 226,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 968,
+        "activeRight": 1050,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "dark",
+        "metric": "electric-territory",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 79
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 590
+        },
+        "legend": {
+          "left": 20,
+          "right": 343,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 1052,
+        "activeRight": 1136,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "light",
+        "metric": "sales-tax",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 63
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 467
+        },
+        "legend": {
+          "left": 20,
+          "right": 199,
+          "top": 624,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 634,
+        "activeRight": 719,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "light",
+        "metric": "make-it",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 63
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 515
+        },
+        "legend": {
+          "left": 20,
+          "right": 257,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 721,
+        "activeRight": 798,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "light",
+        "metric": "wages",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 63
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 449
+        },
+        "legend": {
+          "left": 20,
+          "right": 246,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 800,
+        "activeRight": 864,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "light",
+        "metric": "broadband",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 79
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 568
+        },
+        "legend": {
+          "left": 20,
+          "right": 285,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 866,
+        "activeRight": 966,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "light",
+        "metric": "dominant-provider",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 79
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 590
+        },
+        "legend": {
+          "left": 20,
+          "right": 226,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 968,
+        "activeRight": 1050,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1440,
+        "scheme": "light",
+        "metric": "electric-territory",
+        "sub": {
+          "left": 20,
+          "right": 460,
+          "top": 47,
+          "bottom": 79
+        },
+        "picker": {
+          "left": 630,
+          "right": 1140,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 1150,
+          "right": 1370,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 1380,
+          "right": 1420,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 590
+        },
+        "legend": {
+          "left": 20,
+          "right": 343,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 1052,
+        "activeRight": 1136,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1440
+      },
+      {
+        "width": 1024,
+        "scheme": "dark",
+        "metric": "sales-tax",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 467
+        },
+        "legend": {
+          "left": 20,
+          "right": 199,
+          "top": 624,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 330,
+        "activeRight": 403,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "dark",
+        "metric": "make-it",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 515
+        },
+        "legend": {
+          "left": 20,
+          "right": 257,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 405,
+        "activeRight": 470,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "dark",
+        "metric": "wages",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 449
+        },
+        "legend": {
+          "left": 20,
+          "right": 246,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 472,
+        "activeRight": 526,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "dark",
+        "metric": "broadband",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 568
+        },
+        "legend": {
+          "left": 20,
+          "right": 285,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 528,
+        "activeRight": 614,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "dark",
+        "metric": "dominant-provider",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 590
+        },
+        "legend": {
+          "left": 20,
+          "right": 226,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 616,
+        "activeRight": 686,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "dark",
+        "metric": "electric-territory",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 590
+        },
+        "legend": {
+          "left": 20,
+          "right": 343,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 688,
+        "activeRight": 760,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "light",
+        "metric": "sales-tax",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 467
+        },
+        "legend": {
+          "left": 20,
+          "right": 199,
+          "top": 624,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 330,
+        "activeRight": 403,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "light",
+        "metric": "make-it",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 515
+        },
+        "legend": {
+          "left": 20,
+          "right": 257,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 405,
+        "activeRight": 470,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "light",
+        "metric": "wages",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 449
+        },
+        "legend": {
+          "left": 20,
+          "right": 246,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 472,
+        "activeRight": 526,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "light",
+        "metric": "broadband",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 568
+        },
+        "legend": {
+          "left": 20,
+          "right": 285,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 528,
+        "activeRight": 614,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "light",
+        "metric": "dominant-provider",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 590
+        },
+        "legend": {
+          "left": 20,
+          "right": 226,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 616,
+        "activeRight": 686,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 1024,
+        "scheme": "light",
+        "metric": "electric-territory",
+        "sub": null,
+        "picker": {
+          "left": 326,
+          "right": 764,
+          "top": 18,
+          "bottom": 58
+        },
+        "search": {
+          "left": 774,
+          "right": 954,
+          "top": 18,
+          "bottom": 58
+        },
+        "theme": {
+          "left": 964,
+          "right": 1004,
+          "top": 18,
+          "bottom": 58
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 88,
+          "bottom": 124
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 140,
+          "bottom": 590
+        },
+        "legend": {
+          "left": 20,
+          "right": 343,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 688,
+        "activeRight": 760,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 1024,
+        "viewportHeight": 900,
+        "scrollWidth": 1024
+      },
+      {
+        "width": 768,
+        "scheme": "dark",
+        "metric": "sales-tax",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 483
+        },
+        "legend": {
+          "left": 20,
+          "right": 199,
+          "top": 624,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 74,
+        "activeRight": 147,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "dark",
+        "metric": "make-it",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 531
+        },
+        "legend": {
+          "left": 20,
+          "right": 257,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 149,
+        "activeRight": 214,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "dark",
+        "metric": "wages",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 465
+        },
+        "legend": {
+          "left": 20,
+          "right": 246,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 216,
+        "activeRight": 270,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "dark",
+        "metric": "broadband",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 560
+        },
+        "legend": {
+          "left": 20,
+          "right": 285,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 272,
+        "activeRight": 358,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "dark",
+        "metric": "dominant-provider",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 560
+        },
+        "legend": {
+          "left": 20,
+          "right": 226,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 360,
+        "activeRight": 430,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "dark",
+        "metric": "electric-territory",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 560
+        },
+        "legend": {
+          "left": 20,
+          "right": 343,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 432,
+        "activeRight": 504,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "light",
+        "metric": "sales-tax",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 483
+        },
+        "legend": {
+          "left": 20,
+          "right": 199,
+          "top": 624,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 74,
+        "activeRight": 147,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "light",
+        "metric": "make-it",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 531
+        },
+        "legend": {
+          "left": 20,
+          "right": 257,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 149,
+        "activeRight": 214,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "light",
+        "metric": "wages",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 465
+        },
+        "legend": {
+          "left": 20,
+          "right": 246,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 216,
+        "activeRight": 270,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "light",
+        "metric": "broadband",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 560
+        },
+        "legend": {
+          "left": 20,
+          "right": 285,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 272,
+        "activeRight": 358,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "light",
+        "metric": "dominant-provider",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 560
+        },
+        "legend": {
+          "left": 20,
+          "right": 226,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 360,
+        "activeRight": 430,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 768,
+        "scheme": "light",
+        "metric": "electric-territory",
+        "sub": null,
+        "picker": {
+          "left": 70,
+          "right": 508,
+          "top": 55,
+          "bottom": 95
+        },
+        "search": {
+          "left": 518,
+          "right": 698,
+          "top": 55,
+          "bottom": 95
+        },
+        "theme": {
+          "left": 708,
+          "right": 748,
+          "top": 55,
+          "bottom": 95
+        },
+        "crumb": {
+          "left": 20,
+          "right": 338,
+          "top": 104,
+          "bottom": 140
+        },
+        "card": {
+          "left": 20,
+          "right": 340,
+          "top": 156,
+          "bottom": 560
+        },
+        "legend": {
+          "left": 20,
+          "right": 343,
+          "top": 601,
+          "bottom": 792
+        },
+        "options": 6,
+        "activeLeft": 432,
+        "activeRight": 504,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 768,
+        "viewportHeight": 900,
+        "scrollWidth": 768
+      },
+      {
+        "width": 390,
+        "scheme": "dark",
+        "metric": "sales-tax",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 185,
+          "top": 571,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 53,
+        "activeRight": 126,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "dark",
+        "metric": "make-it",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 243,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 128,
+        "activeRight": 193,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "dark",
+        "metric": "wages",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 232,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 195,
+        "activeRight": 248,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "dark",
+        "metric": "broadband",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 271,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 250,
+        "activeRight": 337,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "dark",
+        "metric": "dominant-provider",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 212,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 123,
+        "activeRight": 193,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "dark",
+        "metric": "electric-territory",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 329,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 195,
+        "activeRight": 267,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "light",
+        "metric": "sales-tax",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 185,
+          "top": 571,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 53,
+        "activeRight": 126,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "light",
+        "metric": "make-it",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 243,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 128,
+        "activeRight": 193,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "light",
+        "metric": "wages",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 232,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 195,
+        "activeRight": 248,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "light",
+        "metric": "broadband",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 271,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 250,
+        "activeRight": 337,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "light",
+        "metric": "dominant-provider",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 212,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 123,
+        "activeRight": 193,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      },
+      {
+        "width": 390,
+        "scheme": "light",
+        "metric": "electric-territory",
+        "sub": null,
+        "picker": {
+          "left": 14,
+          "right": 376,
+          "top": 39,
+          "bottom": 109
+        },
+        "search": {
+          "left": 154,
+          "right": 330,
+          "top": 115,
+          "bottom": 155
+        },
+        "theme": {
+          "left": 336,
+          "right": 376,
+          "top": 115,
+          "bottom": 155
+        },
+        "crumb": {
+          "left": 14,
+          "right": 313,
+          "top": 166,
+          "bottom": 201
+        },
+        "card": null,
+        "legend": {
+          "left": 14,
+          "right": 329,
+          "top": 549,
+          "bottom": 726
+        },
+        "options": 6,
+        "activeLeft": 195,
+        "activeRight": 267,
+        "placeholderFits": true,
+        "overlaps": [],
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "scrollWidth": 390
+      }
+    ],
     "idleDrag": {
       "stageBefore": "idle",
       "stageAfter": "idle",
@@ -1196,7 +3826,7 @@
     "resetView": {
       "stage": "idle",
       "rotation": [
-        20.6,
+        20.8,
         -18,
         0
       ],
@@ -1204,7 +3834,7 @@
     },
     "gestures": {
       "maxFlickStepRadPerSec": 6.68,
-      "coastRadPerSec": 2.74,
+      "coastRadPerSec": 2.05,
       "twistStage": "idle",
       "twistGamma": -30.1,
       "pinchStage": "globe",
@@ -1246,79 +3876,23 @@
         },
         {
           "regionMix": 0,
-          "scale": 537,
+          "scale": 535,
           "center": [
             -103.2,
-            44.6
+            44.7
           ]
         },
         {
-          "regionMix": 0,
-          "scale": 613,
+          "regionMix": 0.02,
+          "scale": 2414,
           "center": [
-            -102.1,
-            44.4
+            -91,
+            41.3
           ]
         },
         {
-          "regionMix": 0,
-          "scale": 802,
-          "center": [
-            -99.9,
-            43.7
-          ]
-        },
-        {
-          "regionMix": 0,
-          "scale": 980,
-          "center": [
-            -98.3,
-            43.3
-          ]
-        },
-        {
-          "regionMix": 0,
-          "scale": 1263,
-          "center": [
-            -96.3,
-            42.7
-          ]
-        },
-        {
-          "regionMix": 0.04,
-          "scale": 2512,
-          "center": [
-            -90.7,
-            41.2
-          ]
-        },
-        {
-          "regionMix": 0.51,
-          "scale": 4865,
-          "center": [
-            -79.5,
-            38
-          ]
-        },
-        {
-          "regionMix": 0.81,
-          "scale": 7068,
-          "center": [
-            -79.5,
-            38
-          ]
-        },
-        {
-          "regionMix": 0.95,
-          "scale": 9010,
-          "center": [
-            -79.5,
-            38
-          ]
-        },
-        {
-          "regionMix": 0.99,
-          "scale": 10366,
+          "regionMix": 0.91,
+          "scale": 8176,
           "center": [
             -79.5,
             38
@@ -1326,15 +3900,7 @@
         },
         {
           "regionMix": 1,
-          "scale": 10974,
-          "center": [
-            -79.5,
-            38
-          ]
-        },
-        {
-          "regionMix": 1,
-          "scale": 11267,
+          "scale": 11183,
           "center": [
             -79.5,
             38

@@ -147,6 +147,32 @@
     "year": 2026
    },
    "valueColumn": "top_provider_share_pct"
+  },
+  {
+   "contextColumns": [
+    {
+     "column": "largest_utility",
+     "type": "text"
+    },
+    "cooperative_share_pct",
+    "municipal_share_pct",
+    "investor_share_pct",
+    "largest_utility_share_pct",
+    "covered_area_pct"
+   ],
+   "file": "electric-territory.csv",
+   "id": "electric-territory",
+   "idColumn": "fips",
+   "metadata": {
+    "indicator": "coop_municipal_share_pct: cooperative plus municipal share of mapped electric service territory area in the locality",
+    "license": "Virginia Department of Energy terms (attribution and modification note)",
+    "note": "Derived per-locality area shares from Virginia Department of Energy Utility Service Territories in Virginia 2022 polygons (generalized estimation, statewide coverage 98.686 percent, raw polygons not redistributed), intersected with Census locality boundaries and area-weighted over covered territory inside each locality. Ownership type hand-coded from the Virginia SCC utility list and EIA Form 861 2025. Service territory is not pole ownership, pole count, customers, or attachable plant; telephone joint-use poles and underground plant are not represented.",
+    "source": "Virginia Department of Energy, Utility Service Territories in Virginia 2022; ownership from Virginia SCC list and EIA Form 861 2025",
+    "sourceUrl": "https://services1.arcgis.com/svR4Fvpv5xPThQN4/arcgis/rest/services/Utility_Service_Territories_in_Virginia_2022/FeatureServer/0",
+    "title": "Cooperative and municipal electric territory by Virginia locality",
+    "year": 2022
+   },
+   "valueColumn": "coop_municipal_share_pct"
   }
  ],
  "geometryFile": "geometry.geojson",

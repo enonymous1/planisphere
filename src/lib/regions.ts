@@ -29,7 +29,8 @@ export type RegionDatasetId =
   | "make-it"
   | "wages"
   | "broadband"
-  | "dominant-provider";
+  | "dominant-provider"
+  | "electric-territory";
 
 export interface RegionContextField {
   key: string;
@@ -266,7 +267,7 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
       {
         id: "make-it",
         title: "Required income (1 adult, 0 children)",
-        shortLabel: "Make-it income",
+        shortLabel: "Make-it",
         subtitle: "Virginia localities · required income, 1 adult, 0 children",
         legendTitle: "Required income / year",
         unit: "per year (2025 dollars)",
@@ -299,7 +300,7 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
       {
         id: "wages",
         title: "Average weekly wage (place of work)",
-        shortLabel: "Weekly wage",
+        shortLabel: "Wage",
         subtitle: "Virginia localities · average weekly wage, place of work",
         legendTitle: "Average weekly wage",
         unit: "per week, mean, place of work",
@@ -330,7 +331,7 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
       {
         id: "broadband",
         title: "Locations with a residential terrestrial 100/20 offer",
-        shortLabel: "Broadband 100/20",
+        shortLabel: "Broadband",
         subtitle:
           "Virginia localities · share of locations with a residential terrestrial 100/20 Mbps offer",
         legendTitle: "Locations with 100/20 offer",
@@ -372,7 +373,7 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
       {
         id: "dominant-provider",
         title: "Top wired provider share of wired 100/20 locations",
-        shortLabel: "Top provider",
+        shortLabel: "Provider",
         subtitle:
           "Virginia localities · top wired provider reach among wired 100/20 locations",
         legendTitle: "Top provider reach",
@@ -420,6 +421,71 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
         ],
         tableSourceNote:
           "Source: FCC Broadband Data Collection, data as of June 30, 2026 (November 2026 revision), via the CORI cori.data.fcc mirror. The mapped value is the largest owner-grouped wired provider's reach: locations where it reports a residential wired 100/20 Mbps or faster offer, as a share of locations with any wired 100/20 offer. Reach is not subscribers, exclusivity, measured speed, or price; locations can have more than one wired provider, so provider reaches can sum above 100 percent. Brands sharing an FCC provider_id are grouped as one owner. Cox is labeled Cox (now Spectrum) because the June 2026 vintage predates the August 20, 2026 Charter-Cox merger close. Provider-reported maximum advertised speeds; a locality share is not address availability. Boundaries: U.S. Census Bureau (public domain).",
+        companion: {
+          label: "Read why one wired provider is the norm",
+          url: "https://justinlyons.dev/blog/why-one-wired-provider-is-the-norm/",
+        },
+      },
+      {
+        id: "electric-territory",
+        title: "Cooperative and municipal electric territory",
+        shortLabel: "Territory",
+        subtitle:
+          "Virginia localities · share of mapped electric service territory held by cooperatives and municipal utilities",
+        legendTitle: "Co-op + municipal share of territory",
+        unit: "share of covered territory area; not a pole count",
+        year: 2022,
+        file: "virginia-electric-territory.json",
+        source: {
+          name: "Virginia Department of Energy utility service territories",
+          indicator:
+            "cooperative plus municipal share of mapped electric service territory area in the locality",
+          license: "Virginia Department of Energy terms (attribution and modification note)",
+          url: "https://services1.arcgis.com/svR4Fvpv5xPThQN4/arcgis/rest/services/Utility_Service_Territories_in_Virginia_2022/FeatureServer/0",
+        },
+        // Audit distribution: min 0, median 43.88, max 100; counts
+        // 52 / 20 / 25 / 15 / 21. Covered-area denominator excludes
+        // coastal water and other unmapped locality area.
+        thresholds: [10, 50, 75, 90],
+        formatValue: formatPercentRate,
+        formatShort: formatPercentRate,
+        formatEdge: (value) => `${value}%`,
+        contextFields: [
+          {
+            key: "largest_utility",
+            label: "Largest electric utility by territory",
+            kind: "text",
+            format: () => "—",
+            formatText: formatTextOrDash,
+          },
+          {
+            key: "cooperative_share_pct",
+            label: "Cooperative share of covered territory",
+            format: formatPercentRateOrDash,
+          },
+          {
+            key: "municipal_share_pct",
+            label: "Municipal share of covered territory",
+            format: formatPercentRateOrDash,
+          },
+          {
+            key: "investor_share_pct",
+            label: "Investor-owned share of covered territory",
+            format: formatPercentRateOrDash,
+          },
+          {
+            key: "largest_utility_share_pct",
+            label: "Largest utility share of covered territory",
+            format: formatPercentRateOrDash,
+          },
+          {
+            key: "covered_area_pct",
+            label: "Locality area covered by territory layer",
+            format: formatPercentRateOrDash,
+          },
+        ],
+        tableSourceNote:
+          "Source: Virginia Department of Energy, Utility Service Territories in Virginia 2022, a generalized dissolve the publisher describes as an estimation of coverage, not an accurate calculation of service; ownership type classified from the Virginia SCC utility list and EIA Form 861 (2025). Shares are area-weighted over the territory area mapped inside each locality (statewide coverage 98.686 percent), so coastal water in the locality boundary is excluded from the denominator. Service territory is not pole ownership: poles in a territory may be owned by a telephone company under joint use, and some distribution plant is underground, so this share is not a share of poles, customers, or attachable plant; cooperative plus municipal territory is 47.18 percent of Virginia area but 20.74 percent of EIA-861 customers. Pole-attachment rules follow the pole owner: investor-owned electric and telephone poles fall under FCC rules (Virginia has not reverse-preempted), cooperative poles under Va. Code 56-466.1 with SCC enforcement, and municipal poles under neither regime. Boundaries: U.S. Census Bureau (public domain).",
         companion: {
           label: "Read why one wired provider is the norm",
           url: "https://justinlyons.dev/blog/why-one-wired-provider-is-the-norm/",

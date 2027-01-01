@@ -119,6 +119,9 @@ describe("deep-link URL state", () => {
     const provider = parseUrlState("?region=virginia&rdata=dominant-provider");
     expect(provider.regionDatasetId).toBe("dominant-provider");
     expect(serializeUrlState(provider)).toBe("?region=virginia&rdata=dominant-provider");
+    const territory = parseUrlState("?region=virginia&rdata=electric-territory");
+    expect(territory.regionDatasetId).toBe("electric-territory");
+    expect(serializeUrlState(territory)).toBe("?region=virginia&rdata=electric-territory");
   });
 });
 
