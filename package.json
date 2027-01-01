@@ -5,7 +5,7 @@
     "react-dom": "19.3.1",
     "topojson-client": "3.1.0"
   },
-  "description": "A theme-aware monochrome globe that expands, rotates freely, unrolls into a flat choropleth (population density or GDP per capita), and drills into Virginia localities (sales tax, make-it income, weekly wage, broadband 100/20 offers). React shell, imperative Canvas engine, D3 geo projections.",
+  "description": "A theme-aware monochrome globe that expands, rotates freely, unrolls into a flat choropleth (population density or GDP per capita), and drills into Virginia localities (sales tax, make-it income, weekly wage, broadband 100/20 offers, top wired provider reach). React shell, imperative Canvas engine, D3 geo projections.",
   "devDependencies": {
     "@types/d3-geo": "3.1.1",
     "@types/geojson": "7946.0.16",
@@ -41,5 +41,5 @@
     "typecheck": "tsc --noEmit"
   },
   "type": "module",
-  "version": "0.3.5"
+  "version": "0.3.6"
 }

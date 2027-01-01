@@ -57,6 +57,7 @@ const regionSalesTax = gzipSize(join(DIST, "data/regions/virginia-sales-tax.json
 const regionMakeIt = gzipSize(join(DIST, "data/regions/virginia-make-it.json"));
 const regionWages = gzipSize(join(DIST, "data/regions/virginia-wages.json"));
 const regionBroadband = gzipSize(join(DIST, "data/regions/virginia-broadband.json"));
+const regionDominantProvider = gzipSize(join(DIST, "data/regions/virginia-dominant-provider.json"));
 const regionInterstates = gzipSize(join(DIST, "data/regions/virginia-interstates.json"));
 const regionContext = gzipSize(join(DIST, "data/regions/virginia-context.json"));
 
@@ -71,6 +72,7 @@ const rows = [
   ["virginia-make-it.json (gzip, lazy)", regionMakeIt, BUDGETS.regionDatasetGzip],
   ["virginia-wages.json (gzip, lazy)", regionWages, BUDGETS.regionDatasetGzip],
   ["virginia-broadband.json (gzip, lazy)", regionBroadband, BUDGETS.regionDatasetGzip],
+  ["virginia-dominant-provider.json (gzip, lazy)", regionDominantProvider, BUDGETS.regionDatasetGzip],
   ["virginia-interstates.json (gzip, lazy on drill-in)", regionInterstates, BUDGETS.regionOverlayGzip],
   ["virginia-context.json (gzip, lazy on drill-in)", regionContext, BUDGETS.regionContextGzip],
 ];

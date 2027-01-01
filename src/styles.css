@@ -478,7 +478,7 @@ body {
   /* Long units (broadband share definition) wrap inside the card
      instead of widening the grid column and pushing every context
      value off the right edge. */
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .detail-card .unit {
   font-size: 12px;
@@ -724,7 +724,7 @@ body {
 /* Region detail card sits below the breadcrumb in the left column. */
 .breadcrumb ~ .detail-card {
   top: 140px;
-  max-height: calc(100dvh - 140px - 340px);
+  max-height: calc(100dvh - 140px - 310px);
 }
 
 .detail-card a {

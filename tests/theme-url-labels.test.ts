@@ -116,6 +116,9 @@ describe("deep-link URL state", () => {
     expect(broadband.stage).toBe("region");
     expect(broadband.regionDatasetId).toBe("broadband");
     expect(serializeUrlState(broadband)).toBe("?region=virginia&rdata=broadband");
+    const provider = parseUrlState("?region=virginia&rdata=dominant-provider");
+    expect(provider.regionDatasetId).toBe("dominant-provider");
+    expect(serializeUrlState(provider)).toBe("?region=virginia&rdata=dominant-provider");
   });
 });
 

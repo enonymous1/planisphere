@@ -15,7 +15,10 @@ a descriptor entry, not engine surgery.
    - `localities.csv` (name configurable) — one row per region:
      id, slug, display name.
    - One values CSV per dataset — id column, value column, and any
-     context columns for the detail card. A blank or `no-data` value
+     context columns for the detail card. Context columns are numeric
+     by default; an entry `{column, type: "text"}` carries a name
+     field (for example a dominant provider) through to the card and
+     table as text. A blank or `no-data` value
      cell is an explicit no-data region; a missing row fails the
      build. No-data is never zero.
    - `pack.config.json` — pack id/label, parent country (ISO numeric
@@ -93,6 +96,12 @@ a descriptor entry, not engine surgery.
 - Wages: BLS QCEW average weekly wage, 2025 annual average, place of
   work, via virginia-opportunities-map. Public domain, citation
   requested.
+- Dominant provider (v0.3.6): owner-grouped top wired provider
+  reach, share of locations with a wired residential 100/20 Mbps
+  offer, same FCC BDC June 30, 2026 CORI-mirror vintage. Thresholds
+  [75, 90, 97, 99.5], counts 32/30/12/27/32, median 92.94 percent.
+  Reach, not subscribers or exclusivity; dominant name is a text
+  context field, Cox labeled "Cox (now Spectrum)".
 - Broadband (v0.3.5): share of locations with a residential
   terrestrial 100/20 Mbps offer, FCC Broadband Data Collection as of
   June 30, 2026 (November 2026 revision) via the CORI mirror,

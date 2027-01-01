@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.6 — 2026-12-31
+
+- **Virginia dominant-provider layer.** Fifth Virginia metric:
+  owner-grouped top wired provider reach as a share of locations
+  with a wired residential 100/20 Mbps offer (FCC Broadband Data
+  Collection as of June 30, 2026, November 2026 revision, via the
+  CORI mirror), 133/133 localities, thresholds [75, 90, 97, 99.5]
+  with bin counts 32/30/12/27/32 and median 92.94 percent. Detail
+  card context: dominant provider name (new string context field;
+  Cox labeled "Cox (now Spectrum)" for the pre-merger vintage),
+  cable-only share, single-brand share, effective providers on an
+  offer-share basis, and wired locations. Reach is not subscribers
+  or exclusivity, and the copy says so. Deep link
+  `?region=virginia&rdata=dominant-provider`.
+
 ## v0.3.5 — 2026-12-31
 
 - **Virginia broadband layer.** Fourth Virginia metric: percent of

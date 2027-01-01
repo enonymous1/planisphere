@@ -16,6 +16,8 @@
  *   screenshots/mobile-region-dark.png     Virginia drill-down, mobile
  *   screenshots/desktop-region-broadband-{dark,light}.png  broadband metric + card
  *   screenshots/mobile-region-broadband-dark.png  broadband metric, mobile
+ *   screenshots/desktop-region-provider-{dark,light}.png  top-provider metric + card
+ *   screenshots/mobile-region-provider-dark.png  top-provider metric, mobile
  *   screenshots/desktop-region-context-dark.png  zoomed out to surrounding states
  *   screenshots/transition-mid.png         mid-unroll frame
  *   screenshots/manifest.json              shots (with label counts),
@@ -286,6 +288,28 @@ async function main() {
         mobile: true,
       },
       {
+        name: "desktop-region-provider-dark",
+        width: 1440,
+        height: 900,
+        scheme: "dark",
+        url: `${base}?region=virginia&locality=spotsylvania-county&rdata=dominant-provider`,
+      },
+      {
+        name: "desktop-region-provider-light",
+        width: 1440,
+        height: 900,
+        scheme: "light",
+        url: `${base}?region=virginia&locality=craig-county&rdata=dominant-provider`,
+      },
+      {
+        name: "mobile-region-provider-dark",
+        width: 390,
+        height: 844,
+        scheme: "dark",
+        url: `${base}?region=virginia&rdata=dominant-provider`,
+        mobile: true,
+      },
+      {
         name: "desktop-region-context-dark",
         width: 1440,
         height: 900,
@@ -365,7 +389,7 @@ async function main() {
         manifest.checks[`picker:${spec.name}`] = picker;
         console.log(`picker check ${spec.name}: ${JSON.stringify(picker)}`);
         if (
-          picker.options !== 4 ||
+          picker.options !== 5 ||
           picker.pickerLeft < 0 ||
           picker.pickerRight > picker.viewportWidth ||
           picker.activeLeft < 0 ||

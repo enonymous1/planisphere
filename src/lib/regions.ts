@@ -1,7 +1,9 @@
 import {
   formatCount,
   formatPercentRate,
+  formatDecimalOrDash,
   formatPercentRateOrDash,
+  formatTextOrDash,
   formatUsd,
   formatUsdOrDash,
 } from "./scale";
@@ -22,12 +24,20 @@ import type { RegionRow } from "./types";
  */
 
 export type RegionPackId = "virginia";
-export type RegionDatasetId = "sales-tax" | "make-it" | "wages" | "broadband";
+export type RegionDatasetId =
+  | "sales-tax"
+  | "make-it"
+  | "wages"
+  | "broadband"
+  | "dominant-provider";
 
 export interface RegionContextField {
   key: string;
   label: string;
+  /** Text fields carry names (dominant provider, largest utility). */
+  kind?: "number" | "text";
   format: (value: number | null) => string;
+  formatText?: (value: string | null) => string;
 }
 
 export interface RegionDatasetDescriptor {
@@ -359,6 +369,62 @@ export const REGION_PACKS: readonly RegionPackDescriptor[] = [
           url: "https://justinlyons.dev/blog/why-one-wired-provider-is-the-norm/",
         },
       },
+      {
+        id: "dominant-provider",
+        title: "Top wired provider share of wired 100/20 locations",
+        shortLabel: "Top provider",
+        subtitle:
+          "Virginia localities · top wired provider reach among wired 100/20 locations",
+        legendTitle: "Top provider reach",
+        unit: "share of wired 100/20 locations; reach, not subscribers",
+        year: 2026,
+        file: "virginia-dominant-provider.json",
+        source: {
+          name: "FCC Broadband Data Collection via CORI mirror",
+          indicator:
+            "owner-grouped top wired provider share of locations with a wired residential 100/20 Mbps offer",
+          license: "Public (FCC BDC; no copyright restriction, attribution requested)",
+          url: "https://broadbandmap.fcc.gov/about",
+        },
+        // Audit distribution: min 48.09, median 92.94, max 100.
+        // Counts 32 / 30 / 12 / 27 / 32. Sequential reach only;
+        // categorical brand coloring was rejected in the audit.
+        thresholds: [75, 90, 97, 99.5],
+        formatValue: formatPercentRate,
+        formatShort: formatPercentRate,
+        formatEdge: (value) => `${value}%`,
+        contextFields: [
+          {
+            key: "dominant_provider",
+            label: "Dominant wired provider",
+            kind: "text",
+            format: () => "—",
+            formatText: formatTextOrDash,
+          },
+          {
+            key: "cable_only_share_pct",
+            label: "Cable-only share of terrestrial 100/20 locations",
+            format: formatPercentRateOrDash,
+          },
+          {
+            key: "single_brand_share_pct",
+            label: "Single-brand share of wired locations",
+            format: formatPercentRateOrDash,
+          },
+          {
+            key: "effective_providers",
+            label: "Effective providers (offer-share basis)",
+            format: formatDecimalOrDash,
+          },
+          { key: "wired_locations", label: "Wired 100/20 locations", format: formatCount },
+        ],
+        tableSourceNote:
+          "Source: FCC Broadband Data Collection, data as of June 30, 2026 (November 2026 revision), via the CORI cori.data.fcc mirror. The mapped value is the largest owner-grouped wired provider's reach: locations where it reports a residential wired 100/20 Mbps or faster offer, as a share of locations with any wired 100/20 offer. Reach is not subscribers, exclusivity, measured speed, or price; locations can have more than one wired provider, so provider reaches can sum above 100 percent. Brands sharing an FCC provider_id are grouped as one owner. Cox is labeled Cox (now Spectrum) because the June 2026 vintage predates the August 20, 2026 Charter-Cox merger close. Provider-reported maximum advertised speeds; a locality share is not address availability. Boundaries: U.S. Census Bureau (public domain).",
+        companion: {
+          label: "Read why one wired provider is the norm",
+          url: "https://justinlyons.dev/blog/why-one-wired-provider-is-the-norm/",
+        },
+      },
     ],
   },
 ];
@@ -387,5 +453,14 @@ export function isRegionDatasetId(
 }
 
 export function regionContextValue(row: RegionRow, field: RegionContextField): number | null {
-  return row.context[field.key] ?? null;
+  const value = row.context[field.key];
+  return typeof value === "number" ? value : null;
+}
+
+export function regionContextText(row: RegionRow, field: RegionContextField): string {
+  const value = row.context[field.key] ?? null;
+  if (field.kind === "text") {
+    return (field.formatText ?? formatTextOrDash)(typeof value === "string" ? value : null);
+  }
+  return field.format(typeof value === "number" ? value : null);
 }

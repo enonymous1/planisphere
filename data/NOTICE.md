@@ -52,7 +52,7 @@ not shipped) to map World Bank ISO3 codes to ISO 3166-1 numeric ids.
 `data/regions/virginia/` holds the committed source extracts and
 `public/data/regions/virginia-*.json` the lazy runtime files built by
 `scripts/build-region-packs.mjs` (see `docs/region-packs.md`). All
-four metrics cover 133/133 localities with no no-data rows.
+five metrics cover 133/133 localities with no no-data rows.
 
 - **Boundaries** (`geometry.geojson`): U.S. Census Bureau Cartographic
   Boundary Files 2025 (`cb_2025_us_county_500k`), via the companion
@@ -96,6 +96,20 @@ four metrics cover 133/133 localities with no no-data rows.
   address. County aggregates only, no Fabric location data. FCC BDC
   data is offered free with no copyright restriction; attribution
   requested. <https://broadbandmap.fcc.gov/about>
+
+- **Top wired provider reach** (`dominant-provider.csv`): same FCC
+  Broadband Data Collection June 30, 2026 (November 2026 revision)
+  CORI-mirror pull as broadband. Headline is the largest
+  owner-grouped wired provider's reported residential wired 100/20
+  locations as a share of locations with any wired 100/20 offer.
+  Context: dominant provider name (Cox labeled "Cox (now Spectrum)"
+  because the vintage predates the August 20, 2026 Charter-Cox
+  merger close), cable-only share of terrestrial 100/20 locations,
+  single-brand share of wired locations, effective providers on an
+  offer-share basis, and wired locations. Reach is not subscribers
+  or exclusivity. County aggregates only, no Fabric location data.
+  FCC BDC data is offered free with no copyright restriction;
+  attribution requested. <https://broadbandmap.fcc.gov/about>
 
 - **Surrounding-state context** (`context.geojson` →
   `public/data/regions/virginia-context.json`): U.S. Census Bureau

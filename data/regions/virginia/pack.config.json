@@ -122,6 +122,31 @@
     "year": 2026
    },
    "valueColumn": "headline_pct"
+  },
+  {
+   "contextColumns": [
+    {
+     "column": "dominant_provider",
+     "type": "text"
+    },
+    "cable_only_share_pct",
+    "single_brand_share_pct",
+    "effective_providers",
+    "wired_locations"
+   ],
+   "file": "dominant-provider.csv",
+   "id": "dominant-provider",
+   "idColumn": "fips",
+   "metadata": {
+    "indicator": "top_provider_share_pct: owner-grouped top wired provider reach, share of locations with a wired residential 100/20 Mbps offer",
+    "license": "Public (FCC BDC; no copyright restriction, attribution requested)",
+    "note": "Provider-reported maximum advertised speeds, FCC Broadband Data Collection as of June 30, 2026 (November 2026 revision), via the CORI cori.data.fcc mirror. Numerator is locations where the largest owner-grouped wired provider reports a residential wired 100/20 Mbps or faster offer; denominator is locations with any wired 100/20 offer. Reach is not subscribers or exclusivity and provider reaches can sum above 100 percent. Brands sharing an FCC provider_id are grouped. Cox is labeled Cox (now Spectrum) because this vintage predates the August 20, 2026 Charter-Cox merger close. County aggregates only; no Fabric location data.",
+    "source": "FCC Broadband Data Collection via CORI cori.data.fcc mirror (June 30, 2026 vintage, November 2026 revision)",
+    "sourceUrl": "https://broadbandmap.fcc.gov/about",
+    "title": "Top wired provider reach by Virginia locality",
+    "year": 2026
+   },
+   "valueColumn": "top_provider_share_pct"
   }
  ],
  "geometryFile": "geometry.geojson",

@@ -142,3 +142,11 @@ export function formatUsdOrDash(value: number | null): string {
 export function formatCount(value: number | null): string {
   return value == null ? "—" : Math.round(value).toLocaleString("en-US");
 }
+
+export function formatDecimalOrDash(value: number | null): string {
+  return value == null ? "—" : value.toFixed(2);
+}
+
+export function formatTextOrDash(value: string | null): string {
+  return value == null || value === "" ? "—" : value;
+}

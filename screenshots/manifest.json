@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T17:36:46.694Z",
-  "commit": "5426facbe4871961feda031fcc93f9732aac713e",
+  "generated": "2027-01-01T04:04:35.972Z",
+  "commit": "9afacb851afb3dd17495bd29c4f8999a26a56e7a",
   "shots": [
     {
       "file": "screenshots/desktop-dark.png",
@@ -341,6 +341,84 @@
       "regionZoomFloor": 0.676
     },
     {
+      "file": "screenshots/desktop-region-provider-dark.png",
+      "device": "Desktop Chrome (emulated)",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
+      "theme": "dark",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "dominant-provider",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 32
+      },
+      "markerCount": 1,
+      "shieldCount": 4,
+      "contextCount": 15,
+      "contextLabelCount": 0,
+      "regionZoom": 3.537,
+      "regionZoomFloor": 0.527
+    },
+    {
+      "file": "screenshots/desktop-region-provider-light.png",
+      "device": "Desktop Chrome (emulated)",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "userAgent": "Desktop Chrome",
+      "theme": "light",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "dominant-provider",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 19
+      },
+      "markerCount": 0,
+      "shieldCount": 5,
+      "contextCount": 15,
+      "contextLabelCount": 0,
+      "regionZoom": 4.051,
+      "regionZoomFloor": 0.527
+    },
+    {
+      "file": "screenshots/mobile-region-provider-dark.png",
+      "device": "Pixel 7 (emulated)",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true,
+      "userAgent": "Pixel 7 / Chrome Mobile",
+      "theme": "dark",
+      "stage": "region",
+      "datasetId": "density",
+      "regionId": "virginia",
+      "regionDatasetId": "dominant-provider",
+      "colorMix": 1,
+      "labelCounts": {
+        "continent": 0,
+        "country": 6
+      },
+      "markerCount": 2,
+      "shieldCount": 0,
+      "contextCount": 15,
+      "contextLabelCount": 0,
+      "regionZoom": 1,
+      "regionZoomFloor": 0.676
+    },
+    {
       "file": "screenshots/desktop-region-context-dark.png",
       "device": "Desktop Chrome (emulated)",
       "width": 1440,
@@ -411,6 +489,14 @@
       "violations": []
     },
     {
+      "label": "desktop-region-provider-dark",
+      "violations": []
+    },
+    {
+      "label": "desktop-region-provider-light",
+      "violations": []
+    },
+    {
       "label": "desktop-region-context-dark",
       "violations": []
     }
@@ -418,30 +504,15 @@
   "transition": {
     "samples": [
       0.001,
-      0.005,
-      0.006,
-      0.02,
-      0.024,
-      0.046,
-      0.08,
-      0.113,
-      0.139,
-      0.204,
-      0.287,
-      0.361,
-      0.871,
-      0.908,
-      0.936,
-      0.959,
-      0.975,
-      0.983,
-      0.993,
-      0.996,
-      0.999,
-      1,
+      0.011,
+      0.036,
+      0.082,
+      0.158,
+      0.27,
+      0.426,
       1
     ],
-    "intermediateCount": 13,
+    "intermediateCount": 5,
     "monotonic": true
   },
   "checks": {
@@ -641,11 +712,11 @@
       "viewportWidth": 1440
     },
     "picker:desktop-region-dark": {
-      "options": 4,
-      "pickerLeft": 654,
+      "options": 5,
+      "pickerLeft": 543,
       "pickerRight": 1140,
-      "activeLeft": 658,
-      "activeRight": 743,
+      "activeLeft": 547,
+      "activeRight": 632,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -657,7 +728,7 @@
         "bottom": 63
       },
       "picker": {
-        "left": 654,
+        "left": 543,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -690,11 +761,11 @@
       "viewportWidth": 1440
     },
     "picker:desktop-region-light": {
-      "options": 4,
-      "pickerLeft": 654,
+      "options": 5,
+      "pickerLeft": 543,
       "pickerRight": 1140,
-      "activeLeft": 658,
-      "activeRight": 743,
+      "activeLeft": 547,
+      "activeRight": 632,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -706,7 +777,7 @@
         "bottom": 63
       },
       "picker": {
-        "left": 654,
+        "left": 543,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -739,7 +810,7 @@
       "viewportWidth": 1440
     },
     "picker:mobile-region-dark": {
-      "options": 4,
+      "options": 5,
       "pickerLeft": 14,
       "pickerRight": 376,
       "activeLeft": 126,
@@ -783,11 +854,11 @@
       "viewportWidth": 390
     },
     "picker:desktop-region-broadband-dark": {
-      "options": 4,
-      "pickerLeft": 654,
+      "options": 5,
+      "pickerLeft": 543,
       "pickerRight": 1140,
-      "activeLeft": 989,
-      "activeRight": 1136,
+      "activeLeft": 878,
+      "activeRight": 1025,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -799,7 +870,7 @@
         "bottom": 79
       },
       "picker": {
-        "left": 654,
+        "left": 543,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -832,11 +903,11 @@
       "viewportWidth": 1440
     },
     "picker:desktop-region-broadband-light": {
-      "options": 4,
-      "pickerLeft": 654,
+      "options": 5,
+      "pickerLeft": 543,
       "pickerRight": 1140,
-      "activeLeft": 989,
-      "activeRight": 1136,
+      "activeLeft": 878,
+      "activeRight": 1025,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -848,7 +919,7 @@
         "bottom": 79
       },
       "picker": {
-        "left": 654,
+        "left": 543,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -881,11 +952,11 @@
       "viewportWidth": 1440
     },
     "picker:mobile-region-broadband-dark": {
-      "options": 4,
+      "options": 5,
       "pickerLeft": 14,
       "pickerRight": 376,
-      "activeLeft": 130,
-      "activeRight": 260,
+      "activeLeft": 81,
+      "activeRight": 212,
       "viewportWidth": 390,
       "scrollWidth": 390
     },
@@ -924,12 +995,154 @@
       "overlaps": [],
       "viewportWidth": 390
     },
-    "picker:desktop-region-context-dark": {
-      "options": 4,
-      "pickerLeft": 654,
+    "picker:desktop-region-provider-dark": {
+      "options": 5,
+      "pickerLeft": 543,
       "pickerRight": 1140,
-      "activeLeft": 658,
-      "activeRight": 743,
+      "activeLeft": 1027,
+      "activeRight": 1136,
+      "viewportWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "header:desktop-region-provider-dark": {
+      "sub": {
+        "left": 20,
+        "right": 460,
+        "top": 47,
+        "bottom": 79
+      },
+      "picker": {
+        "left": 543,
+        "right": 1140,
+        "top": 18,
+        "bottom": 58
+      },
+      "search": {
+        "left": 1150,
+        "right": 1370,
+        "top": 18,
+        "bottom": 58
+      },
+      "theme": {
+        "left": 1380,
+        "right": 1420,
+        "top": 18,
+        "bottom": 58
+      },
+      "crumb": {
+        "left": 20,
+        "right": 338,
+        "top": 88,
+        "bottom": 124
+      },
+      "placeholder": {
+        "text": "Search localities…",
+        "textWidth": 116,
+        "available": 190,
+        "fits": true
+      },
+      "overlaps": [],
+      "viewportWidth": 1440
+    },
+    "picker:desktop-region-provider-light": {
+      "options": 5,
+      "pickerLeft": 543,
+      "pickerRight": 1140,
+      "activeLeft": 1027,
+      "activeRight": 1136,
+      "viewportWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "header:desktop-region-provider-light": {
+      "sub": {
+        "left": 20,
+        "right": 460,
+        "top": 47,
+        "bottom": 79
+      },
+      "picker": {
+        "left": 543,
+        "right": 1140,
+        "top": 18,
+        "bottom": 58
+      },
+      "search": {
+        "left": 1150,
+        "right": 1370,
+        "top": 18,
+        "bottom": 58
+      },
+      "theme": {
+        "left": 1380,
+        "right": 1420,
+        "top": 18,
+        "bottom": 58
+      },
+      "crumb": {
+        "left": 20,
+        "right": 338,
+        "top": 88,
+        "bottom": 124
+      },
+      "placeholder": {
+        "text": "Search localities…",
+        "textWidth": 116,
+        "available": 190,
+        "fits": true
+      },
+      "overlaps": [],
+      "viewportWidth": 1440
+    },
+    "picker:mobile-region-provider-dark": {
+      "options": 5,
+      "pickerLeft": 14,
+      "pickerRight": 376,
+      "activeLeft": 214,
+      "activeRight": 309,
+      "viewportWidth": 390,
+      "scrollWidth": 390
+    },
+    "header:mobile-region-provider-dark": {
+      "sub": null,
+      "picker": {
+        "left": 14,
+        "right": 376,
+        "top": 39,
+        "bottom": 109
+      },
+      "search": {
+        "left": 154,
+        "right": 330,
+        "top": 115,
+        "bottom": 155
+      },
+      "theme": {
+        "left": 336,
+        "right": 376,
+        "top": 115,
+        "bottom": 155
+      },
+      "crumb": {
+        "left": 14,
+        "right": 313,
+        "top": 166,
+        "bottom": 201
+      },
+      "placeholder": {
+        "text": "Search localities…",
+        "textWidth": 116,
+        "available": 146,
+        "fits": true
+      },
+      "overlaps": [],
+      "viewportWidth": 390
+    },
+    "picker:desktop-region-context-dark": {
+      "options": 5,
+      "pickerLeft": 543,
+      "pickerRight": 1140,
+      "activeLeft": 547,
+      "activeRight": 632,
       "viewportWidth": 1440,
       "scrollWidth": 1440
     },
@@ -941,7 +1154,7 @@
         "bottom": 63
       },
       "picker": {
-        "left": 654,
+        "left": 543,
         "right": 1140,
         "top": 18,
         "bottom": 58
@@ -983,7 +1196,7 @@
     "resetView": {
       "stage": "idle",
       "rotation": [
-        20.9,
+        20.6,
         -18,
         0
       ],
@@ -991,7 +1204,7 @@
     },
     "gestures": {
       "maxFlickStepRadPerSec": 6.68,
-      "coastRadPerSec": 4.16,
+      "coastRadPerSec": 2.74,
       "twistStage": "idle",
       "twistGamma": -30.1,
       "pinchStage": "globe",
@@ -1020,52 +1233,84 @@
           "scale": 512,
           "center": [
             -103.6,
-            44.8
-          ]
-        },
-        {
-          "regionMix": 0,
-          "scale": 533,
-          "center": [
-            -103.2,
             44.7
           ]
         },
         {
           "regionMix": 0,
-          "scale": 601,
+          "scale": 512,
           "center": [
-            -102.3,
+            -103.6,
+            44.8
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 537,
+          "center": [
+            -103.2,
+            44.6
+          ]
+        },
+        {
+          "regionMix": 0,
+          "scale": 613,
+          "center": [
+            -102.1,
             44.4
           ]
         },
         {
           "regionMix": 0,
-          "scale": 773,
+          "scale": 802,
           "center": [
-            -100.2,
-            43.8
+            -99.9,
+            43.7
           ]
         },
         {
           "regionMix": 0,
-          "scale": 1191,
+          "scale": 980,
           "center": [
-            -96.7,
-            42.9
+            -98.3,
+            43.3
           ]
         },
         {
-          "regionMix": 0.01,
-          "scale": 2308,
+          "regionMix": 0,
+          "scale": 1263,
           "center": [
-            -91.4,
-            41.4
+            -96.3,
+            42.7
           ]
         },
         {
-          "regionMix": 0.79,
-          "scale": 6793,
+          "regionMix": 0.04,
+          "scale": 2512,
+          "center": [
+            -90.7,
+            41.2
+          ]
+        },
+        {
+          "regionMix": 0.51,
+          "scale": 4865,
+          "center": [
+            -79.5,
+            38
+          ]
+        },
+        {
+          "regionMix": 0.81,
+          "scale": 7068,
+          "center": [
+            -79.5,
+            38
+          ]
+        },
+        {
+          "regionMix": 0.95,
+          "scale": 9010,
           "center": [
             -79.5,
             38
@@ -1073,7 +1318,7 @@
         },
         {
           "regionMix": 0.99,
-          "scale": 9995,
+          "scale": 10366,
           "center": [
             -79.5,
             38
@@ -1081,7 +1326,15 @@
         },
         {
           "regionMix": 1,
-          "scale": 11251,
+          "scale": 10974,
+          "center": [
+            -79.5,
+            38
+          ]
+        },
+        {
+          "regionMix": 1,
+          "scale": 11267,
           "center": [
             -79.5,
             38

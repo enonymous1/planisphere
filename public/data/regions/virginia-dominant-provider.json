@@ -1,0 +1,1745 @@
+{
+ "metadata": {
+  "pack": "virginia",
+  "dataset": "dominant-provider",
+  "indicator": "top_provider_share_pct: owner-grouped top wired provider reach, share of locations with a wired residential 100/20 Mbps offer",
+  "license": "Public (FCC BDC; no copyright restriction, attribution requested)",
+  "note": "Provider-reported maximum advertised speeds, FCC Broadband Data Collection as of June 30, 2026 (November 2026 revision), via the CORI cori.data.fcc mirror. Numerator is locations where the largest owner-grouped wired provider reports a residential wired 100/20 Mbps or faster offer; denominator is locations with any wired 100/20 offer. Reach is not subscribers or exclusivity and provider reaches can sum above 100 percent. Brands sharing an FCC provider_id are grouped. Cox is labeled Cox (now Spectrum) because this vintage predates the August 20, 2026 Charter-Cox merger close. County aggregates only; no Fabric location data.",
+  "source": "FCC Broadband Data Collection via CORI cori.data.fcc mirror (June 30, 2026 vintage, November 2026 revision)",
+  "sourceUrl": "https://broadbandmap.fcc.gov/about",
+  "title": "Top wired provider reach by Virginia locality",
+  "year": 2026
+ },
+ "regions": [
+  {
+   "id": "51001",
+   "slug": "accomack-county",
+   "name": "Accomack County",
+   "value": 85.12,
+   "context": {
+    "dominant_provider": "Eastern Shore of Virginia Broadband Authority",
+    "cable_only_share_pct": 14.64,
+    "single_brand_share_pct": 34.79,
+    "effective_providers": 2.012,
+    "wired_locations": 19415
+   }
+  },
+  {
+   "id": "51003",
+   "slug": "albemarle-county",
+   "name": "Albemarle County",
+   "value": 77.29,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 41.98,
+    "single_brand_share_pct": 65.54,
+    "effective_providers": 2.785,
+    "wired_locations": 34634
+   }
+  },
+  {
+   "id": "51510",
+   "slug": "alexandria-city",
+   "name": "Alexandria City",
+   "value": 99.96,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 17.43,
+    "single_brand_share_pct": 17.44,
+    "effective_providers": 2.44,
+    "wired_locations": 24621
+   }
+  },
+  {
+   "id": "51005",
+   "slug": "alleghany-county",
+   "name": "Alleghany County",
+   "value": 85.25,
+   "context": {
+    "dominant_provider": "Lumos",
+    "cable_only_share_pct": 14.51,
+    "single_brand_share_pct": 44.55,
+    "effective_providers": 1.982,
+    "wired_locations": 7012
+   }
+  },
+  {
+   "id": "51007",
+   "slug": "amelia-county",
+   "name": "Amelia County",
+   "value": 83.38,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 64.36,
+    "single_brand_share_pct": 81.14,
+    "effective_providers": 1.995,
+    "wired_locations": 2232
+   }
+  },
+  {
+   "id": "51009",
+   "slug": "amherst-county",
+   "name": "Amherst County",
+   "value": 61.21,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 59.58,
+    "single_brand_share_pct": 98.6,
+    "effective_providers": 1.918,
+    "wired_locations": 14778
+   }
+  },
+  {
+   "id": "51011",
+   "slug": "appomattox-county",
+   "name": "Appomattox County",
+   "value": 68.52,
+   "context": {
+    "dominant_provider": "Firefly Fiber Broadband",
+    "cable_only_share_pct": 31,
+    "single_brand_share_pct": 85.63,
+    "effective_providers": 1.928,
+    "wired_locations": 7535
+   }
+  },
+  {
+   "id": "51013",
+   "slug": "arlington-county",
+   "name": "Arlington County",
+   "value": 99.88,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 5.13,
+    "single_brand_share_pct": 5.24,
+    "effective_providers": 2.012,
+    "wired_locations": 36588
+   }
+  },
+  {
+   "id": "51015",
+   "slug": "augusta-county",
+   "name": "Augusta County",
+   "value": 77.21,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 36.05,
+    "single_brand_share_pct": 59.6,
+    "effective_providers": 2.704,
+    "wired_locations": 26990
+   }
+  },
+  {
+   "id": "51017",
+   "slug": "bath-county",
+   "name": "Bath County",
+   "value": 77.95,
+   "context": {
+    "dominant_provider": "BARC Connects",
+    "cable_only_share_pct": 0,
+    "single_brand_share_pct": 55.24,
+    "effective_providers": 2.403,
+    "wired_locations": 3016
+   }
+  },
+  {
+   "id": "51019",
+   "slug": "bedford-county",
+   "name": "Bedford County",
+   "value": 62.84,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 48.09,
+    "single_brand_share_pct": 64.74,
+    "effective_providers": 2.983,
+    "wired_locations": 30644
+   }
+  },
+  {
+   "id": "51021",
+   "slug": "bland-county",
+   "name": "Bland County",
+   "value": 70.46,
+   "context": {
+    "dominant_provider": "GigaBeam Networks",
+    "cable_only_share_pct": 15.22,
+    "single_brand_share_pct": 76.87,
+    "effective_providers": 2.359,
+    "wired_locations": 1872
+   }
+  },
+  {
+   "id": "51023",
+   "slug": "botetourt-county",
+   "name": "Botetourt County",
+   "value": 68.37,
+   "context": {
+    "dominant_provider": "Lumos",
+    "cable_only_share_pct": 23.27,
+    "single_brand_share_pct": 53.02,
+    "effective_providers": 2.437,
+    "wired_locations": 14054
+   }
+  },
+  {
+   "id": "51520",
+   "slug": "bristol-city",
+   "name": "Bristol City",
+   "value": 99.31,
+   "context": {
+    "dominant_provider": "Point Broadband",
+    "cable_only_share_pct": 0.48,
+    "single_brand_share_pct": 4.45,
+    "effective_providers": 2.977,
+    "wired_locations": 7918
+   }
+  },
+  {
+   "id": "51025",
+   "slug": "brunswick-county",
+   "name": "Brunswick County",
+   "value": 69.42,
+   "context": {
+    "dominant_provider": "Empower",
+    "cable_only_share_pct": 22.82,
+    "single_brand_share_pct": 94.66,
+    "effective_providers": 1.984,
+    "wired_locations": 5300
+   }
+  },
+  {
+   "id": "51027",
+   "slug": "buchanan-county",
+   "name": "Buchanan County",
+   "value": 70.44,
+   "context": {
+    "dominant_provider": "Point Broadband",
+    "cable_only_share_pct": 24.91,
+    "single_brand_share_pct": 47.61,
+    "effective_providers": 2.541,
+    "wired_locations": 9044
+   }
+  },
+  {
+   "id": "51029",
+   "slug": "buckingham-county",
+   "name": "Buckingham County",
+   "value": 83.16,
+   "context": {
+    "dominant_provider": "Firefly Fiber Broadband",
+    "cable_only_share_pct": 16.4,
+    "single_brand_share_pct": 88.34,
+    "effective_providers": 1.668,
+    "wired_locations": 6817
+   }
+  },
+  {
+   "id": "51530",
+   "slug": "buena-vista-city",
+   "name": "Buena Vista City",
+   "value": 99.6,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 7.15,
+    "single_brand_share_pct": 7.57,
+    "effective_providers": 2.007,
+    "wired_locations": 2723
+   }
+  },
+  {
+   "id": "51031",
+   "slug": "campbell-county",
+   "name": "Campbell County",
+   "value": 82.39,
+   "context": {
+    "dominant_provider": "Glo Fiber + Shentel",
+    "cable_only_share_pct": 55.52,
+    "single_brand_share_pct": 40.52,
+    "effective_providers": 2.393,
+    "wired_locations": 21792
+   }
+  },
+  {
+   "id": "51033",
+   "slug": "caroline-county",
+   "name": "Caroline County",
+   "value": 52.71,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 64.72,
+    "single_brand_share_pct": 98.83,
+    "effective_providers": 2.275,
+    "wired_locations": 11183
+   }
+  },
+  {
+   "id": "51035",
+   "slug": "carroll-county",
+   "name": "Carroll County",
+   "value": 59.96,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 37.09,
+    "single_brand_share_pct": 81.67,
+    "effective_providers": 3.078,
+    "wired_locations": 9941
+   }
+  },
+  {
+   "id": "51036",
+   "slug": "charles-city-county",
+   "name": "Charles City County",
+   "value": 99.84,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 94.48,
+    "single_brand_share_pct": 98.26,
+    "effective_providers": 1.038,
+    "wired_locations": 2531
+   }
+  },
+  {
+   "id": "51037",
+   "slug": "charlotte-county",
+   "name": "Charlotte County",
+   "value": 85.52,
+   "context": {
+    "dominant_provider": "RiverStreet",
+    "cable_only_share_pct": 8.09,
+    "single_brand_share_pct": 66.97,
+    "effective_providers": 2.212,
+    "wired_locations": 5803
+   }
+  },
+  {
+   "id": "51540",
+   "slug": "charlottesville-city",
+   "name": "Charlottesville City",
+   "value": 99.94,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 23.21,
+    "single_brand_share_pct": 23.34,
+    "effective_providers": 2.786,
+    "wired_locations": 13075
+   }
+  },
+  {
+   "id": "51550",
+   "slug": "chesapeake-city",
+   "name": "Chesapeake City",
+   "value": 97.6,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 9.03,
+    "single_brand_share_pct": 13.36,
+    "effective_providers": 2.435,
+    "wired_locations": 78129
+   }
+  },
+  {
+   "id": "51041",
+   "slug": "chesterfield-county",
+   "name": "Chesterfield County",
+   "value": 97.77,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 12.04,
+    "single_brand_share_pct": 14.58,
+    "effective_providers": 1.994,
+    "wired_locations": 130089
+   }
+  },
+  {
+   "id": "51043",
+   "slug": "clarke-county",
+   "name": "Clarke County",
+   "value": 97.67,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 59.96,
+    "single_brand_share_pct": 68.05,
+    "effective_providers": 1.709,
+    "wired_locations": 3866
+   }
+  },
+  {
+   "id": "51570",
+   "slug": "colonial-heights-city",
+   "name": "Colonial Heights City",
+   "value": 100,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 99.94,
+    "single_brand_share_pct": 100,
+    "effective_providers": 1,
+    "wired_locations": 6968
+   }
+  },
+  {
+   "id": "51580",
+   "slug": "covington-city",
+   "name": "Covington City",
+   "value": 99.18,
+   "context": {
+    "dominant_provider": "Glo Fiber + Shentel",
+    "cable_only_share_pct": 13.2,
+    "single_brand_share_pct": 14.16,
+    "effective_providers": 1.992,
+    "wired_locations": 3178
+   }
+  },
+  {
+   "id": "51045",
+   "slug": "craig-county",
+   "name": "Craig County",
+   "value": 85.56,
+   "context": {
+    "dominant_provider": "RiverStreet",
+    "cable_only_share_pct": 67.79,
+    "single_brand_share_pct": 100,
+    "effective_providers": 1.346,
+    "wired_locations": 637
+   }
+  },
+  {
+   "id": "51047",
+   "slug": "culpeper-county",
+   "name": "Culpeper County",
+   "value": 90.59,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 36.62,
+    "single_brand_share_pct": 46.9,
+    "effective_providers": 1.95,
+    "wired_locations": 15765
+   }
+  },
+  {
+   "id": "51049",
+   "slug": "cumberland-county",
+   "name": "Cumberland County",
+   "value": 67.98,
+   "context": {
+    "dominant_provider": "Firefly Fiber Broadband",
+    "cable_only_share_pct": 3.14,
+    "single_brand_share_pct": 80.64,
+    "effective_providers": 2.605,
+    "wired_locations": 3363
+   }
+  },
+  {
+   "id": "51590",
+   "slug": "danville-city",
+   "name": "Danville City",
+   "value": 99.63,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 54.41,
+    "single_brand_share_pct": 54.34,
+    "effective_providers": 1.774,
+    "wired_locations": 18681
+   }
+  },
+  {
+   "id": "51051",
+   "slug": "dickenson-county",
+   "name": "Dickenson County",
+   "value": 76.3,
+   "context": {
+    "dominant_provider": "Point Broadband",
+    "cable_only_share_pct": 5.66,
+    "single_brand_share_pct": 45.96,
+    "effective_providers": 2.783,
+    "wired_locations": 6232
+   }
+  },
+  {
+   "id": "51053",
+   "slug": "dinwiddie-county",
+   "name": "Dinwiddie County",
+   "value": 84.57,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 74.47,
+    "single_brand_share_pct": 98.67,
+    "effective_providers": 1.382,
+    "wired_locations": 7539
+   }
+  },
+  {
+   "id": "51595",
+   "slug": "emporia-city",
+   "name": "Emporia City",
+   "value": 98.78,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 81.81,
+    "single_brand_share_pct": 83.27,
+    "effective_providers": 1.358,
+    "wired_locations": 2450
+   }
+  },
+  {
+   "id": "51057",
+   "slug": "essex-county",
+   "name": "Essex County",
+   "value": 99.93,
+   "context": {
+    "dominant_provider": "Breezeline",
+    "cable_only_share_pct": 57.61,
+    "single_brand_share_pct": 99.91,
+    "effective_providers": 1.003,
+    "wired_locations": 4580
+   }
+  },
+  {
+   "id": "51600",
+   "slug": "fairfax-city",
+   "name": "Fairfax City",
+   "value": 98.18,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 2.81,
+    "single_brand_share_pct": 4.79,
+    "effective_providers": 2.001,
+    "wired_locations": 6592
+   }
+  },
+  {
+   "id": "51059",
+   "slug": "fairfax-county",
+   "name": "Fairfax County",
+   "value": 97.01,
+   "context": {
+    "dominant_provider": "Verizon",
+    "cable_only_share_pct": 2.95,
+    "single_brand_share_pct": 4.78,
+    "effective_providers": 2.091,
+    "wired_locations": 250936
+   }
+  },
+  {
+   "id": "51610",
+   "slug": "falls-church-city",
+   "name": "Falls Church City",
+   "value": 98.07,
+   "context": {
+    "dominant_provider": "Verizon",
+    "cable_only_share_pct": 1.9,
+    "single_brand_share_pct": 1.36,
+    "effective_providers": 3.081,
+    "wired_locations": 3318
+   }
+  },
+  {
+   "id": "51061",
+   "slug": "fauquier-county",
+   "name": "Fauquier County",
+   "value": 94.48,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 70.74,
+    "single_brand_share_pct": 84.24,
+    "effective_providers": 1.462,
+    "wired_locations": 18219
+   }
+  },
+  {
+   "id": "51063",
+   "slug": "floyd-county",
+   "name": "Floyd County",
+   "value": 99.94,
+   "context": {
+    "dominant_provider": "Citizens Telephone Cooperative",
+    "cable_only_share_pct": 0.06,
+    "single_brand_share_pct": 99.88,
+    "effective_providers": 1.004,
+    "wired_locations": 8395
+   }
+  },
+  {
+   "id": "51065",
+   "slug": "fluvanna-county",
+   "name": "Fluvanna County",
+   "value": 94.26,
+   "context": {
+    "dominant_provider": "Firefly Fiber Broadband",
+    "cable_only_share_pct": 4.31,
+    "single_brand_share_pct": 39.42,
+    "effective_providers": 2.001,
+    "wired_locations": 11592
+   }
+  },
+  {
+   "id": "51620",
+   "slug": "franklin-city",
+   "name": "Franklin City",
+   "value": 100,
+   "context": {
+    "dominant_provider": "Spectrum",
+    "cable_only_share_pct": 98.99,
+    "single_brand_share_pct": 100,
+    "effective_providers": 1,
+    "wired_locations": 3060
+   }
+  },
+  {
+   "id": "51067",
+   "slug": "franklin-county",
+   "name": "Franklin County",
+   "value": 99.39,
+   "context": {
+    "dominant_provider": "Glo Fiber + Shentel",
+    "cable_only_share_pct": 75.45,
+    "single_brand_share_pct": 99.73,
+    "effective_providers": 1.018,
+    "wired_locations": 22238
+   }
+  },
+  {
+   "id": "51069",
+   "slug": "frederick-county",
+   "name": "Frederick County",
+   "value": 97.56,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 30.76,
+    "single_brand_share_pct": 38.27,
+    "effective_providers": 2.429,
+    "wired_locations": 30719
+   }
+  },
+  {
+   "id": "51630",
+   "slug": "fredericksburg-city",
+   "name": "Fredericksburg City",
+   "value": 90.97,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 10.12,
+    "single_brand_share_pct": 15.9,
+    "effective_providers": 2.231,
+    "wired_locations": 7139
+   }
+  },
+  {
+   "id": "51640",
+   "slug": "galax-city",
+   "name": "Galax City",
+   "value": 98.46,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 9.66,
+    "single_brand_share_pct": 11.01,
+    "effective_providers": 2.447,
+    "wired_locations": 3051
+   }
+  },
+  {
+   "id": "51071",
+   "slug": "giles-county",
+   "name": "Giles County",
+   "value": 71.18,
+   "context": {
+    "dominant_provider": "Optimum",
+    "cable_only_share_pct": 55.71,
+    "single_brand_share_pct": 92.02,
+    "effective_providers": 1.817,
+    "wired_locations": 6569
+   }
+  },
+  {
+   "id": "51073",
+   "slug": "gloucester-county",
+   "name": "Gloucester County",
+   "value": 99.98,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 92.61,
+    "single_brand_share_pct": 100,
+    "effective_providers": 1,
+    "wired_locations": 13646
+   }
+  },
+  {
+   "id": "51075",
+   "slug": "goochland-county",
+   "name": "Goochland County",
+   "value": 63.66,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 48.9,
+    "single_brand_share_pct": 86.7,
+    "effective_providers": 2.202,
+    "wired_locations": 11546
+   }
+  },
+  {
+   "id": "51077",
+   "slug": "grayson-county",
+   "name": "Grayson County",
+   "value": 66.36,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 32.44,
+    "single_brand_share_pct": 75.74,
+    "effective_providers": 2.716,
+    "wired_locations": 5000
+   }
+  },
+  {
+   "id": "51079",
+   "slug": "greene-county",
+   "name": "Greene County",
+   "value": 64.78,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 51.17,
+    "single_brand_share_pct": 85.53,
+    "effective_providers": 2.396,
+    "wired_locations": 8342
+   }
+  },
+  {
+   "id": "51081",
+   "slug": "greensville-county",
+   "name": "Greensville County",
+   "value": 48.09,
+   "context": {
+    "dominant_provider": "Empower",
+    "cable_only_share_pct": 3.54,
+    "single_brand_share_pct": 55.03,
+    "effective_providers": 3.846,
+    "wired_locations": 3431
+   }
+  },
+  {
+   "id": "51083",
+   "slug": "halifax-county",
+   "name": "Halifax County",
+   "value": 69.2,
+   "context": {
+    "dominant_provider": "Empower",
+    "cable_only_share_pct": 11.85,
+    "single_brand_share_pct": 72.5,
+    "effective_providers": 2.45,
+    "wired_locations": 18670
+   }
+  },
+  {
+   "id": "51650",
+   "slug": "hampton-city",
+   "name": "Hampton City",
+   "value": 97.06,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 27.7,
+    "single_brand_share_pct": 30.89,
+    "effective_providers": 1.957,
+    "wired_locations": 44428
+   }
+  },
+  {
+   "id": "51085",
+   "slug": "hanover-county",
+   "name": "Hanover County",
+   "value": 82.5,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 27.4,
+    "single_brand_share_pct": 42.24,
+    "effective_providers": 2.947,
+    "wired_locations": 41849
+   }
+  },
+  {
+   "id": "51660",
+   "slug": "harrisonburg-city",
+   "name": "Harrisonburg City",
+   "value": 99.87,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 25,
+    "single_brand_share_pct": 25.4,
+    "effective_providers": 1.959,
+    "wired_locations": 11636
+   }
+  },
+  {
+   "id": "51087",
+   "slug": "henrico-county",
+   "name": "Henrico County",
+   "value": 99.21,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 8.72,
+    "single_brand_share_pct": 9.58,
+    "effective_providers": 1.996,
+    "wired_locations": 103263
+   }
+  },
+  {
+   "id": "51089",
+   "slug": "henry-county",
+   "name": "Henry County",
+   "value": 99.19,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 60.77,
+    "single_brand_share_pct": 62.7,
+    "effective_providers": 1.671,
+    "wired_locations": 22458
+   }
+  },
+  {
+   "id": "51091",
+   "slug": "highland-county",
+   "name": "Highland County",
+   "value": 68.77,
+   "context": {
+    "dominant_provider": "Highland Telephone Cooperative",
+    "cable_only_share_pct": 0,
+    "single_brand_share_pct": 99.55,
+    "effective_providers": 1.779,
+    "wired_locations": 2014
+   }
+  },
+  {
+   "id": "51670",
+   "slug": "hopewell-city",
+   "name": "Hopewell City",
+   "value": 99.83,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 43.31,
+    "single_brand_share_pct": 43.51,
+    "effective_providers": 1.859,
+    "wired_locations": 8809
+   }
+  },
+  {
+   "id": "51093",
+   "slug": "isle-of-wight-county",
+   "name": "Isle of Wight County",
+   "value": 99.8,
+   "context": {
+    "dominant_provider": "Spectrum",
+    "cable_only_share_pct": 78.29,
+    "single_brand_share_pct": 98.56,
+    "effective_providers": 1.033,
+    "wired_locations": 15495
+   }
+  },
+  {
+   "id": "51095",
+   "slug": "james-city-county",
+   "name": "James City County",
+   "value": 99.15,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 40.95,
+    "single_brand_share_pct": 46.66,
+    "effective_providers": 1.97,
+    "wired_locations": 29362
+   }
+  },
+  {
+   "id": "51097",
+   "slug": "king-and-queen-county",
+   "name": "King and Queen County",
+   "value": 98.39,
+   "context": {
+    "dominant_provider": "RiverStreet",
+    "cable_only_share_pct": 1.46,
+    "single_brand_share_pct": 81.25,
+    "effective_providers": 1.421,
+    "wired_locations": 3302
+   }
+  },
+  {
+   "id": "51099",
+   "slug": "king-george-county",
+   "name": "King George County",
+   "value": 76.15,
+   "context": {
+    "dominant_provider": "Breezeline",
+    "cable_only_share_pct": 68.71,
+    "single_brand_share_pct": 96.41,
+    "effective_providers": 1.727,
+    "wired_locations": 9186
+   }
+  },
+  {
+   "id": "51101",
+   "slug": "king-william-county",
+   "name": "King William County",
+   "value": 52.13,
+   "context": {
+    "dominant_provider": "Breezeline",
+    "cable_only_share_pct": 23.75,
+    "single_brand_share_pct": 96.2,
+    "effective_providers": 2.672,
+    "wired_locations": 6847
+   }
+  },
+  {
+   "id": "51103",
+   "slug": "lancaster-county",
+   "name": "Lancaster County",
+   "value": 68.33,
+   "context": {
+    "dominant_provider": "Breezeline",
+    "cable_only_share_pct": 53.51,
+    "single_brand_share_pct": 86.57,
+    "effective_providers": 1.92,
+    "wired_locations": 7192
+   }
+  },
+  {
+   "id": "51105",
+   "slug": "lee-county",
+   "name": "Lee County",
+   "value": 81.21,
+   "context": {
+    "dominant_provider": "Point Broadband",
+    "cable_only_share_pct": 1.18,
+    "single_brand_share_pct": 17.31,
+    "effective_providers": 2.716,
+    "wired_locations": 12097
+   }
+  },
+  {
+   "id": "51678",
+   "slug": "lexington-city",
+   "name": "Lexington City",
+   "value": 99.68,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 8.5,
+    "single_brand_share_pct": 8.68,
+    "effective_providers": 2.513,
+    "wired_locations": 2211
+   }
+  },
+  {
+   "id": "51107",
+   "slug": "loudoun-county",
+   "name": "Loudoun County",
+   "value": 87.25,
+   "context": {
+    "dominant_provider": "Verizon",
+    "cable_only_share_pct": 9.25,
+    "single_brand_share_pct": 30.66,
+    "effective_providers": 2.025,
+    "wired_locations": 102040
+   }
+  },
+  {
+   "id": "51109",
+   "slug": "louisa-county",
+   "name": "Louisa County",
+   "value": 86.59,
+   "context": {
+    "dominant_provider": "Firefly Fiber Broadband",
+    "cable_only_share_pct": 13.37,
+    "single_brand_share_pct": 82.89,
+    "effective_providers": 1.711,
+    "wired_locations": 19827
+   }
+  },
+  {
+   "id": "51111",
+   "slug": "lunenburg-county",
+   "name": "Lunenburg County",
+   "value": 58.72,
+   "context": {
+    "dominant_provider": "Planet Networks",
+    "cable_only_share_pct": 9.56,
+    "single_brand_share_pct": 52.79,
+    "effective_providers": 3.6,
+    "wired_locations": 3387
+   }
+  },
+  {
+   "id": "51680",
+   "slug": "lynchburg-city",
+   "name": "Lynchburg City",
+   "value": 98.41,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 18.17,
+    "single_brand_share_pct": 19.66,
+    "effective_providers": 2.016,
+    "wired_locations": 25161
+   }
+  },
+  {
+   "id": "51113",
+   "slug": "madison-county",
+   "name": "Madison County",
+   "value": 68.27,
+   "context": {
+    "dominant_provider": "Firefly Fiber Broadband",
+    "cable_only_share_pct": 31.27,
+    "single_brand_share_pct": 94.13,
+    "effective_providers": 1.845,
+    "wired_locations": 6354
+   }
+  },
+  {
+   "id": "51683",
+   "slug": "manassas-city",
+   "name": "Manassas City",
+   "value": 99.51,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 13.97,
+    "single_brand_share_pct": 14.47,
+    "effective_providers": 1.989,
+    "wired_locations": 9495
+   }
+  },
+  {
+   "id": "51685",
+   "slug": "manassas-park-city",
+   "name": "Manassas Park City",
+   "value": 99.86,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 5.79,
+    "single_brand_share_pct": 5.95,
+    "effective_providers": 1.998,
+    "wired_locations": 3529
+   }
+  },
+  {
+   "id": "51690",
+   "slug": "martinsville-city",
+   "name": "Martinsville City",
+   "value": 99.74,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 4.15,
+    "single_brand_share_pct": 4.41,
+    "effective_providers": 1.999,
+    "wired_locations": 6164
+   }
+  },
+  {
+   "id": "51115",
+   "slug": "mathews-county",
+   "name": "Mathews County",
+   "value": 100,
+   "context": {
+    "dominant_provider": "Breezeline",
+    "cable_only_share_pct": 89.02,
+    "single_brand_share_pct": 100,
+    "effective_providers": 1,
+    "wired_locations": 4729
+   }
+  },
+  {
+   "id": "51117",
+   "slug": "mecklenburg-county",
+   "name": "Mecklenburg County",
+   "value": 67.7,
+   "context": {
+    "dominant_provider": "Empower",
+    "cable_only_share_pct": 18.81,
+    "single_brand_share_pct": 83.87,
+    "effective_providers": 2.454,
+    "wired_locations": 19766
+   }
+  },
+  {
+   "id": "51119",
+   "slug": "middlesex-county",
+   "name": "Middlesex County",
+   "value": 87.34,
+   "context": {
+    "dominant_provider": "Breezeline",
+    "cable_only_share_pct": 76.64,
+    "single_brand_share_pct": 98.75,
+    "effective_providers": 1.31,
+    "wired_locations": 5855
+   }
+  },
+  {
+   "id": "51121",
+   "slug": "montgomery-county",
+   "name": "Montgomery County",
+   "value": 89.6,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 76.31,
+    "single_brand_share_pct": 48.58,
+    "effective_providers": 2.092,
+    "wired_locations": 27767
+   }
+  },
+  {
+   "id": "51125",
+   "slug": "nelson-county",
+   "name": "Nelson County",
+   "value": 99.39,
+   "context": {
+    "dominant_provider": "Firefly Fiber Broadband",
+    "cable_only_share_pct": 0,
+    "single_brand_share_pct": 69.76,
+    "effective_providers": 1.634,
+    "wired_locations": 10031
+   }
+  },
+  {
+   "id": "51127",
+   "slug": "new-kent-county",
+   "name": "New Kent County",
+   "value": 100,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 3.07,
+    "single_brand_share_pct": 97.71,
+    "effective_providers": 1.046,
+    "wired_locations": 10045
+   }
+  },
+  {
+   "id": "51700",
+   "slug": "newport-news-city",
+   "name": "Newport News City",
+   "value": 96.94,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 4.51,
+    "single_brand_share_pct": 7.66,
+    "effective_providers": 2,
+    "wired_locations": 48205
+   }
+  },
+  {
+   "id": "51710",
+   "slug": "norfolk-city",
+   "name": "Norfolk City",
+   "value": 99.89,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 84.59,
+    "single_brand_share_pct": 96.79,
+    "effective_providers": 1.066,
+    "wired_locations": 57861
+   }
+  },
+  {
+   "id": "51131",
+   "slug": "northampton-county",
+   "name": "Northampton County",
+   "value": 89.27,
+   "context": {
+    "dominant_provider": "Eastern Shore of Virginia Broadband Authority",
+    "cable_only_share_pct": 10.6,
+    "single_brand_share_pct": 37.12,
+    "effective_providers": 1.982,
+    "wired_locations": 7502
+   }
+  },
+  {
+   "id": "51133",
+   "slug": "northumberland-county",
+   "name": "Northumberland County",
+   "value": 80.62,
+   "context": {
+    "dominant_provider": "Breezeline",
+    "cable_only_share_pct": 67.95,
+    "single_brand_share_pct": 90.91,
+    "effective_providers": 1.628,
+    "wired_locations": 7885
+   }
+  },
+  {
+   "id": "51720",
+   "slug": "norton-city",
+   "name": "Norton City",
+   "value": 99.35,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 17.27,
+    "single_brand_share_pct": 17.92,
+    "effective_providers": 2.728,
+    "wired_locations": 1691
+   }
+  },
+  {
+   "id": "51135",
+   "slug": "nottoway-county",
+   "name": "Nottoway County",
+   "value": 87.8,
+   "context": {
+    "dominant_provider": "Brightspeed",
+    "cable_only_share_pct": 10.97,
+    "single_brand_share_pct": 46.15,
+    "effective_providers": 1.991,
+    "wired_locations": 4977
+   }
+  },
+  {
+   "id": "51137",
+   "slug": "orange-county",
+   "name": "Orange County",
+   "value": 70.61,
+   "context": {
+    "dominant_provider": "FiberLync",
+    "cable_only_share_pct": 28.56,
+    "single_brand_share_pct": 65.13,
+    "effective_providers": 2.048,
+    "wired_locations": 15671
+   }
+  },
+  {
+   "id": "51139",
+   "slug": "page-county",
+   "name": "Page County",
+   "value": 99.92,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 82.39,
+    "single_brand_share_pct": 87.62,
+    "effective_providers": 1.246,
+    "wired_locations": 7706
+   }
+  },
+  {
+   "id": "51141",
+   "slug": "patrick-county",
+   "name": "Patrick County",
+   "value": 55.7,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 49.39,
+    "single_brand_share_pct": 99.52,
+    "effective_providers": 2.286,
+    "wired_locations": 4126
+   }
+  },
+  {
+   "id": "51730",
+   "slug": "petersburg-city",
+   "name": "Petersburg City",
+   "value": 100,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 94.41,
+    "single_brand_share_pct": 94.8,
+    "effective_providers": 1.104,
+    "wired_locations": 12510
+   }
+  },
+  {
+   "id": "51143",
+   "slug": "pittsylvania-county",
+   "name": "Pittsylvania County",
+   "value": 58.48,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 53.92,
+    "single_brand_share_pct": 70.71,
+    "effective_providers": 2.973,
+    "wired_locations": 23338
+   }
+  },
+  {
+   "id": "51735",
+   "slug": "poquoson-city",
+   "name": "Poquoson City",
+   "value": 97.26,
+   "context": {
+    "dominant_provider": "Verizon",
+    "cable_only_share_pct": 2.73,
+    "single_brand_share_pct": 10.17,
+    "effective_providers": 1.999,
+    "wired_locations": 5082
+   }
+  },
+  {
+   "id": "51740",
+   "slug": "portsmouth-city",
+   "name": "Portsmouth City",
+   "value": 97.04,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 8.74,
+    "single_brand_share_pct": 12.48,
+    "effective_providers": 2.429,
+    "wired_locations": 32499
+   }
+  },
+  {
+   "id": "51145",
+   "slug": "powhatan-county",
+   "name": "Powhatan County",
+   "value": 81.62,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 67.93,
+    "single_brand_share_pct": 87.43,
+    "effective_providers": 1.733,
+    "wired_locations": 11754
+   }
+  },
+  {
+   "id": "51147",
+   "slug": "prince-edward-county",
+   "name": "Prince Edward County",
+   "value": 75.43,
+   "context": {
+    "dominant_provider": "Planet Networks",
+    "cable_only_share_pct": 6.91,
+    "single_brand_share_pct": 63.5,
+    "effective_providers": 2.652,
+    "wired_locations": 7221
+   }
+  },
+  {
+   "id": "51149",
+   "slug": "prince-george-county",
+   "name": "Prince George County",
+   "value": 74.09,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 56.42,
+    "single_brand_share_pct": 83.34,
+    "effective_providers": 1.877,
+    "wired_locations": 11340
+   }
+  },
+  {
+   "id": "51153",
+   "slug": "prince-william-county",
+   "name": "Prince William County",
+   "value": 95.62,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 5.89,
+    "single_brand_share_pct": 10.39,
+    "effective_providers": 2.033,
+    "wired_locations": 113105
+   }
+  },
+  {
+   "id": "51155",
+   "slug": "pulaski-county",
+   "name": "Pulaski County",
+   "value": 74.53,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 67.74,
+    "single_brand_share_pct": 80.09,
+    "effective_providers": 2.159,
+    "wired_locations": 13979
+   }
+  },
+  {
+   "id": "51750",
+   "slug": "radford-city",
+   "name": "Radford City",
+   "value": 99.93,
+   "context": {
+    "dominant_provider": "Glo Fiber + Shentel",
+    "cable_only_share_pct": 9.73,
+    "single_brand_share_pct": 88.37,
+    "effective_providers": 1.231,
+    "wired_locations": 4178
+   }
+  },
+  {
+   "id": "51157",
+   "slug": "rappahannock-county",
+   "name": "Rappahannock County",
+   "value": 89.5,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 85.87,
+    "single_brand_share_pct": 100,
+    "effective_providers": 1.232,
+    "wired_locations": 1800
+   }
+  },
+  {
+   "id": "51760",
+   "slug": "richmond-city",
+   "name": "Richmond City",
+   "value": 99.35,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 8.94,
+    "single_brand_share_pct": 9.63,
+    "effective_providers": 1.996,
+    "wired_locations": 65064
+   }
+  },
+  {
+   "id": "51159",
+   "slug": "richmond-county",
+   "name": "Richmond County",
+   "value": 54.13,
+   "context": {
+    "dominant_provider": "All Points Broadband",
+    "cable_only_share_pct": 37.98,
+    "single_brand_share_pct": 98.04,
+    "effective_providers": 1.992,
+    "wired_locations": 3157
+   }
+  },
+  {
+   "id": "51770",
+   "slug": "roanoke-city",
+   "name": "Roanoke City",
+   "value": 95.99,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 5.31,
+    "single_brand_share_pct": 9.38,
+    "effective_providers": 2.132,
+    "wired_locations": 34664
+   }
+  },
+  {
+   "id": "51161",
+   "slug": "roanoke-county",
+   "name": "Roanoke County",
+   "value": 81.28,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 29.75,
+    "single_brand_share_pct": 34.83,
+    "effective_providers": 2.412,
+    "wired_locations": 35911
+   }
+  },
+  {
+   "id": "51163",
+   "slug": "rockbridge-county",
+   "name": "Rockbridge County",
+   "value": 68.02,
+   "context": {
+    "dominant_provider": "BARC Connects",
+    "cable_only_share_pct": 9.94,
+    "single_brand_share_pct": 67.92,
+    "effective_providers": 2.676,
+    "wired_locations": 9698
+   }
+  },
+  {
+   "id": "51165",
+   "slug": "rockingham-county",
+   "name": "Rockingham County",
+   "value": 94.83,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 49.03,
+    "single_brand_share_pct": 59.71,
+    "effective_providers": 1.835,
+    "wired_locations": 27915
+   }
+  },
+  {
+   "id": "51167",
+   "slug": "russell-county",
+   "name": "Russell County",
+   "value": 87.85,
+   "context": {
+    "dominant_provider": "Point Broadband",
+    "cable_only_share_pct": 7.36,
+    "single_brand_share_pct": 37.03,
+    "effective_providers": 2.819,
+    "wired_locations": 13458
+   }
+  },
+  {
+   "id": "51775",
+   "slug": "salem-city",
+   "name": "Salem City",
+   "value": 99.85,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 12.72,
+    "single_brand_share_pct": 12.68,
+    "effective_providers": 2.007,
+    "wired_locations": 9617
+   }
+  },
+  {
+   "id": "51169",
+   "slug": "scott-county",
+   "name": "Scott County",
+   "value": 99.72,
+   "context": {
+    "dominant_provider": "MountaiNet + Scott County Telephone Coop",
+    "cable_only_share_pct": 0.1,
+    "single_brand_share_pct": 74.19,
+    "effective_providers": 1.627,
+    "wired_locations": 12497
+   }
+  },
+  {
+   "id": "51171",
+   "slug": "shenandoah-county",
+   "name": "Shenandoah County",
+   "value": 99.95,
+   "context": {
+    "dominant_provider": "Glo Fiber + Shentel",
+    "cable_only_share_pct": 63.9,
+    "single_brand_share_pct": 82.73,
+    "effective_providers": 1.336,
+    "wired_locations": 20745
+   }
+  },
+  {
+   "id": "51173",
+   "slug": "smyth-county",
+   "name": "Smyth County",
+   "value": 99.22,
+   "context": {
+    "dominant_provider": "Point Broadband",
+    "cable_only_share_pct": 0.73,
+    "single_brand_share_pct": 22.97,
+    "effective_providers": 2.409,
+    "wired_locations": 15534
+   }
+  },
+  {
+   "id": "51175",
+   "slug": "southampton-county",
+   "name": "Southampton County",
+   "value": 99.93,
+   "context": {
+    "dominant_provider": "Spectrum",
+    "cable_only_share_pct": 44.56,
+    "single_brand_share_pct": 99.95,
+    "effective_providers": 1.002,
+    "wired_locations": 8403
+   }
+  },
+  {
+   "id": "51177",
+   "slug": "spotsylvania-county",
+   "name": "Spotsylvania County",
+   "value": 91.3,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 26.16,
+    "single_brand_share_pct": 31.31,
+    "effective_providers": 2.12,
+    "wired_locations": 47134
+   }
+  },
+  {
+   "id": "51179",
+   "slug": "stafford-county",
+   "name": "Stafford County",
+   "value": 77.94,
+   "context": {
+    "dominant_provider": "Verizon",
+    "cable_only_share_pct": 21.39,
+    "single_brand_share_pct": 24.97,
+    "effective_providers": 2.713,
+    "wired_locations": 48261
+   }
+  },
+  {
+   "id": "51790",
+   "slug": "staunton-city",
+   "name": "Staunton City",
+   "value": 99.74,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 9.64,
+    "single_brand_share_pct": 9.93,
+    "effective_providers": 2.081,
+    "wired_locations": 9917
+   }
+  },
+  {
+   "id": "51800",
+   "slug": "suffolk-city",
+   "name": "Suffolk City",
+   "value": 98.35,
+   "context": {
+    "dominant_provider": "Spectrum",
+    "cable_only_share_pct": 21.54,
+    "single_brand_share_pct": 30.23,
+    "effective_providers": 2.136,
+    "wired_locations": 34764
+   }
+  },
+  {
+   "id": "51181",
+   "slug": "surry-county",
+   "name": "Surry County",
+   "value": 99.86,
+   "context": {
+    "dominant_provider": "Ruralband",
+    "cable_only_share_pct": 0,
+    "single_brand_share_pct": 99.83,
+    "effective_providers": 1.006,
+    "wired_locations": 3520
+   }
+  },
+  {
+   "id": "51183",
+   "slug": "sussex-county",
+   "name": "Sussex County",
+   "value": 71.55,
+   "context": {
+    "dominant_provider": "Ruralband",
+    "cable_only_share_pct": 28.09,
+    "single_brand_share_pct": 97.02,
+    "effective_providers": 1.739,
+    "wired_locations": 5269
+   }
+  },
+  {
+   "id": "51185",
+   "slug": "tazewell-county",
+   "name": "Tazewell County",
+   "value": 59.3,
+   "context": {
+    "dominant_provider": "Spectrum",
+    "cable_only_share_pct": 49.2,
+    "single_brand_share_pct": 61.91,
+    "effective_providers": 2.842,
+    "wired_locations": 18674
+   }
+  },
+  {
+   "id": "51810",
+   "slug": "virginia-beach-city",
+   "name": "Virginia Beach City",
+   "value": 98.69,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 13.16,
+    "single_brand_share_pct": 14.61,
+    "effective_providers": 2.336,
+    "wired_locations": 133457
+   }
+  },
+  {
+   "id": "51187",
+   "slug": "warren-county",
+   "name": "Warren County",
+   "value": 98.88,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 51.43,
+    "single_brand_share_pct": 55.14,
+    "effective_providers": 2.503,
+    "wired_locations": 14702
+   }
+  },
+  {
+   "id": "51191",
+   "slug": "washington-county",
+   "name": "Washington County",
+   "value": 92.94,
+   "context": {
+    "dominant_provider": "Point Broadband",
+    "cable_only_share_pct": 6.95,
+    "single_brand_share_pct": 36.56,
+    "effective_providers": 2.387,
+    "wired_locations": 26250
+   }
+  },
+  {
+   "id": "51820",
+   "slug": "waynesboro-city",
+   "name": "Waynesboro City",
+   "value": 99.74,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 14.6,
+    "single_brand_share_pct": 14.89,
+    "effective_providers": 1.988,
+    "wired_locations": 9318
+   }
+  },
+  {
+   "id": "51193",
+   "slug": "westmoreland-county",
+   "name": "Westmoreland County",
+   "value": 86.28,
+   "context": {
+    "dominant_provider": "Breezeline",
+    "cable_only_share_pct": 73.23,
+    "single_brand_share_pct": 88.93,
+    "effective_providers": 1.531,
+    "wired_locations": 11487
+   }
+  },
+  {
+   "id": "51830",
+   "slug": "williamsburg-city",
+   "name": "Williamsburg City",
+   "value": 96.45,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 24.49,
+    "single_brand_share_pct": 28.37,
+    "effective_providers": 2.193,
+    "wired_locations": 3158
+   }
+  },
+  {
+   "id": "51840",
+   "slug": "winchester-city",
+   "name": "Winchester City",
+   "value": 99.93,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 13.96,
+    "single_brand_share_pct": 14.04,
+    "effective_providers": 2.49,
+    "wired_locations": 9095
+   }
+  },
+  {
+   "id": "51195",
+   "slug": "wise-county",
+   "name": "Wise County",
+   "value": 83.31,
+   "context": {
+    "dominant_provider": "Xfinity",
+    "cable_only_share_pct": 24.76,
+    "single_brand_share_pct": 29.58,
+    "effective_providers": 2.648,
+    "wired_locations": 16019
+   }
+  },
+  {
+   "id": "51197",
+   "slug": "wythe-county",
+   "name": "Wythe County",
+   "value": 63.07,
+   "context": {
+    "dominant_provider": "Point Broadband",
+    "cable_only_share_pct": 23.79,
+    "single_brand_share_pct": 59.69,
+    "effective_providers": 3.599,
+    "wired_locations": 13730
+   }
+  },
+  {
+   "id": "51199",
+   "slug": "york-county",
+   "name": "York County",
+   "value": 91.47,
+   "context": {
+    "dominant_provider": "Cox (now Spectrum)",
+    "cable_only_share_pct": 9.73,
+    "single_brand_share_pct": 21.12,
+    "effective_providers": 2.237,
+    "wired_locations": 23888
+   }
+  }
+ ],
+ "noData": []
+}

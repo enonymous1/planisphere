@@ -67,7 +67,7 @@ export interface RegionRow {
   slug: string;
   name: string;
   value: number;
-  context: Record<string, number | null>;
+  context: Record<string, number | string | null>;
 }
 
 export interface RegionDatasetFile {

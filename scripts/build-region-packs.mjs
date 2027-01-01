@@ -400,8 +400,17 @@ function buildPack(dirName) {
         continue;
       }
       const context = {};
-      for (const column of dataset.contextColumns ?? []) {
-        context[column] = numberOrNull(row[column], `${config.id}/${dataset.id} ${id} ${column}`);
+      for (const entry of dataset.contextColumns ?? []) {
+        const column = typeof entry === "string" ? entry : entry.column;
+        if (!column || !(column in row)) {
+          fail(`${config.id}/${dataset.id}: context column ${column} missing from ${dataset.file}`);
+        }
+        if (typeof entry === "object" && entry.type === "text") {
+          const text = String(row[column] ?? "").trim();
+          context[column] = text === "" || /^no[- ]?data$/i.test(text) ? null : text;
+        } else {
+          context[column] = numberOrNull(row[column], `${config.id}/${dataset.id} ${id} ${column}`);
+        }
       }
       values.push({ id, slug: region.slug, name: region.name, value, context });
     }

@@ -20,6 +20,7 @@ import {
 import { contextValue, DATASETS, datasetById, type DatasetId } from "./lib/datasets";
 import {
   REGION_PACKS,
+  regionContextText,
   regionContextValue,
   regionDatasetById,
   regionPackById,
@@ -440,10 +441,14 @@ export function App() {
         value: region.datum?.value ?? null,
         valueText: region.datum ? regionDescriptor.formatValue(region.datum.value) : "No data",
         contextText: regionDescriptor.contextFields.map((field) =>
-          field.format(region.datum ? regionContextValue(region.datum, field) : null),
+          region.datum ? regionContextText(region.datum, field) : "—",
         ),
         contextSort: region.datum
-          ? regionContextValue(region.datum, regionDescriptor.contextFields[0]!)
+          ? regionContextValue(
+              region.datum,
+              regionDescriptor.contextFields.find((field) => field.kind !== "text") ??
+                regionDescriptor.contextFields[0]!,
+            )
           : null,
       }));
     }

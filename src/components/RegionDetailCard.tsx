@@ -1,5 +1,5 @@
 import {
-  regionContextValue,
+  regionContextText,
   type RegionDatasetDescriptor,
   type RegionPackDescriptor,
 } from "../lib/regions";
@@ -37,7 +37,7 @@ export function RegionDetailCard({
           {descriptor.contextFields.map((field) => (
             <div key={field.key}>
               <dt>{field.label}</dt>
-              <dd>{field.format(regionContextValue(datum, field))}</dd>
+              <dd>{regionContextText(datum, field)}</dd>
             </div>
           ))}
         </dl>
